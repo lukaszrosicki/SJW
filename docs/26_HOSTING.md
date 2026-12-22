@@ -28,6 +28,9 @@ Katalog pod adresem ustawia `SITE_BASE` (domyślnie `/`), a adres `SITE_URL`. Sa
 
 Przycisk „Run workflow” pojawia się, gdy plik jest w gałęzi domyślnej.
 
+- **Własna domena:** najpierw rekordy DNS u sprzedawcy domeny, potem Settings → Pages → Custom domain, na końcu nowy przebieg. Strona jest budowana pod adres ustawiony w chwili przebiegu, więc **po każdej zmianie domeny uruchom „Strona” jeszcze raz**. Dopóki DNS nie działa, zostaw pole puste: GitHub przekierowuje na domenę także adres github.io.
+- **Padło tylko zadanie `deploy`:** otwórz przebieg → Re-run failed jobs. Po zmianie w kodzie: nowy Run workflow, bo „Re-run” bierze stary commit.
+
 Aktualizacja = zbuduj ponownie i wgraj ten sam katalog. Zapisy graczy zostają, dopóki nie zmieni się adres (przeglądarka trzyma je osobno dla każdej domeny; kopia: Ustawienia → Kopia zapisów).
 
 Po wgraniu sprawdź: start gry, jeden skok, dźwięk, odświeżenie strony w trakcie kariery.
