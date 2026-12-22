@@ -1,0 +1,104 @@
+/* In-game HUD: DOM overlay on the canvas. Every size is a multiple of --u (a whole number of device pixels). */
+/* Every HUD colour comes from the shared theme (theme.css), so the HUD, the smooth skin and the tables follow one palette. */
+#stage {
+  --u: 2px;
+  --hud-bg: var(--sj-panel);
+  --hud-light: #5b82d6;
+  --hud-dark: #060d22;
+  --hud-text: var(--sj-ink);
+  --hud-label: var(--sj-muted);
+  --hud-accent: var(--sj-accent);
+  --hud-good: var(--sj-good);
+  --hud-bad: var(--sj-bad);
+  /* start lights */
+  --hud-lamp-off: #33456f;
+  --hud-socket: #0a1330;
+  --hud-chrome-top: #aebbd6;
+  --hud-chrome-bottom: #5d6d92;
+  --hud-chrome-stroke: #0a1330;
+  /* banner straight on the picture, pause / tables backdrop, thin rules, lift off the snow */
+  --hud-banner-shadow: var(--hud-dark);
+  --hud-overlay: rgba(8, 16, 40, .35);
+  --hud-rule: var(--sj-rule);
+  --hud-shadow: var(--sj-shadow);
+}
+#hud { font-family: 'HudPixel', ui-monospace, monospace; font-size: calc(var(--u) * 8); line-height: 1.25; color: var(--hud-text); -webkit-font-smoothing: none; }
+#hud { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#hud [hidden] { display: none !important; }
+
+/* panel with a hard pixel bevel: light top/left, dark bottom/right, dark outline */
+.hud-panel {
+  background: var(--hud-bg);
+  border: var(--u) solid;
+  border-color: var(--hud-light) var(--hud-dark) var(--hud-dark) var(--hud-light);
+  box-shadow: 0 0 0 var(--u) var(--hud-dark), var(--hud-shadow);
+ 
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  white-space: nowrap;
+}
+.hud-label { color: var(--hud-label); }
+.hud-accent { color: var(--hud-accent); }
+.hud-good { color: var(--hud-good); }
+.hud-bad { color: var(--hud-bad); }
+/* regular weight: the bold "M" of the font reads as "H" */
+.hud-big { font-size: calc(var(--u) * 16); line-height: 1; }
+
+.hud-top { position: absolute; left: calc(var(--u) * 4); top: calc(var(--u) * 4); display: flex; align-items: stretch; gap: calc(var(--u) * 4); }
+.hud-lights { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+/* square pixel lamp with cut corners */
+.hud-lamp {
+  width: calc(var(--u) * 8); height: calc(var(--u) * 8); background: var(--hud-lamp-off);
+  clip-path: polygon(25% 0, 75% 0, 75% 12.5%, 87.5% 12.5%, 87.5% 25%, 100% 25%, 100% 75%, 87.5% 75%, 87.5% 87.5%, 75% 87.5%, 75% 100%, 25% 100%, 25% 87.5%, 12.5% 87.5%, 12.5% 75%, 0 75%, 0 25%, 12.5% 25%, 12.5% 12.5%, 25% 12.5%);
+}
+.hud-lights[data-light='red'] .red { background: #ff3b30; }
+.hud-lights[data-light='blink'] .amber { background: #ffc21f; animation: hud-blink .5s steps(1) infinite; }
+.hud-lights[data-light='green'] .green { background: #3ee05a; }
+.hud-lights.off .hud-lamp { opacity: .45; }
+@keyframes hud-blink { 50% { background: var(--hud-lamp-off); } }
+
+.hud-wind { display: flex; align-items: center; gap: calc(var(--u) * 4); }
+.hud-arrows { display: inline-flex; gap: var(--u); min-width: calc(var(--u) * 17); }
+/* pixel chevron pointing right; .head (headwind) mirrors it: the jump goes right, so a headwind blows left */
+.hud-arrows i { width: calc(var(--u) * 5); height: calc(var(--u) * 7); background: currentColor; clip-path: polygon(0 0, 40% 0, 40% 14%, 60% 14%, 60% 28%, 80% 28%, 80% 43%, 100% 43%, 100% 57%, 80% 57%, 80% 72%, 60% 72%, 60% 86%, 40% 86%, 40% 100%, 0 100%); }
+.hud-arrows.head { color: var(--hud-good); }
+.hud-arrows.head i { transform: scaleX(-1); }
+.hud-arrows.tail { color: var(--hud-bad); }
+
+.hud-banner { position: absolute; left: calc(var(--u) * 4); top: calc(var(--u) * 32); color: var(--hud-accent); text-shadow: var(--u) var(--u) 0 var(--hud-banner-shadow); }
+
+.hud-side { position: absolute; right: calc(var(--u) * 4); top: calc(var(--u) * 36); min-width: calc(var(--u) * 100); }
+.hud-row { display: flex; justify-content: space-between; gap: calc(var(--u) * 8); }
+.hud-sep { height: var(--u); margin: calc(var(--u) * 2) 0; background: var(--hud-label); opacity: .5; }
+.hud-side.compact .full { display: none; }
+#stage.narrow .hud-side { display: none; }
+
+.hud-foot { position: absolute; left: calc(var(--u) * 4); right: calc(var(--u) * 4); bottom: calc(var(--u) * 4); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 5); }
+.hud-bottom { align-self: stretch; display: flex; flex-wrap: wrap; align-items: stretch; gap: calc(var(--u) * 4); }
+.hud-bottom > .hud-panel { display: flex; flex-direction: column; justify-content: center; }
+.hud-bottom > .hud-athlete { flex-direction: row; align-items: center; justify-content: flex-start; gap: calc(var(--u) * 4); }
+/* flag placeholder: grey stripes until athletes have countries */
+.hud-flag { display: inline-flex; vertical-align: middle; }
+.hud-flag .flag { width: calc(var(--u) * 15); height: calc(var(--u) * 10); border-radius: 0; box-shadow: 0 0 0 var(--u) var(--hud-dark); }
+.hud-flag:empty { display: none; }
+.hud-notes-panel { margin-left: auto; }
+.hud-notes { display: flex; gap: calc(var(--u) * 4); }
+.hud-notes .dropped { color: var(--hud-label); opacity: .55; text-decoration: line-through; }
+.hud-bottom > .hud-points { align-items: flex-end; }
+
+
+/* knockout opponent (both skins): stays while the jumper is in the air */
+.hud-duel { display: grid; grid-template-columns: auto 1fr; column-gap: calc(var(--u) * 6); text-align: right; border-bottom: 1px solid var(--hud-rule); }
+.hud-duel[hidden] { display: none; }
+.hud-duel > :first-child { grid-row: span 2; text-align: left; }
+.hud-duel > :nth-child(2) { white-space: nowrap; }
+.hud-duel > :last-child { font-weight: 700; color: var(--hud-accent); white-space: nowrap; }
+.hud-duel.won { background: color-mix(in srgb, var(--sj-good) 32%, transparent); }
+.hud-duel.lost { background: color-mix(in srgb, var(--sj-bad) 36%, transparent); }
+
+/* step 4b: TV lines on the hill — the swatch before the HUD label has the colour of the line (game/hillLines.ts) */
+.hud-row[hidden] { display: none; }
+.hud-swatch { display: inline-block; width: calc(var(--u) * 5); height: calc(var(--u) * 2); margin-right: calc(var(--u) * 2); vertical-align: middle; border-radius: calc(var(--u) * 0.5); }
+.hud-swatch.lead { background: #ff9f1c; }
+.hud-swatch.advance { background: #2fb350; }
+.hud-swatch.ko { background: #2b7de9; }
+.hud-swatch.record { background: #d6322a; }

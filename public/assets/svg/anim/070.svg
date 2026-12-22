@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="66" height="78" viewBox="0 0 66 78" shape-rendering="crispEdges" data-frame="70" data-pivot-x="0" data-pivot-y="0">
+<style>.suit-1{fill:#d745d7}.suit-2{fill:#ba3dba}.suit-3{fill:#a235a2}.suit-4{fill:#862d86}.ski{fill:#ffff82}</style>
+<path data-c="241" fill="#b2b2b2" d="M6 6h54v6h-54zM6 12h24v6h-24zM36 12h24v6h-24zM6 18h24v6h-24zM36 18h24v6h-24zM6 24h12v6h-12zM48 24h12v6h-12zM6 30h24v6h-24zM36 30h24v6h-24zM6 36h24v6h-24zM36 36h24v6h-24zM6 42h54v6h-54zM6 48h54v6h-54zM6 54h12v6h-12zM48 54h12v6h-12zM6 60h54v6h-54zM6 66h54v6h-54z"/>
+<path data-c="242" fill="#000000" d="M0 0h66v6h-66zM0 6h6v6h-6zM60 6h6v6h-6zM0 12h6v6h-6zM60 12h6v6h-6zM0 18h6v6h-6zM60 18h6v6h-6zM0 24h6v6h-6zM60 24h6v6h-6zM0 30h6v6h-6zM60 30h6v6h-6zM0 36h6v6h-6zM60 36h6v6h-6zM0 42h6v6h-6zM60 42h6v6h-6zM0 48h6v6h-6zM60 48h6v6h-6zM0 54h6v6h-6zM60 54h6v6h-6zM0 60h6v6h-6zM60 60h6v6h-6zM0 66h6v6h-6zM60 66h6v6h-6zM0 72h66v6h-66z"/>
+<path data-c="251" fill="#d2be00" d="M30 12h6v6h-6zM30 18h6v6h-6zM18 24h30v6h-30zM30 30h6v6h-6zM30 36h6v6h-6z"/>
+<path data-c="252" fill="#00bed2" d="M18 54h30v6h-30z"/>
+</svg>

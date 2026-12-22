@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from './Logo.astro';
+import Shot from './Shot.astro';
+import Snow from './Snow.astro';
+import { t, href, at, playHref, type Lang } from '../i18n';
+import { CONFIG } from '../site.config';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const h = d.home;
+const sourceHref = CONFIG.repo || href(lang, 'license');
+---
+<Base lang={lang}>
+  <section class="hero">
+    <img class="hero-img" src={at('/evening.webp')} alt={h.heroAlt} width="1920" height="1080" fetchpriority="high" />
+    <Snow />
+    <div class="hero-in">
+      <h1><Logo sub={h.logoSub} /></h1>
+      <p class="lead">{h.lead}</p>
+      <p class="cta">
+        <a class="btn big" href={playHref(lang)}>{h.play}</a>
+        <a class="quiet" href={sourceHref} rel="noopener">{h.source}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="words">
+      <h2>{h.jump.h}</h2>
+      {h.jump.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pictures">
+      <Shot name="lot" alt={h.alt.lot} />
+      <Shot name="zmierzch" alt={h.alt.zmierzch} class="inset" />
+    </div>
+  </section>
+
+  <section class="chapter flip">
+    <div class="words">
+      <h2>{h.career.h}</h2>
+      {h.career.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pictures">
+      <Shot name="kariera" alt={h.alt.kariera} />
+      <div class="pair">
+        <Shot name="sklep" alt={h.alt.sklep} />
+        <Shot name="statystyki" alt={h.alt.statystyki} />
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="words">
+      <h2>{h.cup.h}</h2>
+      {h.cup.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pictures">
+      <Shot name="wyniki" alt={h.alt.wyniki} />
+      <Shot name="konkurs" alt={h.alt.konkurs} class="inset" />
+    </div>
+  </section>
+
+  <section class="hills">
+    <div class="words">
+      <h2>{h.hills.h}</h2>
+      {h.hills.p.map((p) => <p>{p}</p>)}
+    </div>
+    <ul class="strip" tabindex="0" aria-label={h.hills.stripLabel}>
+      {h.hills.list.map(([id, name, k]) => (
+        <li>
+          <figure>
+            <img src={at(`/img/hills/${id}.webp`)} alt={`${h.hills.alt} ${name}`} width="448" height="252" loading="lazy" decoding="async" />
+            <figcaption><span>{name}</span><b>K{k}</b></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="chapter flip">
+    <div class="words">
+      <h2>{h.seasons.h}</h2>
+      {h.seasons.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pictures">
+      <Shot name="lato" alt={h.alt.lato} />
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="words">
+      <h2>{h.own.h}</h2>
+      {h.own.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pictures">
+      <Shot name="menu" alt={h.alt.menu} />
+    </div>
+  </section>
+
+  <section class="panel controls">
+    <h2 class="panel-head">{h.controlsH}</h2>
+    <dl>
+      {h.controls.map(([keys, what]) => (
+        <div>
+          <dt>{keys.map((k) => <kbd>{k}</kbd>)}</dt>
+          <dd>{what}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>{h.controlsNote}</p>
+  </section>
+
+  <section class="homage">
+    <p>{h.homage} <a href={href(lang, 'tribute')}>{h.homageLink}</a></p>
+    <p><a class="btn big" href={playHref(lang)}>{h.play}</a></p>
+  </section>
+</Base>

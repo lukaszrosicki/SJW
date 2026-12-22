@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "career-jun",
+  "name": "Puchar juniorów",
+  "note": "Kariera: juniorzy (docs/23).",
+  "events": [
+    { "hill": "pack-chocholow" },
+    { "hill": "pack-goleszow" },
+    { "hill": "pack-harrachov" },
+    { "hill": "pack-szczyrk" },
+    { "hill": "pack-hinterzarten" },
+    { "hill": "pack-murzasichle" },
+    { "hill": "pack-seefeld" },
+    { "hill": "pack-kuopio" }
+  ]
+}

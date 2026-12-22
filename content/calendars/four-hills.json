@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "four-hills",
+  "name": "Turniej Czterech Skoczni",
+  "note": "Samodzielny turniej z systemem KO.",
+  "tours": {
+    "four-hills": {
+      "name": "Turniej Czterech Skoczni",
+      "ko": true
+    }
+  },
+  "events": [
+    { "hill": "pack-oberstdorf", "tour": "four-hills" },
+    { "hill": "pack-garmisch", "tour": "four-hills" },
+    { "hill": "pack-innsbruck", "tour": "four-hills" },
+    { "hill": "pack-bischofshofen", "tour": "four-hills" }
+  ]
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skoki 2D · Sprite'y poly V2</title>
+<!-- Parametry i format zestawu: README-poly.md. Rysowanie: poly-core.js i poly-structures.js (muszą leżeć obok). -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111b27;color:#e5edf5;font:14px/1.45 system-ui,sans-serif}
+header{padding:14px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #354556}
+h1{font-size:21px;margin:0}h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a6b8ca;margin:16px 0 4px}small,.hint{color:#a6b8ca;font-size:12px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number]{background:#233649;border:1px solid #40556a;border-radius:6px;padding:7px 10px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button.primary{background:#a5d9fa;color:#142838;font-weight:650}
+main{display:grid;grid-template-columns:270px minmax(0,1fr)}aside{padding:15px;border-right:1px solid #354556}
+label{display:block;margin:10px 0}label input[type=range],label select,label input[type=number]{width:100%}
+output{color:#a5d9fa;float:right}.check{display:inline-flex;gap:6px;margin:2px 10px 2px 0}
+.work{padding:16px;min-width:0}#sheet{border-radius:7px;overflow:auto;line-height:0}#sheet svg{display:block}
+#sheet g[data-sprite]{cursor:pointer}.row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{border:0}}
+</style>
+</head>
+<body>
+<header><div><h1>Sprite'y polygonalne V2</h1><small>choinki · kamienie · domki · trybuny · lampy · domek na górze · znicz · zestawy do edycji</small></div></header>
+<main>
+<aside>
+  <label>Styl zestawu<select id="style"></select></label>
+  <label>Paleta<select id="palette"></select></label>
+  <label>Kierunek światła<output id="out-light"></output><input id="light" type="range" min="0" max="180" step="5" value="135"></label>
+  <div class="hint">0° z prawej · 90° z góry · 180° z lewej</div>
+  <label class="check"><input id="lights" type="checkbox"> Okna świecą</label>
+  <label class="check"><input id="snowRoof" type="checkbox" checked> Dachy ze śniegiem</label>
+  <label class="check"><input id="bury" type="checkbox"> Śnieżne podstawy (kamienie, krzaki)</label>
+  <div class="hint">Śnieg na dachach to osobny kształt (class="snow"): latem wystarczy go przekolorować.</div>
+  <label>Ziarno<input id="seed" type="number" value="1234" min="0" step="1"></label>
+  <label>Wariantów na kształt<output id="out-variants"></output><input id="variants" type="range" min="1" max="6" value="2"></label>
+  <label>Śnieg (kamienie, krzaki)<output id="out-snow"></output><input id="snow" type="range" min="0" max="100" value="55"></label>
+  <label>Skala rozmiaru<output id="out-scale"></output><input id="scale" type="range" min="50" max="400" step="10" value="100"></label>
+  <label>Powiększenie podglądu<output id="out-zoom"></output><input id="zoom" type="range" min="60" max="300" step="10" value="100"></label>
+  <h2>Przyroda</h2><div id="kinds-nature"></div>
+  <h2>Budowle</h2><div id="kinds-structure"></div>
+  <label class="check"><input id="anchors" type="checkbox" checked> Punkty zaczepienia (tylko podgląd)</label>
+</aside>
+<div class="work">
+  <div class="row">
+    <button class="primary" id="saveFolder">Zapisz zestaw do folderu</button>
+    <button id="loadFolder">Wczytaj poprawione z folderu</button>
+    <button id="importFiles">Wczytaj pliki SVG…</button>
+    <input id="files" type="file" accept=".svg,image/svg+xml" multiple hidden>
+  </div>
+  <div class="row">
+    <button id="exportKit">Zestaw JSON</button>
+    <button id="exportSheet">Arkusz SVG</button>
+    <button id="exportOne" disabled>Wybrany sprite SVG</button>
+    <button id="exportEach">Wszystkie pliki osobno</button>
+    <button id="revert" disabled>Przywróć wygenerowany</button>
+    <span id="info" class="hint" aria-live="polite">Kliknij sprite, aby go wybrać. Pomarańczowa kropka = sprite poprawiony przez Ciebie; zostaje przy zmianie ziarna i ustawień.</span>
+  </div>
+  <div id="sheet"></div>
+</div>
+</main>
+<script src="poly-core.js"></script>
+<script src="poly-structures.js"></script>
+<script src="poly-kit.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const SHEET_W = 1600, PAD = 16;
+let sprites = [], sheet = { width: SHEET_W, height: 0 }, selected = null;
+let edits = {}; // id -> { svg } : sprites you changed; they replace the generated ones with the same id
+
+for (const [id, p] of Object.entries(PolyCore.palettes)) $('palette').append(new Option(p.label, id));
+for (const [id, st] of Object.entries(PolyCore.styles)) $('style').append(new Option(st.label, id));
+const OFF_BY_DEFAULT = ['grass', 'outcrop', 'bush', 'drift'];
+for (const [id, k] of Object.entries(PolyCore.kinds)) {
+  $('kinds-' + k.group).insertAdjacentHTML('beforeend', `<label class="check"><input type="checkbox" data-kind="${id}"${OFF_BY_DEFAULT.includes(id) ? '' : ' checked'}> ${k.label}</label>`);
+}
+// URL parameters (e.g. ?palette=fjord&light=45&lights=1) make screenshots reproducible.
+for (const [key, value] of new URLSearchParams(location.search)) {
+  if (key === 'only') { for (const e of document.querySelectorAll('[data-kind]')) e.checked = value.split(',').includes(e.dataset.kind); } else if ($(key)) { if ($(key).type === 'checkbox') $(key).checked = value === '1'; else $(key).value = value; }
+}
+
+const options = () => ({
+  style: $('style').value, palette: $('palette').value, light: +$('light').value, seed: (+$('seed').value || 0) >>> 0, lights: $('lights').checked, snowRoof: $('snowRoof').checked, bury: $('bury').checked,
+  variants: +$('variants').value, snow: +$('snow').value / 100, scale: +$('scale').value / 100,
+});
+const loadEdits = () => { edits = PolyKit.loadEdits($('style').value); };
+const saveEdits = () => PolyKit.saveEdits($('style').value, edits);
+// one sprite (seed, id, file, meta, your corrections) is made by poly-kit.js, the same code the hill editor uses
+const { parseEdit, spriteSvg, svg } = PolyKit;
+
+function build() {
+  const o = options();
+  const wanted = [...document.querySelectorAll('[data-kind]')].filter(e => e.checked).map(e => e.dataset.kind);
+  sprites = [];
+  let x = PAD, y = PAD, rowH = 0;
+  Object.entries(PolyCore.kinds).forEach(([kind, def]) => {
+    if (!wanted.includes(kind)) return;
+    if (x > PAD) { x = PAD; y += rowH + PAD; rowH = 0; }
+    def.shapes.forEach((_, shape) => {
+      for (let variant = 0; variant < o.variants; variant++) {
+        const sp = PolyKit.make(kind, { ...o, shape, variant }, edits);
+        if (x + sp.width + PAD > SHEET_W && x > PAD) { x = PAD; y += rowH + PAD; rowH = 0; }
+        sp.sheet = { x, y };
+        sprites.push(sp);
+        x += sp.width + PAD;
+        rowH = Math.max(rowH, sp.height);
+      }
+    });
+  });
+  sheet = { width: Math.max(SHEET_W, ...sprites.map(s => s.sheet.x + s.width + PAD)), height: y + rowH + PAD };
+}
+
+const group = s => `<g id="${s.id}" transform="translate(${+(s.sheet.x + s.anchor.x).toFixed(2)} ${+(s.sheet.y + s.anchor.y).toFixed(2)})">${s.body}</g>`;
+const sheetSvg = () => svg(sheet.width, sheet.height, sprites.map(group).join('\n'));
+
+function kit() {
+  const o = options();
+  return JSON.stringify({
+    version: 2, style: o.style, seed: o.seed, light: o.light, palette: o.palette, snow: o.snow, scale: o.scale, lights: o.lights,
+    sheet: { file: `sprites-${o.style}-${o.palette}.svg`, ...sheet },
+    sprites: sprites.map(({ body, generated, ...rest }) => ({ ...rest, svg: spriteSvg({ ...rest, body }) })),
+  }, null, 2);
+}
+
+function draw() {
+  for (const key of ['light', 'variants', 'snow', 'scale', 'zoom']) $('out-' + key).textContent = $(key).value + (key === 'light' ? '°' : key === 'variants' ? '' : '%');
+  build();
+  const pal = PolyCore.palettes[options().palette];
+  const preview = sprites.map(s => {
+    const ax = s.sheet.x + s.anchor.x, ay = s.sheet.y + s.anchor.y;
+    return `<g data-sprite="${s.id}">${group(s)}`
+      + `<rect x="${s.sheet.x}" y="${s.sheet.y}" width="${s.width}" height="${s.height}" fill="transparent"${selected === s.id ? ' stroke="#ffce66" stroke-width="2"' : ''}/>`
+      + ($('anchors').checked ? `<circle cx="${ax}" cy="${ay}" r="3" fill="#ff4d4d"/>` : '')
+      + (s.edited ? `<circle cx="${s.sheet.x + 6}" cy="${s.sheet.y + 6}" r="4.5" fill="#ff9f1a" stroke="#222" stroke-width="1"/>` : '') + '</g>';
+  }).join('');
+  $('sheet').style.background = pal.sky;
+  $('sheet').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sheet.width} ${sheet.height}" style="width:${$('zoom').value}%">${preview}</svg>`;
+  const sel = sprites.find(s => s.id === selected);
+  $('exportOne').disabled = !sel;
+  $('revert').disabled = !sel || !sel.edited;
+}
+
+function download(name, data, type) {
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const say = text => { $('info').textContent = text; };
+
+// ---- your changes: files in, files out ----
+/** takes the files the way they were saved: the ones that differ from the generated sprite become yours */
+function takeFiles(list) {
+  let changed = 0, same = 0, unknown = [];
+  for (const [name, text] of list) {
+    const id = name.replace(/\.svg$/i, '');
+    const sp = sprites.find(s => s.id === id);
+    if (!sp) { unknown.push(name); continue; }
+    if (!parseEdit(id, text, sp)) { unknown.push(name); continue; }
+    if (text.replace(/\s+/g, '') === sp.generated.replace(/\s+/g, '')) { if (edits[id]) { delete edits[id]; changed++; } else same++; continue; }
+    if (edits[id]?.svg === text) { same++; continue; }
+    edits[id] = { svg: text };
+    changed++;
+  }
+  saveEdits();
+  draw();
+  say(`Wczytano: zmienionych ${changed}, bez zmian ${same}` + (unknown.length ? `, pominięto ${unknown.length} (nie pasują do widocznych sprite'ów: ${unknown.slice(0, 3).join(', ')}${unknown.length > 3 ? '…' : ''})` : '') + '.');
+}
+const canFolder = 'showDirectoryPicker' in window;
+
+async function writeFile(dir, name, data) {
+  const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+  await w.write(data);
+  await w.close();
+}
+async function saveFolder() {
+  if (!canFolder) return say('Ta przeglądarka nie zapisuje do folderu: użyj „Wszystkie pliki osobno” (Chrome lub Edge zapisują do folderu).');
+  const dir = await showDirectoryPicker({ id: 'sj2027-sprites', mode: 'readwrite' });
+  const sub = await dir.getDirectoryHandle('sprites', { create: true });
+  const o = options();
+  await writeFile(dir, 'kit.json', kit());
+  await writeFile(dir, `sprites-${o.style}-${o.palette}.svg`, sheetSvg());
+  for (const s of sprites) await writeFile(sub, s.file, spriteSvg(s));
+  say(`Zapisano ${sprites.length} sprite'ów w folderze „${dir.name}” (podfolder sprites, kit.json, arkusz). Popraw pliki w edytorze SVG i wczytaj je z powrotem.`);
+}
+async function loadFolder() {
+  if (!canFolder) return say('Ta przeglądarka nie czyta folderów: użyj „Wczytaj pliki SVG…”.');
+  const dir = await showDirectoryPicker({ id: 'sj2027-sprites' });
+  const sub = await dir.getDirectoryHandle('sprites').catch(() => dir);
+  const list = [];
+  for await (const [name, handle] of sub.entries()) if (handle.kind === 'file' && /\.svg$/i.test(name)) list.push([name, await (await handle.getFile()).text()]);
+  takeFiles(list);
+}
+
+document.querySelector('aside').addEventListener('input', e => { if (e.target.id === 'style') loadEdits(); draw(); });
+$('sheet').addEventListener('click', e => {
+  const g = e.target.closest('[data-sprite]');
+  if (!g) return;
+  selected = g.dataset.sprite;
+  const s = sprites.find(q => q.id === selected);
+  say(`${s.id} · ${s.width} × ${s.height} · zaczep ${s.anchor.x}, ${s.anchor.y}${s.edited ? ' · poprawiony' : ''}`);
+  draw();
+});
+$('exportSheet').onclick = () => download(`sprites-${options().style}-${options().palette}.svg`, sheetSvg(), 'image/svg+xml');
+$('exportKit').onclick = () => download(`kit-${options().style}-${options().palette}.json`, kit(), 'application/json');
+$('exportOne').onclick = () => { const s = sprites.find(q => q.id === selected); if (s) download(s.file, spriteSvg(s), 'image/svg+xml'); };
+$('exportEach').onclick = () => sprites.forEach((s, i) => setTimeout(() => download(s.file, spriteSvg(s), 'image/svg+xml'), i * 150));
+$('revert').onclick = () => { delete edits[selected]; saveEdits(); say('Przywrócono wygenerowany sprite.'); draw(); };
+$('saveFolder').onclick = () => saveFolder().catch(e => e.name !== 'AbortError' && say('Błąd zapisu: ' + e.message));
+$('loadFolder').onclick = () => loadFolder().catch(e => e.name !== 'AbortError' && say('Błąd odczytu: ' + e.message));
+$('importFiles').onclick = () => $('files').click();
+$('files').onchange = async () => { takeFiles(await Promise.all([...$('files').files].map(async f => [f.name, await f.text()]))); $('files').value = ''; };
+loadEdits();
+draw();
+</script>
+</body>
+</html>

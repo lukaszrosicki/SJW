@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { at, playHref } from '../i18n';
+---
+<Base lang="pl" title="Nie ma takiej strony">
+  <article class="prose panel">
+    <h1>Nie ma takiej strony</h1>
+    <div class="sheet"><p>Pod tym adresem nic nie stoi. <a href={at('/')}>Strona główna</a> albo od razu <a href={playHref('pl')}>gra</a>.</p></div>
+  </article>
+</Base>

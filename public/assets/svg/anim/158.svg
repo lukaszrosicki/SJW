@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="60" viewBox="0 0 42 60" shape-rendering="crispEdges" data-frame="158" data-pivot-x="2" data-pivot-y="7">
+<style>.suit-1{fill:#d745d7}.suit-2{fill:#ba3dba}.suit-3{fill:#a235a2}.suit-4{fill:#862d86}.ski{fill:#ffff82}</style>
+<path data-c="216" class="suit-2" d="M6 30h24v6h-24zM30 36h6v6h-6zM18 42h12v6h-12zM24 48h6v6h-6z"/>
+<path data-c="218" class="suit-4" d="M18 12h6v6h-6zM6 36h24v6h-24zM36 36h6v6h-6zM30 42h6v6h-6zM24 54h6v6h-6z"/>
+<path data-c="220" fill="#c6b600" d="M18 18h6v6h-6zM12 24h6v6h-6z"/>
+<path data-c="221" fill="#8a7d00" d="M24 18h6v6h-6zM18 24h6v6h-6z"/>
+<path data-c="223" fill="#e3dbdb" d="M12 18h6v6h-6zM6 24h6v6h-6zM24 24h6v6h-6zM30 30h6v6h-6z"/>
+<path data-c="224" fill="#ffff55" d="M24 6h6v6h-6zM0 30h6v6h-6z"/>
+<path data-c="226" fill="#aaaaaa" d="M24 0h6v6h-6zM18 6h6v6h-6zM18 48h6v6h-6z"/>
+<path data-c="228" fill="#555555" d="M30 6h6v6h-6z"/>
+<path data-c="229" fill="#e7b69a" d="M24 12h6v6h-6z"/>
+</svg>

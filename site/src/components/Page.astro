@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang, type PageKey } from '../i18n';
+import Addons from './Addons.astro';
+import { CONFIG } from '../site.config';
+
+interface Props { lang: Lang; pageKey: PageKey }
+const { lang, pageKey } = Astro.props;
+const d = t(lang);
+const sections = d.pages[pageKey] ?? [];
+// bardzo prosty **pogrubienie**
+const md = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const ext = (url: string, label: string) => ({ url, label });
+const links =
+  pageKey === 'community' ? [ext(CONFIG.discord, d.links.discord), ext(CONFIG.issues, d.links.issues)] :
+  pageKey === 'license' || pageKey === 'author' || pageKey === 'press' || pageKey === 'tribute' ? [ext(CONFIG.repo, d.links.repo)] : [];
+if (pageKey === 'author' || pageKey === 'press') links.push(ext(CONFIG.contact ? `mailto:${CONFIG.contact}` : '', d.links.contact));
+if (pageKey === 'addons') links.push(ext(CONFIG.discord, d.links.discord));
+---
+<Base lang={lang} title={d.titles[pageKey]} pageKey={pageKey}>
+  <article class="prose panel">
+    <h1>{d.titles[pageKey]}</h1>
+    <div class="sheet">
+      {pageKey === 'changelog' && <p>{d.changelog.intro}</p>}
+      {pageKey === 'changelog' ? d.changelog.entries.map((e) => (
+        <section>
+          <h2>v{e.version} <small>{CONFIG.releaseDate || d.changelog.pending}</small></h2>
+          <ul>{e.items.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      )) : sections.map((s, n) => (<>
+        {pageKey === 'addons' && n === 1 && <Addons lang={lang} />}
+        <section>
+          <h2>{s.h}</h2>
+          {s.p?.map((p) => <p set:html={md(p)} />)}
+          {s.ul && <ul>{s.ul.map((i) => <li set:html={md(i)} />)}</ul>}
+        </section>
+      </>))}
+      {links.length > 0 && (
+        <div class="links">
+          {links.map((l) => l.url
+            ? <a class="btn" href={l.url} rel="noopener">{l.label}</a>
+            : <span class="btn off">{l.label} · {d.soon}</span>)}
+        </div>
+      )}
+    </div>
+  </article>
+</Base>

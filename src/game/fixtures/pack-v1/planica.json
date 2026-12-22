@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "planica",
+  "name": "Planica (pack)",
+  "author": "",
+  "profile": "profiles/planica.svg",
+  "base": {
+    "kr": 185,
+    "hs": 222,
+    "pk": 1.06,
+    "plsave": 0.3208,
+    "vxfinal": 169,
+    "gates": 30
+  },
+  "front": {
+    "n": 19,
+    "dx": 80,
+    "dy": 40
+  },
+  "back": {
+    "n": 2,
+    "dx": 0,
+    "dy": 0
+  },
+  "bkbright": 90,
+  "bkmirror": false,
+  "view": {
+    "fov": 320,
+    "n": null,
+    "k": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "rules": {
+    "night": {
+      "saturation": 1.5,
+      "airAmount": 0.01
+    }
+  },
+  "colours": {
+    "*": {
+      "#FFF6CC": {
+        "glow": true
+      },
+      "#FFE28C": {
+        "glow": true
+      }
+    }
+  }
+}

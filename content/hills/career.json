@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "source": "docs/23_KARIERA.md §11: hills of the lower career levels. Town names only (docs/14), not copies of real hills.",
+  "default": "chocholow",
+  "hills": [
+    { "id": "chocholow", "name": "Chochołów", "k": 30, "hs": 33, "style": "tatra", "build": { "country": "PL", "inrun": "slope", "start": "open" }, "seed": 2311, "character": { "inrun": "short", "outrunSlope": "rise" } },
+    { "id": "goleszow", "name": "Goleszów", "k": 40, "hs": 44, "style": "beskidy", "build": { "country": "PL", "inrun": "trestle", "start": "hut", "legs": 3 }, "seed": 2312, "character": { "knoll": "pronounced" } },
+    { "id": "harrachov", "name": "Harrachov", "k": 50, "hs": 55, "style": "karkonosze", "build": { "country": "CZ", "inrun": "slope", "start": "booth" }, "seed": 2313, "character": { "flight": "low" } },
+    { "id": "szczyrk", "name": "Szczyrk", "k": 60, "hs": 66, "style": "beskidy", "build": { "country": "PL", "inrun": "slope", "start": "hut" }, "seed": 2301, "character": { "inrun": "short" } },
+    { "id": "hinterzarten", "name": "Hinterzarten", "k": 65, "hs": 72, "style": "schwarzwald", "build": { "country": "DE", "inrun": "trestle", "start": "hut", "legs": 4 }, "seed": 2314, "character": { "landing": ["gentle"] } },
+    { "id": "murzasichle", "name": "Murzasichle", "k": 70, "hs": 77, "style": "tatra", "build": { "country": "PL", "inrun": "trestle", "start": "open" }, "seed": 2302, "character": { "takeoff": "strong" } },
+    { "id": "seefeld", "name": "Seefeld", "k": 75, "hs": 82, "style": "alpy", "build": { "country": "AT", "inrun": "slope", "start": "modern", "landmark": "church" }, "seed": 2315, "character": { "flight": "high", "outrun": "long" } },
+    { "id": "kuopio", "name": "Kuopio", "k": 80, "hs": 88, "style": "jeziora", "build": { "country": "FI", "inrun": "trestle", "start": "booth", "landmark": "mast" }, "seed": 2303, "character": { "flight": "low" } },
+    { "id": "kranj", "name": "Kranj", "k": 85, "hs": 95, "style": "julijskie", "build": { "country": "SI", "inrun": "trestle", "start": "hut", "landmark": "church" }, "seed": 2305, "character": { "knoll": "pronounced" } },
+    { "id": "calgary", "name": "Calgary", "k": 89, "hs": 95, "style": "preria", "build": { "country": "CA", "inrun": "piers", "start": "control", "legs": 3 }, "seed": 2316, "character": { "tower": "tall" } },
+    { "id": "falun", "name": "Falun", "k": 90, "hs": 100, "style": "jeziora", "build": { "country": "SE", "inrun": "piers", "start": "modern", "legs": 2, "landmark": "kirk" }, "seed": 2306, "character": { "landing": ["gentle"] } },
+    { "id": "villach", "name": "Villach", "k": 90, "hs": 98, "style": "alpy", "build": { "country": "AT", "inrun": "trestle", "start": "booth", "landmark": "church" }, "seed": 2304, "character": { "flight": "high" } },
+    { "id": "rovaniemi", "name": "Rovaniemi", "k": 95, "hs": 106, "style": "laponia", "build": { "country": "FI", "inrun": "slope", "start": "open", "landmark": "kirk" }, "seed": 2307, "character": { "inrun": "long" } },
+    { "id": "predazzo", "name": "Predazzo", "k": 98, "hs": 108, "style": "dolomity", "build": { "country": "IT", "inrun": "piers", "start": "modern", "legs": 2 }, "seed": 2317, "character": { "inrunAngle": "steep", "landing": ["steep"] } },
+    { "id": "frenstat", "name": "Frenštát", "k": 100, "hs": 111, "style": "beskidy", "build": { "country": "CZ", "inrun": "piers", "start": "booth", "landmark": "onion" }, "seed": 2308, "character": { "landing": ["steep"] } },
+    { "id": "zao", "name": "Zaō", "k": 105, "hs": 117, "style": "japonia", "build": { "country": "JP", "inrun": "trestle", "start": "pagoda" }, "seed": 2309, "character": { "flight": "high" } },
+    { "id": "whistler", "name": "Whistler", "k": 110, "hs": 122, "style": "skaliste", "build": { "country": "CA", "inrun": "trestle", "start": "booth", "legs": 5 }, "seed": 2310, "character": { "tower": "tall" } }
+  ]
+}

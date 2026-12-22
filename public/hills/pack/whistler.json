@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "id": "whistler",
+  "name": "Whistler",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/whistler.svg",
+  "base": {
+    "kr": 110,
+    "hs": 122,
+    "p": 73,
+    "pk": 0.966,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Whistler",
+      "k": 110,
+      "hs": 122,
+      "p": null,
+      "knollLen": 58.79,
+      "slopeDeg": 35.76,
+      "flattenAt": 120.17,
+      "tailLen": 46.88,
+      "outrunLen": 55.6,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 8.69,
+      "inrunLen": 66.13,
+      "inrunDeg": 30,
+      "top": "extend",
+      "topLen": 11,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 2310,
+      "style": "skaliste",
+      "character": {
+        "tower": "tall"
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 2310,
+    "scenery": "skaliste",
+    "build": {
+      "country": "CA",
+      "inrun": "trestle",
+      "start": "booth",
+      "legs": 5
+    }
+  },
+  "modernSpeedKmh": 90,
+  "attendance": "full"
+}

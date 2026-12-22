@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "id": "titisee",
+  "name": "Titisee-Neustadt",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/titisee.svg",
+  "base": {
+    "kr": 125,
+    "hs": 142,
+    "p": 83,
+    "pk": 1,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Titisee-Neustadt",
+      "k": 125,
+      "hs": 142,
+      "p": null,
+      "knollLen": 68.63,
+      "slopeDeg": 34.22,
+      "flattenAt": 139.87,
+      "tailLen": 61.66,
+      "outrunLen": 66.43,
+      "outrunDeg": -2.5,
+      "step": null,
+      "flatLen": 8.98,
+      "inrunLen": 65.1,
+      "inrunDeg": null,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 1104,
+      "style": "schwarzwald",
+      "character": {
+        "flight": "low",
+        "landing": [
+          "long"
+        ],
+        "outrunSlope": "rise"
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 1104,
+    "scenery": "schwarzwald",
+    "build": {
+      "country": "DE",
+      "inrun": "slope",
+      "start": "hut"
+    }
+  },
+  "modernSpeedKmh": 92.8,
+  "attendance": "full"
+}

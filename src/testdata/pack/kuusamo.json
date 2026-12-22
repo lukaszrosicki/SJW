@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "id": "kuusamo",
+  "name": "kuusamo",
+  "author": "",
+  "profile": "profiles/kuusamo.svg",
+  "base": {
+    "kr": 120,
+    "hs": 144,
+    "pk": 0.89,
+    "plsave": 0.3217,
+    "vxfinal": 148,
+    "gates": 30
+  },
+  "layers": [
+    {
+      "id": "teren",
+      "file": "front_21.png",
+      "k": 3,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 1,
+      "mirror": false,
+      "brightness": 100
+    }
+  ],
+  "view": {
+    "fov": 320,
+    "n": null
+  }
+}

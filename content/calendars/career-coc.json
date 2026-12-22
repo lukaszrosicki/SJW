@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "career-coc",
+  "name": "Puchar Kontynentalny",
+  "note": "Kariera: Puchar Kontynentalny (docs/23).",
+  "events": [
+    { "hill": "pack-lahti-nh" },
+    { "hill": "pack-rovaniemi" },
+    { "hill": "pack-zao" },
+    { "hill": "pack-whistler" },
+    { "hill": "pack-lake-placid" },
+    { "hill": "pack-lahti" },
+    { "hill": "pack-wisla" },
+    { "hill": "pack-lahti-nh" },
+    { "hill": "pack-rovaniemi" },
+    { "hill": "pack-zao" },
+    { "hill": "pack-whistler" },
+    { "hill": "pack-lake-placid" },
+    { "hill": "pack-lahti" },
+    { "hill": "pack-wisla" }
+  ]
+}

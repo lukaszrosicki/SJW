@@ -1,0 +1,34 @@
+---
+// The game in the page: a frame with /play/, a button for the whole screen. A challenge comes after # in the address of this page;
+// the game reads it from here by itself.
+import Base from '../layouts/Base.astro';
+import { t, at, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const p = t(lang).playPage;
+---
+<Base lang={lang} title={p.title} pageKey="play" description={p.description}>
+  <section class="game">
+    <iframe id="game" src={at('/play/index.html')} title="Ski Jump World" allow="fullscreen; clipboard-write; autoplay; gamepad" allowfullscreen></iframe>
+    <div class="game-bar">
+      <p>{p.keys}</p>
+      <button id="full" class="btn small" type="button">{p.full}</button>
+    </div>
+  </section>
+  <script>
+    const frame = document.getElementById('game') as HTMLIFrameElement;
+    const full = document.getElementById('full') as HTMLButtonElement;
+    // the keys belong to the game from the first moment
+    const focus = () => frame.contentWindow?.focus();
+    frame.addEventListener('load', focus);
+    full.hidden = !document.fullscreenEnabled;
+    full.addEventListener('click', () => {
+      frame.contentWindow?.dispatchEvent(new Event('sj-fullscreen'));
+      full.blur();
+      focus();
+    });
+    // a second link opened in the same tab
+    window.addEventListener('hashchange', () => {
+      if (frame.contentWindow && location.hash.length > 1) frame.contentWindow.location.hash = location.hash;
+    });
+  </script>
+</Base>

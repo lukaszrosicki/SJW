@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "team-cup",
+  "name": "Puchar Drużynowy",
+  "note": "Osiem konkursów drużynowych po dwie serie.",
+  "events": [
+    { "hill": "pack-wisla" },
+    { "hill": "pack-titisee" },
+    { "hill": "pack-zakopane" },
+    { "hill": "pack-willingen" },
+    { "hill": "pack-oberstdorf-loty" },
+    { "hill": "pack-lahti" },
+    { "hill": "pack-oslo" },
+    { "hill": "pack-planica" }
+  ]
+}

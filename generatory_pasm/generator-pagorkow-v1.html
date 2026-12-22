@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skoki 2D · Pagórki i jeziora V1</title>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Wymaga poly-core.js, poly-structures.js, poly-mountains.js, poly-style.js i poly-hills.js obok. -->
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#111b27;color:#e5edf5;font:14px/1.4 system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:10px 18px;border-bottom:1px solid #354556}
+h1{font-size:18px;margin:0}.hint,small{color:#a6b8ca;font-size:12px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number]{background:#233649;border:1px solid #40556a;border-radius:6px;padding:6px 9px}
+button{cursor:pointer}button:hover,button.active{border-color:#9bd7ff;background:#335a73}button.primary{background:#a5d9fa;color:#142838;font-weight:650}button:disabled{opacity:.45}
+main{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside{padding:12px;border-right:1px solid #354556;overflow-y:auto;min-height:0}
+.workspace{padding:14px;min-width:0;min-height:0;overflow:auto}
+section{margin-bottom:16px}h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin:12px 0 6px;color:#bacbdb}
+h3{font-size:12px;margin:12px 0 4px;color:#9fb6cc;font-weight:600}
+label.slider{display:grid;grid-template-columns:1fr auto;gap:2px;margin:8px 0}label.slider input,label.slider select{grid-column:1/-1;width:100%;margin:0;accent-color:#a5d9fa}
+output{color:#a5d9fa;font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:#a5d9fa}
+.check{display:flex;gap:7px;align-items:start;margin:6px 0}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select{width:100%}
+[hidden]{display:none!important}
+.layer{display:flex;align-items:center;gap:4px;border:1px solid #3c5267;border-radius:6px;padding:3px 6px;margin:3px 0;background:#1a2938;cursor:pointer}
+.layer.active{border-color:#a5d9fa;box-shadow:inset 0 0 0 1px #a5d9fa}
+.layer .name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.layer button{padding:0 6px;line-height:20px}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.zone{display:flex;justify-content:space-between;align-items:center;margin:3px 0}.zone button{padding:0 7px}
+.stage{border:1px solid #41566b;border-radius:7px;overflow:hidden;margin-bottom:10px;flex:none}.stage svg{display:block;width:100%;max-height:52vh;touch-action:none;user-select:none}
+.stage.checker{background:conic-gradient(#a6b7c8 25%,#d1dce6 0 50%,#a6b7c8 0 75%,#d1dce6 0) 0 0/24px 24px}
+</style>
+</head>
+<body>
+<header><h1>Pagórki i jeziora · low poly V1</h1></header>
+<main>
+<aside>
+  <section>
+    <h2>Scena</h2>
+    <label class="slider"><span>Układ startowy</span><output></output><select id="preset"><option value="winter">Zima (pagórki i miasteczko)</option><option value="fjord">Fiord (jezioro i pagórki z boku)</option></select></label>
+    <label class="slider"><span>Paleta pagórków</span><output></output><select id="palette"></select></label>
+    <div id="sceneSliders"></div>
+  </section>
+  <section>
+    <h2>Warstwy (od najdalszej)</h2>
+    <div id="layerList"></div>
+    <div class="row"><button id="addHill">+ Pagórek</button><button id="addLake">+ Jezioro</button><button id="addTown">+ Miasteczko</button><button id="addForest" title="Rzędy drzew pod linią wybranego pagórka">+ Las pod pagórkiem</button></div>
+    <div class="hint" style="margin-top:6px">Strzałki zmieniają kolejność: pagórek przed jeziorem zasłania jego dolną część, więc wyspę albo brzeg wstawisz jako pagórek między warstwy jeziora.</div>
+  </section>
+  <section id="layerBox">
+    <h2 id="layerTitle"></h2>
+    <div id="commonSliders"></div>
+    <div id="hillBox">
+      <h3>Linia grzbietu</h3>
+      <div class="hint">Punkty: kliknij i przeciągnij, prawy klik usuwa. Rysuj linię: przeciągnij po rysunku.</div>
+      <div class="row" style="margin-top:6px"><button id="modePoints">Punkty</button><button id="modeDraw">Rysuj linię</button><button id="resetLine">Reset linii</button><button id="flatLine">Prosta</button></div>
+      <label class="check"><input type="checkbox" id="auto"> Linia z suwaków poniżej (ręczna edycja punktów wyłącza)</label>
+      <div id="genSliders"></div>
+      <div id="lineSliders"></div>
+      <label class="check"><input type="checkbox" id="hasFoot"> Pagórek z własną stopą (wyspa, wzgórze z boku): kończy się nad dołem warstwy</label>
+      <div id="footSlider"></div>
+      <h3>Powierzchnia</h3>
+      <label class="slider"><span>Pokrycie</span><output></output><select id="cover"></select></label>
+      <label class="slider"><span>Pod pokryciem</span><output></output><select id="under"></select></label>
+      <label class="slider"><span>Pokrycie latem</span><output></output><select id="coverSummer"></select></label>
+      <label class="slider"><span>Pod pokryciem latem</span><output></output><select id="underSummer"></select></label>
+      <div id="surfaceSliders"></div>
+      <h3>Choinki, kamienie, wychodnie</h3>
+      <div class="row"><button id="modeTrees">Choinki</button><button id="modeRocks">Kamienie</button><button id="modeOutcrops">Wychodnie</button></div>
+      <div class="hint" id="toolHint" style="margin:6px 0"></div>
+      <div id="zoneList"></div>
+      <div id="treesSliders"></div><div id="rocksSliders"></div><div id="outcropsSliders"></div>
+      <div id="treeLook">
+        <h3>Zieleń choinek (kilka odcieni naraz)</h3>
+        <div class="row" id="treeRamps"></div>
+        <label class="slider"><span>Rzędy drzew</span><output></output><select id="rowStyle"><option value="contrast">na zmianę jasne i ciemne</option><option value="fade">ciemne z przodu, w głąb wyblakłe</option><option value="mix">każde drzewo inne</option></select></label>
+        <div id="fadeSlider"></div>
+        <label class="check"><input type="checkbox" id="treeSnow"> zimą choinki ze śniegiem</label>
+      </div>
+      <div id="rockLook"><label class="slider"><span>Barwa kamieni i wychodni</span><output></output><select id="rockRamp"></select></label></div>
+      <div class="row" style="margin-top:6px"><button id="reroll">Losuj układ</button><button id="clearZones">Usuń zakresy</button></div>
+      <h3>Pędzel: przekolorowanie faset</h3>
+      <div class="row"><button id="brushPaint">Maluj</button><button id="brushErase">Gumka</button><button id="brushClear">Wyczyść</button></div>
+      <label class="slider"><span>Czym malować</span><output></output><select id="brushMat"></select></label>
+      <div id="brushSliders"></div>
+    </div>
+    <div id="lakeBox">
+      <div class="hint">Kształt dolnego brzegu: „Punkty” albo „Rysuj linię” na pasku nad rysunkiem, tak jak w pagórku. Uchwyt w podglądzie przesuwa lustro wody.</div>
+      <div class="row"><button id="lakeModePoints">Punkty</button><button id="lakeModeDraw">Rysuj linię</button><button id="lakeReset">Reset kształtu</button></div>
+      <label class="slider"><span>Woda</span><output></output><select id="lakeRamp"></select></label>
+      <label class="slider"><span>Gradient faset</span><output></output><select id="lakeGrad"></select></label>
+      <label class="slider"><span>Odwróć jasne/ciemne</span><output></output><input type="checkbox" id="lakeInv"></label>
+      <label class="slider"><span>Domieszka barwy</span><output></output><select id="lakeTint"></select></label>
+      <label class="slider"><span>Brzegi</span><output></output><select id="lakeShore"></select></label>
+      <div id="lakeSliders"></div>
+    </div>
+    <div id="townBox"><div id="townSliders"></div></div>
+    <div id="forestBox">
+      <label class="slider"><span>Idzie pod linią pagórka</span><output></output><select id="forestLink"></select></label>
+      <div class="hint">Las przesuwa się razem z tym pagórkiem. „Zakresy” i przeciągnięcie po rysunku dodają miejsca z drzewami.</div>
+      <div class="row" style="margin-top:6px"><button id="forestZonesMode">Zakresy</button><button id="forestClear">Usuń zakresy</button></div>
+      <div id="forestZones"></div>
+      <div id="forestSliders"></div>
+      <h3>Zieleń choinek</h3>
+      <div class="row" id="forestRamps"></div>
+      <label class="slider"><span>Rzędy drzew</span><output></output><select id="forestRowStyle"><option value="contrast">na zmianę jasne i ciemne</option><option value="fade">ciemne z przodu, w głąb wyblakłe</option><option value="mix">każde drzewo inne</option></select></label>
+      <label class="check"><input type="checkbox" id="forestSnow"> zimą choinki ze śniegiem</label>
+    </div>
+    <div class="row"><button id="reseed">Losuj fasety tej warstwy</button></div>
+  </section>
+  <section>
+    <h2>Pliki</h2>
+    <div class="row"><button id="exportSvg">Pobierz SVG</button><button id="saveProject">Zapisz projekt</button><button id="loadProject">Wczytaj projekt</button></div>
+    <input id="projectFile" type="file" accept=".json,application/json" hidden>
+    <div class="hint" id="notice" aria-live="polite"></div>
+  </section>
+</aside>
+<div class="workspace">
+  <div class="toolbar"><button id="modePreview" class="active">Podgląd</button><button id="modePointsBar">Punkty</button><button id="modeDrawBar">Rysuj linię</button><button id="undo" disabled>Cofnij</button><button id="bg">Tło</button></div>
+  <div class="hint">Biała ramka to kadr skoczka (z paralaksą, jak w grze). Edytowana warstwa jest widoczna w całości, warstwy przed nią są wtedy blade.</div>
+  <label class="row hint"><input type="checkbox" id="showFrame" checked> okienko podglądu skoczka (biała ramka)</label>
+  <label class="row hint">start <input id="camera" type="range" min="0" max="1" step="0.01" value="0.4" style="flex:1" aria-label="Pozycja skoczka"> wybieg</label>
+  <div class="stage" id="stage"><svg id="scene" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</div>
+</main>
+<script src="poly-core.js"></script>
+<script src="poly-structures.js"></script>
+<script src="poly-mountains.js"></script>
+<script src="poly-style.js"></script>
+<script src="poly-hills.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const copy = (o) => JSON.parse(JSON.stringify(o));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// K120, used until a hill of the game is loaded
+const DEMO_FRAME = { W: 1263, H: 474, fovW: 320, fovH: 200, horizon: 0.53 };
+const MAX_LAYERS = 8;
+const KIND_NAMES = { hill: 'pagórek', lake: 'jezioro', town: 'miasteczko', forest: 'las' };
+/** the file stem and the name of a layer in a hill: by its place, back to front (docs/24) */
+const keyOf = (i) => 'near-' + (i + 1);
+
+// ---- the layers: back to front. A hill is edited like a slope (a line, zones of trees and stones, a brush); a lake is faceted water ----
+const HILL = {
+  type: 'hill', visible: true, seed: 1, px: 0.3, haze: 0.08,
+  points: [{ x: 0, y: 36 }, { x: 0.2, y: 28 }, { x: 0.45, y: 38 }, { x: 0.7, y: 26 }, { x: 1, y: 34 }], offset: 0, tilt: 0, scale: 1, foot: null, auto: true, gen: { count: 3, height: 30, valley: 55, vary: 0.5, rough: 0.25, seed: 1 },
+  cover: 'conifer', under: '', coverSummer: '', underSummer: '', band: 14,
+  trees: { zones: [], density: 90, min: 6, max: 14, rows: 2, sink: 18, rowGap: 2, spread: 30, cluster: 20 },
+  treeRamps: ['conifer', 'forest2'], rowStyle: 'contrast', fade: 0.5, treeSnow: true,
+  rocks: { zones: [], density: 10, min: 4, max: 8, sink: 30, snow: 0, ramp: 'rock' },
+  outcrops: { zones: [], height: 8 }, paint: [],
+};
+const LAKE = { type: 'lake', visible: true, seed: 5, px: 0.34, haze: 0.05, level: 30, points: [{ x: 0.15, y: 6 }, { x: 0.3, y: 30 }, { x: 0.5, y: 40 }, { x: 0.7, y: 30 }, { x: 0.85, y: 6 }], stretch: 1, flat: 0.95, plane: 6, angle: 90, gradient: 'linear', gx: 0.5, gy: 0.5, gasp: 1, ginv: false, shine: 0.5, ramp: 'water', tint: 'none', tintAmount: 0.3, shore: 'snow' };
+const TOWN = { type: 'town', visible: true, seed: 97, px: 0.45, haze: 0.06, base: 38, townX: 0.72, townScale: 7, houses: 5 };
+const FOREST = { type: 'forest', visible: true, seed: 11, px: 0.3, haze: 0.06, link: 0, zones: [[0, 1]], drop: 12, rows: 5, rowStep: 8, density: 110, min: 6, max: 13, spread: 30, cluster: 20, treeRamps: ['conifer', 'forest2'], rowStyle: 'contrast', fade: 0.5, treeSnow: true };
+const make = (base, o = {}) => {
+  const out = { ...copy(base), ...copy(o) };
+  if (base.type === 'hill') for (const k of ['trees', 'rocks', 'outcrops']) out[k] = { ...copy(base[k]), ...copy(o[k] ?? {}) };
+  return out;
+};
+const pts = (list) => list.map(([x, y]) => ({ x, y }));
+
+const SCENE = { palette: 'winter-day', light: 135, contrast: 1, irregularity: 0.6, smooth: 0, plane: 12 };
+const PRESETS = {
+  winter: {
+    scene: { ...SCENE },
+    layers: [
+      make(HILL, { seed: 5521, gen: { count: 3, height: 34, valley: 55, vary: 0.5, rough: 0.25, seed: 5 }, px: 0.3, haze: 0.1, points: pts([[0, 40], [0.15, 32], [0.32, 38], [0.5, 27], [0.7, 36], [0.88, 30], [1, 38]]), trees: { zones: [[0.04, 0.34], [0.52, 0.92]], density: 110, min: 6, max: 13, rows: 2, sink: 18, rowGap: 2, spread: 35, cluster: 25 } }),
+      make(TOWN, {}),
+    ],
+  },
+  fjord: {
+    scene: { ...SCENE, palette: 'fjord' },
+    layers: [
+      make(HILL, { seed: 3380, gen: { count: 2.6, height: 30, valley: 50, vary: 0.5, rough: 0.2, seed: 8 }, px: 0.3, haze: 0.14, cover: 'broadleaf', points: pts([[0, 44], [0.2, 36], [0.4, 42], [0.62, 32], [0.85, 40], [1, 36]]), trees: { zones: [[0.1, 0.5]], density: 80, min: 5, max: 11, rows: 2, sink: 18, rowGap: 2, spread: 35, cluster: 25 }, treeRamps: ['broadleaf', 'forest2'] }),
+      make(LAKE, { seed: 41, level: 26, points: pts([[0, 60], [0.2, 95], [0.5, 120], [0.8, 95], [1, 60]]), shore: 'meadow', haze: 0.07, px: 0.34 }),
+      make(HILL, { seed: 5540, auto: false, px: 0.4, haze: 0.04, cover: 'meadow', under: 'rock', band: 16, points: pts([[0, 14], [0.1, 22], [0.22, 48], [0.34, 100], [0.5, 150], [0.66, 100], [0.78, 52], [0.9, 24], [1, 16]]), trees: { zones: [[0, 0.2], [0.82, 1]], density: 70, min: 7, max: 15, rows: 2, sink: 18, rowGap: 2, spread: 40, cluster: 20 } }),
+    ],
+  },
+};
+
+// the picture the preview is composed for: the demo, or the hill of the editor
+let viewFrame = DEMO_FRAME;
+let preset = 'winter', scene, layers, active = 0, camera = 0.4, mode = 'preview', tool = 'trees', brushMat = 'rock';
+/** set by hills-game.js: where the game camera is and the picture of the jump; the parallax a style fixes for a layer */
+let gameView = null;
+let styleParallax = {};
+let showFrame = localStorage.getItem('sj2027.mountains.frame') !== '0';
+const brush = { size: 5 };
+let history = [], drag = null, drawing = null, uid = 0;
+
+function applyPreset(name) {
+  preset = PRESETS[name] ? name : 'winter';
+  const fresh = copy(PRESETS[preset]);
+  scene = { ...SCENE, ...fresh.scene };
+  layers = fresh.layers.map(own);
+  tagHills();
+  active = 0;
+  mode = 'preview';
+  layers.forEach((L, i) => { if (L.type === 'hill' && L.auto) L.points = lineFrom(L.gen, layerSizeOf(viewFrame, i).w, 66); });
+}
+const own = (L) => { L.uid = ++uid; return L; };
+/** every hill has a number of its own, by which a forest is tied to it (the list may be reordered) */
+function tagHills() {
+  const seen = new Set();
+  let top = Math.max(0, ...layers.map((L) => (L.type === 'hill' ? L.tag || 0 : 0)));
+  for (const L of layers) if (L.type === 'hill') { if (!L.tag || seen.has(L.tag)) L.tag = ++top; seen.add(L.tag); }
+}
+/** the hill a forest follows: the tied one, or the nearest behind it */
+function hostOf(i) {
+  const hills = layers.map((L, k) => (L.type === 'hill' ? k : -1)).filter((k) => k >= 0);
+  return hills.find((k) => layers[k].tag === layers[i].link) ?? [...hills].reverse().find((k) => k < i) ?? hills[0] ?? -1;
+}
+
+// ---- geometry of a layer, as the game has it ----
+const parallaxOf = (L, i) => {
+  // a forest moves with its hill
+  if (L.type === 'forest') { const k = hostOf(i); if (k >= 0) return parallaxOf(layers[k], k); }
+  const px = typeof styleParallax[keyOf(i)] === 'number' ? styleParallax[keyOf(i)] : L.px;
+  return { px, py: +(px * 0.67).toFixed(3) };
+};
+const visibleIdx = () => layers.map((L, i) => (L.visible ? i : -1)).filter((i) => i >= 0);
+const horizonRow = (frame, py) => frame.horizon * frame.fovH + 0.4 * py * Math.max(0, frame.H - frame.fovH);
+function layerSizeOf(frame, i) {
+  const { px, py } = parallaxOf(layers[i], i);
+  return { w: Math.ceil(frame.fovW + px * Math.max(0, frame.W - frame.fovW)), h: Math.ceil(frame.fovH + py * Math.max(0, frame.H - frame.fovH)) };
+}
+
+const drawn = new Map();
+/** the options of PolyHills for one layer */
+function optionsOf(i, frame, palette) {
+  const L = layers[i], { py } = parallaxOf(L, i), horizon = horizonRow(frame, py);
+  const o = { ...L, palette, light: scene.light, contrast: scene.contrast, irregularity: scene.irregularity, smooth: scene.smooth, plane: scene.plane, horizon, id: 'nh-' + L.uid };
+  if (L.type === 'lake') o.lake = { level: L.level, points: L.points, stretch: L.stretch, flat: L.flat, plane: L.plane, angle: L.angle, gradient: L.gradient, gx: L.gx, gy: L.gy, gasp: L.gasp, ginv: L.ginv, shine: L.shine, ramp: L.ramp, tint: L.tint, tintAmount: L.tintAmount, shore: L.shore, seed: L.seed };
+  if (L.type === 'town') { o.base = horizon + L.base; o.town = true; }
+  if (L.type === 'forest') { const k = hostOf(i); o.host = k < 0 ? null : optionsOf(k, frame, palette); }
+  return o;
+}
+/** one layer in its own pixels; the preview and the saved file use the same call */
+function layerMarkup(i, frame = viewFrame, palette = scene.palette) {
+  const { w, h } = layerSizeOf(frame, i), o = optionsOf(i, frame, palette);
+  const stamp = JSON.stringify([w, h, o]);
+  const known = drawn.get(stamp);
+  if (known) return known;
+  const out = PolyHills.layer(o, w, h);
+  if (drawn.size > 80) drawn.clear();
+  drawn.set(stamp, out);
+  return out;
+}
+
+const sky = () => (PolyCore.palettes[scene.palette] || PolyCore.palettes.fjord).sky;
+function cameraNow() {
+  if (gameView) return gameView.camera(camera);
+  return { gx: camera * Math.max(0, viewFrame.W - viewFrame.fovW), gy: 0.4 * Math.max(0, viewFrame.H - viewFrame.fovH) };
+}
+const hillOf = () => (layers[active]?.type === 'hill' ? layers[active] : null);
+/** a layer with a line to edit: a hill or a lake */
+const lineOf = () => (['hill', 'lake'].includes(layers[active]?.type) ? layers[active] : null);
+const editing = () => mode !== 'preview';
+
+/**
+ * The drawing: the selected layer in full, the others where the camera of this moment places them against it. The white
+ * frame is what the jumper sees, with the jump itself drawn in it.
+ */
+function sceneMarkup(guides = true) {
+  const i0 = clamp(active, 0, layers.length - 1), own = parallaxOf(layers[i0], i0), size = layerSizeOf(viewFrame, i0), { gx, gy } = cameraNow();
+  const { fovW: fw, fovH: fh, W, H } = viewFrame;
+  const fx = gx * own.px, fy = gy * own.py;
+  let out = '<rect x="-50" y="-50" width="' + (size.w + 100) + '" height="' + (size.h + 100) + '" fill="' + sky() + '"/>';
+  let front = false;
+  for (const i of visibleIdx()) {
+    const p = parallaxOf(layers[i], i);
+    out += '<g opacity="' + (guides && front && editing() ? 0.18 : 1) + '" transform="translate(' + (gx * (own.px - p.px)).toFixed(2) + ' ' + (gy * (own.py - p.py)).toFixed(2) + ')">' + layerMarkup(i) + '</g>';
+    front ||= i === i0;
+  }
+  if (!guides) return { size, body: out };
+  if (showFrame) {
+    if (gameView?.art) out += '<svg x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" viewBox="' + gx + ' ' + gy + ' ' + fw + ' ' + fh + '" pointer-events="none"><image href="' + gameView.art + '" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/></svg>';
+    out += '<path d="M0 0h' + size.w + 'v' + size.h + 'h' + -size.w + 'Z M' + fx + ' ' + fy + 'h' + fw + 'v' + fh + 'h' + -fw + 'Z" fill="#000" fill-opacity=".35" fill-rule="evenodd" pointer-events="none"/>';
+    out += '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="none" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+  }
+  return { size, body: out + guideMarkup(i0, size, own) };
+}
+
+/** what the current tool shows over the layer */
+function guideMarkup(i, size, own) {
+  const L = layers[i], hy = horizonRow(viewFrame, own.py);
+  let out = '';
+  if (L.type === 'lake' && mode === 'preview') out += '<circle data-lake="1" cx="' + size.w / 2 + '" cy="' + (hy + L.level + 4) + '" r="5" fill="#ffcd66" stroke="#24364a" style="cursor:move"/>';
+  if (L.type === 'town') return out;
+  if (L.type === 'forest') return mode === 'zone' ? zoneGuide(L.zones, '#65f0b2', size) : out;
+  const a = anchorsPx(L, size.w, hy);
+  if (mode === 'points' || mode === 'draw') {
+    const at = PolyHills.spline(a), xs = [];
+    for (let x = a[0].x; x <= a[a.length - 1].x; x += 4) xs.push(x);
+    out += '<path d="M' + xs.map((x) => x.toFixed(1) + ' ' + at(x).toFixed(1)).join('L') + '" stroke="#ffcc62" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+    if (mode === 'points') out += a.map((p, k) => '<circle data-point="' + k + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + Math.max(2.5, size.w / 230) + '" fill="#ffce66" stroke="#24364a" stroke-width="1.4" vector-effect="non-scaling-stroke" style="cursor:grab"/>').join('');
+    if (drawing?.length > 1) out += '<polyline points="' + drawing.map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + '" fill="none" stroke="#fff0bf" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
+  }
+  if (mode === 'zone' && L.type === 'hill') out += zoneGuide(zonesOf(L), TOOLS[tool].color, size);
+  if (mode === 'paint' && L.type === 'hill') out += L.paint.map((q) => '<circle cx="' + (q.x * size.w).toFixed(1) + '" cy="' + (hy + q.y).toFixed(1) + '" r="' + q.r + '" fill="none" stroke="' + (q.m === 'erase' ? '#ff7f7f' : '#ffce79') + '" opacity=".6" vector-effect="non-scaling-stroke" pointer-events="none"/>').join('');
+  return out;
+}
+
+function zoneGuide(zones, color, size) {
+  const all = zones.map((z) => ({ z, draft: false }));
+  if (drag?.zone) all.push({ z: [drag.a / size.w, drag.z / size.w], draft: true });
+  let out = '';
+  for (const { z, draft } of all) {
+    const x0 = Math.min(...z) * size.w, x1 = Math.max(...z) * size.w;
+    out += '<rect x="' + x0.toFixed(1) + '" y="0" width="' + (x1 - x0).toFixed(1) + '" height="' + size.h + '" fill="' + color + '" opacity="' + (draft ? 0.22 : 0.1) + '" pointer-events="none"/>';
+    for (const x of [x0, x1]) out += '<path d="M' + x.toFixed(1) + ' 0V' + size.h + '" stroke="' + color + '" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+  }
+  return out;
+}
+
+function render() {
+  const pic = sceneMarkup();
+  $('scene').setAttribute('viewBox', '0 0 ' + pic.size.w + ' ' + pic.size.h);
+  $('scene').innerHTML = pic.body;
+  syncUI();
+}
+let queued = false;
+function later() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; render(); });
+}
+
+// ---- the line of a hill ----
+/** the points of a hill in layer pixels (offset and tilt put in), as PolyHills reads them */
+const anchorsPx = (L, w, hy) => L.type === 'lake' ? L.points.map((p) => ({ x: p.x * w, y: hy + L.level + p.y * L.stretch })) : PolyHills.anchors({ ...L, horizon: hy }, w);
+function cleanLine(p, w) {
+  const a = p.filter((q) => Number.isFinite(q.x) && Number.isFinite(q.y)).map((q) => ({ x: clamp(q.x, 0, w), y: q.y })).sort((q, r) => q.x - r.x), out = [];
+  for (const q of a) { if (out.length && q.x - out[out.length - 1].x < w * 0.003) out[out.length - 1] = q; else out.push(q); }
+  return out.length < 2 ? [{ x: 0, y: out[0]?.y ?? 0 }, { x: w, y: out[0]?.y ?? 0 }] : out;
+}
+/** stores a line given in layer pixels */
+function setAnchors(L, p, w, hy) {
+  if (L.type === 'lake') { L.points = cleanLine(p, w).map((q) => ({ x: +(q.x / w).toFixed(4), y: +Math.max(1, (q.y - hy - L.level) / L.stretch).toFixed(1) })); return; }
+  L.points = cleanLine(p, w).map((q) => ({ x: +(q.x / w).toFixed(4), y: +(q.y - hy - L.offset - L.tilt * (q.x / w - 0.5)).toFixed(2) }));
+}
+/** a freehand stroke as a few points: the mean of the stroke in steps across */
+function simplify(raw, w) {
+  const step = w / 36, a = raw[0].x, z = raw[raw.length - 1].x, out = [raw[0]];
+  for (let x = a + step; x < z - step * 0.5; x += step) {
+    const near = raw.filter((q) => Math.abs(q.x - x) <= step / 2);
+    if (near.length) out.push({ x, y: near.reduce((s, q) => s + q.y, 0) / near.length });
+  }
+  out.push(raw[raw.length - 1]);
+  return out;
+}
+
+/** a ridge from the sliders: peaks across the layer (count per view of 320), their height, the depth of the valleys between them */
+function lineFrom(g, w, base) {
+  const r = PolyCore.rng(g.seed * 7919 + 13), n = Math.max(1, Math.round(g.count * w / 320)), out = [];
+  const peaks = Array.from({ length: n }, (_, i) => ({ x: (i + 0.5 + (r() - 0.5) * 0.5 * g.vary) / n, h: g.height * (1 - g.vary * 0.6 * r()) }));
+  out.push({ x: 0, y: base - peaks[0].h * (0.45 + 0.3 * r()) });
+  peaks.forEach((p, i) => {
+    out.push({ x: p.x, y: base - p.h });
+    const next = peaks[i + 1];
+    if (!next) return;
+    const low = Math.min(p.h, next.h) * (1 - g.valley / 100);
+    const mid = (p.x + next.x) / 2 + (r() - 0.5) * 0.3 / n;
+    out.push({ x: mid, y: base - low });
+    if (g.rough > 0.05) for (const x of [p.x + (mid - p.x) * 0.5, mid + (next.x - mid) * 0.5]) out.push({ x, y: base - mix2(p.h, low, 0.5) - (r() - 0.3) * g.height * g.rough * 0.35 });
+  });
+  out.push({ x: 1, y: base - peaks[n - 1].h * (0.45 + 0.3 * r()) });
+  return out.sort((a, b) => a.x - b.x).map((q) => ({ x: +q.x.toFixed(4), y: +q.y.toFixed(1) }));
+}
+const mix2 = (a, b, t) => a + (b - a) * t;
+/** puts the sliders' ridge into a hill (it stays level at its lowest, 40 px under the horizon) */
+function regenerate(L) {
+  if (!L.auto) return;
+  const w = geo().w;
+  L.points = lineFrom(L.gen, w, 66);
+}
+
+// ---- trees, stones, outcrops: zones along the layer, like the slopes ----
+const TOOLS = {
+  trees: { button: 'modeTrees', key: 'trees', color: '#65f0b2', hint: 'Przeciągnij po podglądzie zakres w osi X: choinki staną za grzbietem wybranego pagórka, podstawa jest zasłonięta.' },
+  rocks: { button: 'modeRocks', key: 'rocks', color: '#ffce79', hint: 'Obłe głazy za grzbietem wybranego pagórka.' },
+  outcrops: { button: 'modeOutcrops', key: 'outcrops', color: '#c9b6ff', hint: 'Skała prześwitująca przez pokrycie pod grzbietem. Jeden zakres = jedna skała.' },
+};
+const zonesOf = (L, t = tool) => L[TOOLS[t].key].zones;
+const mergedZones = (z) => {
+  const a = z.map(([l, r]) => [clamp(Math.min(l, r), 0, 1), clamp(Math.max(l, r), 0, 1)]).filter((q) => q[1] - q[0] > 0.001).sort((p, q) => p[0] - q[0]), out = [];
+  for (const q of a) { if (out.length && q[0] <= out[out.length - 1][1]) out[out.length - 1][1] = Math.max(out[out.length - 1][1], q[1]); else out.push([...q]); }
+  return out;
+};
+
+// ---- panel ----
+const sceneSliders = [['light', 'Kierunek światła', 0, 180, 5], ['contrast', 'Siła faset', 0.2, 1.6, 0.05], ['irregularity', 'Nieregularność', 0, 1, 0.05], ['smooth', 'Wygładzenie faset', 0, 1, 0.05], ['plane', 'Rozmiar faset (px)', 5, 30, 1]];
+const commonSliders = [['px', 'Paralaksa (mniej = dalej)', 0.04, 0.8, 0.01], ['haze', 'Perspektywa powietrzna', 0, 0.8, 0.01]];
+const lineSliders = [['scale', 'Wysokość reliefu ×', 0.2, 3, 0.05], ['offset', 'Przesunięcie ↓ (px)', -60, 100, 1], ['tilt', 'Nachylenie (px)', -60, 60, 1]];
+const genSliders = [['count', 'Gęstość: szczyty na kadr', 0.6, 8, 0.1], ['height', 'Wysokość szczytów (px)', 4, 120, 1], ['valley', 'Głębokość dolin %', 0, 95, 1], ['vary', 'Zróżnicowanie szczytów', 0, 1, 0.05], ['rough', 'Poszarpanie grzbietu', 0, 1, 0.05]];
+const surfaceSliders = [['band', 'Pas pokrycia nad „pod pokryciem” (px)', 4, 80, 1]];
+const treeSliders = [['density', 'Liczba (na całą szerokość)', 0, 400, 1], ['max', 'Wysokość maks. (px)', 3, 40, 0.5], ['min', 'Wysokość min. (px)', 2, 36, 0.5], ['rows', 'Rzędy', 1, 5, 1], ['spread', 'Rozrzut wielkości %', 0, 100, 1], ['sink', 'Schowane za grzbietem %', 0, 60, 1], ['rowGap', 'Odstęp rzędów (px)', 0, 14, 0.5], ['cluster', 'Skupienie w grupy %', 0, 100, 1]];
+const rockSliders = [['density', 'Liczba (na całą szerokość)', 0, 80, 1], ['max', 'Wysokość maks. (px)', 2, 24, 0.5], ['min', 'Wysokość min. (px)', 1, 20, 0.5], ['sink', 'Schowane za grzbietem %', 0, 60, 1], ['snow', 'Śnieg na kamieniach %', 0, 100, 1]];
+const outcropSliders = [['height', 'Wysokość skały (px)', 3, 30, 0.5]];
+const brushSliders = [['size', 'Rozmiar pędzla (px)', 2, 24, 0.5]];
+const lakeSliders = [
+  ['level', 'Lustro wody (↓ od horyzontu)', -40, 200, 1], ['stretch', 'Głębokość ×', 0.2, 4, 0.05], ['flat', 'Płaskość górnej krawędzi', 0, 1, 0.05],
+  ['plane', 'Rozmiar faset wody (px)', 2, 30, 0.5], ['angle', 'Kierunek / kąt startu gradientu (90 = od dalekiego brzegu w dół)', 0, 360, 5], ['gx', 'Środek gradientu: poziomo', 0, 1, 0.01], ['gy', 'Środek gradientu: pionowo', 0, 1, 0.01], ['gasp', 'Szerokość elipsy / stożka ×', 0.2, 4, 0.05], ['shine', 'Jasne fasety', 0, 1, 0.05], ['tintAmount', 'Siła domieszki', 0, 1, 0.05],
+];
+const townSliders = [['base', 'Brzeg (↓ od horyzontu)', -10, 90, 1], ['townX', 'Miasteczko: położenie', 0, 2.5, 0.01], ['townScale', 'Miasteczko: skala', 4, 16, 0.5], ['houses', 'Domki', 2, 14, 1]];
+
+function snapshot() { return copy({ scene, layers, active, preset }); }
+function remember() { history.push(snapshot()); if (history.length > 60) history.shift(); $('undo').disabled = false; }
+function undo() {
+  const p = history.pop();
+  if (!p) return;
+  ({ scene, layers, active, preset } = p);
+  built = '';
+  $('undo').disabled = !history.length;
+  render();
+}
+
+function sliders(box, list, target, onChange) {
+  box.innerHTML = '';
+  for (const [key, label, min, max, step] of list) {
+    const l = document.createElement('label');
+    l.className = 'slider';
+    l.innerHTML = '<span>' + label + '</span><output></output><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" aria-label="' + label + '">';
+    const input = l.querySelector('input'), out = l.querySelector('output');
+    input.value = target[key] ?? 0;
+    out.textContent = target[key] ?? 0;
+    input.onpointerdown = remember;
+    input.onkeydown = (e) => { if (e.key.startsWith('Arrow')) remember(); };
+    input.oninput = () => {
+      target[key] = +input.value;
+      out.textContent = input.value;
+      // a pair of heights keeps min <= max
+      if (key === 'min') target.max = Math.max(target.max, +input.value);
+      if (key === 'max') target.min = Math.min(target.min, +input.value);
+      onChange?.(key);
+      later();
+    };
+    box.append(l);
+  }
+}
+function options(select, list, value) {
+  select.innerHTML = '';
+  for (const [v, label] of list) select.add(new Option(label, v));
+  select.value = value;
+}
+const COVER_LIST = PolyHills.COVERS;
+
+let built = '';
+function syncUI() {
+  active = clamp(active, 0, layers.length - 1);
+  const L = layers[active];
+  $('preset').value = preset;
+  $('palette').value = scene.palette;
+  $('undo').disabled = !history.length;
+  for (const [id, m] of [['modePreview', 'preview'], ['modePointsBar', 'points'], ['modeDrawBar', 'draw'], ['modePoints', 'points'], ['modeDraw', 'draw']]) $(id).classList.toggle('active', mode === m);
+  for (const [t, v] of Object.entries(TOOLS)) $(v.button).classList.toggle('active', mode === 'zone' && tool === t);
+  $('brushPaint').classList.toggle('active', mode === 'paint' && brushMat !== 'erase');
+  $('brushErase').classList.toggle('active', mode === 'paint' && brushMat === 'erase');
+  $('scene').style.cursor = mode === 'preview' ? '' : 'crosshair';
+  const isHill = L.type === 'hill';
+  for (const id of ['modePointsBar', 'modeDrawBar']) $(id).disabled = L.type === 'town' || L.type === 'forest';
+  // the lists and sliders are rebuilt only when what they edit changes: rebuilding would drop a drag
+  const now = [active, L.uid, layers.map((q) => q.uid + ':' + +q.visible + q.type).join(','), mode, tool, L.foot === null, scene.palette].join('|');
+  if (built === now) return;
+  built = now;
+  $('layerList').innerHTML = layers.map((q, i) => '<div class="layer' + (i === active ? ' active' : '') + '" data-layer="' + i + '"><span class="name">' + (i + 1) + ' · ' + KIND_NAMES[q.type] + '</span>' +
+    '<button data-eye="' + i + '" title="Widoczność">' + (q.visible ? '◉' : '○') + '</button><button data-up="' + i + '" title="Bliżej skoczka (później na liście)">▲</button><button data-down="' + i + '" title="Dalej od skoczka">▼</button>' +
+    '<button data-dup="' + i + '" title="Powiel">⧉</button><button data-del="' + i + '" title="Usuń">×</button></div>').join('');
+  for (const id of ['addHill', 'addLake', 'addTown']) $(id).disabled = layers.length >= MAX_LAYERS;
+  $('addForest').disabled = layers.length >= MAX_LAYERS || !layers.some((q) => q.type === 'hill');
+  sliders($('sceneSliders'), sceneSliders, scene);
+  $('layerTitle').textContent = 'Warstwa ' + (active + 1) + ': ' + KIND_NAMES[L.type];
+  // the parallax of a forest is its hill's
+  sliders($('commonSliders'), L.type === 'forest' ? commonSliders.filter(([k]) => k !== 'px') : commonSliders, L);
+  $('forestBox').hidden = L.type !== 'forest';
+  if (L.type === 'forest') forestUI(L);
+  $('hillBox').hidden = !isHill;
+  $('lakeBox').hidden = L.type !== 'lake';
+  $('townBox').hidden = L.type !== 'town';
+  if (isHill) hillUI(L);
+  if (L.type === 'lake') {
+    options($('lakeRamp'), PolyHills.WATERS, L.ramp);
+    options($('lakeTint'), [['none', 'brak'], ...PolyHills.WATERS.filter(([v]) => v !== L.ramp)], L.tint);
+    options($('lakeShore'), PolyHills.SHORES, L.shore);
+    options($('lakeGrad'), [['linear', 'liniowy (jeden kierunek)'], ['bi', 'dwukierunkowy (od środka)'], ['ellipse', 'eliptyczny'], ['conic', 'stożkowy (conical)']], L.gradient || 'linear');
+    $('lakeInv').checked = !!L.ginv;
+    sliders($('lakeSliders'), lakeSliders, L);
+    for (const [id, m] of [['lakeModePoints', 'points'], ['lakeModeDraw', 'draw']]) $(id).classList.toggle('active', mode === m);
+  }
+  if (L.type === 'town') sliders($('townSliders'), townSliders, L);
+}
+
+const forestSliders = [['drop', 'Pierwszy rząd pod linią (px)', -10, 120, 1], ['rows', 'Rzędy', 1, 14, 1], ['rowStep', 'Odstęp rzędów w dół (px)', 2, 30, 0.5], ['density', 'Drzew w rzędzie (na całą szerokość)', 5, 400, 1], ['max', 'Wysokość maks. (px)', 3, 40, 0.5], ['min', 'Wysokość min. (px)', 2, 36, 0.5], ['spread', 'Rozrzut wielkości %', 0, 100, 1], ['cluster', 'Skupienie w grupy %', 0, 100, 1]];
+function treeRampChecks(box, L) {
+  box.innerHTML = '';
+  for (const [id, label] of PolyHills.TREE_RAMPS) {
+    const l = document.createElement('label');
+    l.className = 'check';
+    l.innerHTML = '<input type="checkbox"> ' + label;
+    const input = l.querySelector('input');
+    input.checked = L.treeRamps.includes(id);
+    input.onchange = () => {
+      remember();
+      const set = new Set(L.treeRamps);
+      if (input.checked) set.add(id); else set.delete(id);
+      L.treeRamps = set.size ? PolyHills.TREE_RAMPS.map(([v]) => v).filter((v) => set.has(v)) : [id];
+      built = '';
+      render();
+    };
+    box.append(l);
+  }
+}
+function forestUI(L) {
+  const hills = layers.map((q, i) => [q, i]).filter(([q]) => q.type === 'hill');
+  const host = hostOf(active);
+  options($('forestLink'), hills.map(([q, i]) => [q.tag, 'warstwa ' + (i + 1) + ': pagórek']), host < 0 ? '' : layers[host].tag);
+  sliders($('forestSliders'), forestSliders, L);
+  $('forestZonesMode').classList.toggle('active', mode === 'zone');
+  $('forestZones').innerHTML = L.zones.map((z, i) => '<div class="zone"><small>' + Math.round(z[0] * 100) + '–' + Math.round(z[1] * 100) + '% szerokości</small><button data-zone="' + i + '" title="Usuń">×</button></div>').join('') || '<small>Brak zakresów: las jest pusty.</small>';
+  treeRampChecks($('forestRamps'), L);
+  $('forestRowStyle').value = L.rowStyle;
+  $('forestSnow').checked = L.treeSnow;
+}
+
+function hillUI(L) {
+  sliders($('lineSliders'), lineSliders, L);
+  $('auto').checked = L.auto;
+  sliders($('genSliders'), L.auto ? genSliders : [], L.gen, () => regenerate(L));
+  $('hasFoot').checked = L.foot !== null;
+  $('footSlider').innerHTML = '';
+  if (L.foot !== null) sliders($('footSlider'), [['foot', 'Stopa (↓ od horyzontu, px)', -10, 160, 1]], L);
+  options($('cover'), COVER_LIST, L.cover);
+  options($('under'), [['', 'to samo (bez podziału)'], ...COVER_LIST], L.under);
+  const melt = (v) => (PolyHills.COVERS.find(([id]) => id === (v === 'snow' ? 'meadow' : v)) ?? ['', 'to samo'])[1];
+  options($('coverSummer'), [['', 'automatycznie (' + melt(L.cover) + ')'], ...COVER_LIST], L.coverSummer ?? '');
+  options($('underSummer'), [['', L.under ? 'automatycznie (' + melt(L.under) + ')' : 'to samo'], ...COVER_LIST], L.underSummer ?? '');
+  sliders($('surfaceSliders'), L.under || L.underSummer ? surfaceSliders : [], L);
+  for (const [t, v] of Object.entries(TOOLS)) $(t + 'Sliders').hidden = t !== tool;
+  $('toolHint').textContent = TOOLS[tool].hint;
+  sliders($('treesSliders'), treeSliders, L.trees);
+  sliders($('rocksSliders'), rockSliders, L.rocks);
+  sliders($('outcropsSliders'), outcropSliders, L.outcrops);
+  $('treesSliders').hidden = tool !== 'trees';
+  $('rocksSliders').hidden = tool !== 'rocks';
+  $('outcropsSliders').hidden = tool !== 'outcrops';
+  $('zoneList').innerHTML = zonesOf(L).map((z, i) => '<div class="zone"><small>' + Math.round(z[0] * 100) + '–' + Math.round(z[1] * 100) + '% szerokości</small><button data-zone="' + i + '" title="Usuń">×</button></div>').join('') || '<small>Brak zakresów. Przeciągnij po podglądzie.</small>';
+  $('treeLook').hidden = tool !== 'trees';
+  $('rockLook').hidden = tool === 'trees';
+  treeRampChecks($('treeRamps'), L);
+  $('rowStyle').value = L.rowStyle;
+  $('fadeSlider').innerHTML = '';
+  if (L.rowStyle === 'fade') sliders($('fadeSlider'), [['fade', 'Jak bardzo blakną tylne rzędy', 0, 1, 0.05]], L);
+  $('treeSnow').checked = L.treeSnow;
+  options($('rockRamp'), PolyHills.ROCK_RAMPS, L.rocks.ramp);
+  options($('brushMat'), COVER_LIST, brushMat === 'erase' ? 'rock' : brushMat);
+  sliders($('brushSliders'), brushSliders, brush);
+}
+
+// ---- editing on the drawing ----
+function pointer(e) {
+  const at = $('scene').createSVGPoint();
+  at.x = e.clientX;
+  at.y = e.clientY;
+  return at.matrixTransform($('scene').getScreenCTM().inverse());
+}
+function setMode(m) {
+  mode = m;
+  built = '';
+  render();
+}
+const geo = () => { const i = active, s = layerSizeOf(viewFrame, i); return { w: s.w, h: s.h, hy: horizonRow(viewFrame, parallaxOf(layers[i], i).py) }; };
+
+$('scene').addEventListener('pointerdown', (e) => {
+  const L = layers[active], g = geo();
+  if (e.target.closest('[data-lake]') && L.type === 'lake') { remember(); drag = { lake: true }; }
+  else if ((!lineOf() && !(L.type === 'forest' && mode === 'zone')) || mode === 'preview' || e.button !== 0) return;
+  else {
+    const p = pointer(e);
+    remember();
+    if (mode === 'points' || mode === 'draw') { if (L.auto) { L.auto = false; built = ''; } }
+    if (L.type === 'lake' && (mode === 'zone' || mode === 'paint')) return;
+    if (L.type === 'forest' && mode !== 'zone') return;
+    if (mode === 'zone') drag = { zone: true, a: clamp(p.x, 0, g.w), z: clamp(p.x, 0, g.w) };
+    else if (mode === 'paint') { drag = { paint: true }; dab(L, p, g); }
+    else if (mode === 'draw') { drawing = [p]; drag = { draw: true, original: anchorsPx(L, g.w, g.hy) }; }
+    else {
+      const a = anchorsPx(L, g.w, g.hy), hit = e.target.dataset.point;
+      let idx = hit === undefined ? -1 : +hit;
+      if (idx < 0) { a.push({ x: p.x, y: p.y }); a.sort((q, r) => q.x - r.x); idx = a.findIndex((q) => q.x === p.x && q.y === p.y); setAnchors(L, a, g.w, g.hy); }
+      drag = { pts: a, idx };
+    }
+  }
+  e.preventDefault();
+  $('scene').setPointerCapture(e.pointerId);
+  render();
+});
+$('scene').addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const L = layers[active], g = geo(), p = pointer(e);
+  if (drag.lake) {
+    L.level = clamp(Math.round(p.y - 4 - g.hy), -20, 100);
+    built = '';
+  } else if (drag.zone) drag.z = clamp(p.x, 0, g.w);
+  else if (drag.paint) dab(L, p, g);
+  else if (drag.draw) { const last = drawing[drawing.length - 1]; if (Math.hypot(last.x - p.x, last.y - p.y) > g.w / 500) drawing.push(p); }
+  else {
+    const { pts: a, idx } = drag;
+    p.x = clamp(p.x, idx === 0 ? 0 : a[idx - 1].x + g.w * 0.004, idx === a.length - 1 ? g.w : a[idx + 1].x - g.w * 0.004);
+    if (idx === 0 && p.x < g.w * 0.012) p.x = 0;
+    if (idx === a.length - 1 && p.x > g.w * 0.988) p.x = g.w;
+    a[idx] = p;
+    setAnchors(L, a, g.w, g.hy);
+  }
+  later();
+});
+function finish(e) {
+  if (!drag) return;
+  const L = layers[active], g = geo();
+  if (drag.zone && e?.type === 'pointerup') {
+    const a = Math.min(drag.a, drag.z) / g.w, z = Math.max(drag.a, drag.z) / g.w;
+    if (z - a > 0.005) {
+      const list = L.type === 'forest' ? L.zones : zonesOf(L);
+      list.push([+a.toFixed(4), +z.toFixed(4)]);
+      // outcrops stay separate: one range is one rock
+      if (tool !== 'outcrops' || L.type === 'forest') list.splice(0, list.length, ...mergedZones(list));
+    }
+  } else if (drag.draw && drawing.length > 2) {
+    const raw = drawing.slice().sort((q, r) => q.x - r.x);
+    const a = raw[0].x, z = raw[raw.length - 1].x;
+    if (z - a > g.w * 0.02) {
+      const keep = drag.original.filter((q) => q.x < a - g.w * 0.02 || q.x > z + g.w * 0.02);
+      setAnchors(L, [...keep, ...simplify(raw, g.w)], g.w, g.hy);
+    }
+  }
+  drawing = null;
+  drag = null;
+  built = '';
+  render();
+}
+for (const type of ['pointerup', 'pointercancel']) $('scene').addEventListener(type, finish);
+$('scene').addEventListener('contextmenu', (e) => {
+  const L = hillOf();
+  if (mode !== 'points' || !L || e.target.dataset.point === undefined) return;
+  e.preventDefault();
+  const g = geo(), a = anchorsPx(L, g.w, g.hy);
+  if (a.length <= 2) return;
+  remember();
+  a.splice(+e.target.dataset.point, 1);
+  setAnchors(L, a, g.w, g.hy);
+  render();
+});
+/** the brush: circles that recolour the facets under them (kept in the hill's own pixels, below its horizon) */
+function dab(L, p, g) {
+  const last = L.paint[L.paint.length - 1], r = brush.size;
+  if (last && Math.hypot(last.x * g.w - p.x, last.y + g.hy - p.y) < r * 0.6) return;
+  L.paint.push({ x: +(p.x / g.w).toFixed(4), y: +(p.y - g.hy).toFixed(1), r, m: brushMat });
+}
+
+// ---- files ----
+function download(name, data, type) {
+  const url = URL.createObjectURL(new Blob([data], { type })), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const projectData = () => ({ kind: 'sj2027-hills', version: 1, preset, scene, layers: layers.map((L) => { const { uid: _, ...rest } = L; return rest; }) });
+const BASES = { hill: HILL, lake: LAKE, town: TOWN, forest: FOREST };
+function loadProjectData(p) {
+  if (p?.kind !== 'sj2027-hills' || p.version !== 1 || !Array.isArray(p.layers)) throw new Error('to nie jest projekt pagórków w tej wersji');
+  preset = PRESETS[p.preset] ? p.preset : 'winter';
+  scene = { ...SCENE, ...copy(p.scene ?? {}) };
+  layers = p.layers.filter((L) => BASES[L?.type]).slice(0, MAX_LAYERS).map((L) => own(make(BASES[L.type], L)));
+  if (!layers.length) layers = copy(PRESETS[preset].layers).map(own);
+  tagHills();
+  active = 0;
+  mode = 'preview';
+  built = '';
+}
+
+const again = () => { built = ''; render(); };
+const newLayer = (type) => {
+  if (layers.length >= MAX_LAYERS) return;
+  remember();
+  const L = own(make(BASES[type], { seed: 100 + layers.length * 37 }));
+  // a new layer goes in front of the selected one, and a little nearer than it
+  const at = layers[active] ? parallaxOf(layers[active], active).px : 0.3;
+  L.px = +clamp(at + 0.04, 0.04, 0.8).toFixed(2);
+  if (type === 'forest') {
+    const host = hillOf() ? active : [...layers.keys()].reverse().find((k) => layers[k].type === 'hill');
+    L.link = layers[host].tag;
+    // in front of its hill
+    active = host;
+  }
+  layers.splice(active + 1, 0, L);
+  active++;
+  tagHills();
+  mode = 'preview';
+  if (type === 'hill') regenerate(L);
+  again();
+};
+$('addHill').onclick = () => newLayer('hill');
+$('addLake').onclick = () => newLayer('lake');
+$('addTown').onclick = () => newLayer('town');
+$('addForest').onclick = () => newLayer('forest');
+$('forestLink').onchange = () => { remember(); layers[active].link = +$('forestLink').value; again(); };
+$('forestZonesMode').onclick = () => setMode(mode === 'zone' ? 'preview' : 'zone');
+$('forestClear').onclick = () => { remember(); layers[active].zones = []; again(); };
+$('forestZones').onclick = (e) => { const b = e.target.closest('[data-zone]'); if (!b) return; remember(); layers[active].zones.splice(+b.dataset.zone, 1); again(); };
+$('forestRowStyle').onchange = () => { remember(); layers[active].rowStyle = $('forestRowStyle').value; render(); };
+$('forestSnow').onchange = () => { remember(); layers[active].treeSnow = $('forestSnow').checked; render(); };
+$('coverSummer').onchange = () => { remember(); hillOf().coverSummer = $('coverSummer').value; again(); };
+$('underSummer').onchange = () => { remember(); hillOf().underSummer = $('underSummer').value; again(); };
+$('layerList').onclick = (e) => {
+  const t = (name) => e.target.closest('[data-' + name + ']');
+  const n = (name) => +t(name).dataset[name];
+  if (t('eye')) { remember(); const L = layers[n('eye')]; L.visible = !L.visible; }
+  else if (t('up') || t('down')) {
+    const i = t('up') ? n('up') : n('down'), j = t('up') ? i + 1 : i - 1;
+    if (j < 0 || j >= layers.length) return;
+    remember();
+    [layers[i], layers[j]] = [layers[j], layers[i]];
+    if (active === i) active = j; else if (active === j) active = i;
+  } else if (t('dup')) {
+    if (layers.length >= MAX_LAYERS) return;
+    remember();
+    const i = n('dup'), c = own(copy(layers[i]));
+    c.seed += 7;
+    layers.splice(i + 1, 0, c);
+    active = i + 1;
+    tagHills();
+  } else if (t('del')) {
+    if (layers.length < 2) return;
+    remember();
+    const i = n('del');
+    layers.splice(i, 1);
+    active = Math.min(active > i || active === layers.length ? active - 1 : active, layers.length - 1);
+  } else if (t('layer')) { active = n('layer'); if (!hillOf() || !lineOf()) mode = lineOf() && (mode === 'points' || mode === 'draw') ? mode : 'preview'; }
+  else return;
+  again();
+};
+$('palette').onchange = () => { remember(); scene.palette = $('palette').value; again(); };
+$('preset').onchange = () => { remember(); applyPreset($('preset').value); again(); };
+for (const [id, m] of [['modePreview', 'preview'], ['modePointsBar', 'points'], ['modeDrawBar', 'draw'], ['modePoints', 'points'], ['modeDraw', 'draw']]) $(id).onclick = () => { if (m !== 'preview' && !lineOf()) return; setMode(mode === m && m !== 'preview' ? 'preview' : m); };
+for (const [t, v] of Object.entries(TOOLS)) $(v.button).onclick = () => { if (!hillOf()) return; if (tool === t && mode === 'zone') return setMode('preview'); tool = t; setMode('zone'); };
+$('brushPaint').onclick = () => { if (mode === 'paint' && brushMat !== 'erase') return setMode('preview'); brushMat = $('brushMat').value; setMode('paint'); };
+$('brushErase').onclick = () => { if (mode === 'paint' && brushMat === 'erase') return setMode('preview'); brushMat = 'erase'; setMode('paint'); };
+$('brushMat').onchange = () => { brushMat = $('brushMat').value; };
+$('brushClear').onclick = () => { remember(); hillOf().paint = []; render(); };
+$('undo').onclick = undo;
+$('bg').onclick = () => $('stage').classList.toggle('checker');
+$('cover').onchange = () => { remember(); hillOf().cover = $('cover').value; again(); };
+$('under').onchange = () => { remember(); hillOf().under = $('under').value; again(); };
+$('rowStyle').onchange = () => { remember(); hillOf().rowStyle = $('rowStyle').value; again(); };
+$('treeSnow').onchange = () => { remember(); hillOf().treeSnow = $('treeSnow').checked; render(); };
+$('rockRamp').onchange = () => { remember(); hillOf().rocks.ramp = $('rockRamp').value; render(); };
+$('auto').onchange = () => { remember(); const L = hillOf(); L.auto = $('auto').checked; regenerate(L); again(); };
+$('hasFoot').onchange = () => { remember(); hillOf().foot = $('hasFoot').checked ? 60 : null; again(); };
+$('zoneList').onclick = (e) => { const b = e.target.closest('[data-zone]'); if (!b) return; remember(); zonesOf(hillOf()).splice(+b.dataset.zone, 1); again(); };
+$('clearZones').onclick = () => { remember(); zonesOf(hillOf()).splice(0); again(); };
+$('reroll').onclick = () => { remember(); hillOf().seed += 104729; render(); };
+$('reseed').onclick = () => { remember(); layers[active].seed += 104729; render(); };
+$('resetLine').onclick = () => { remember(); const L = hillOf(); L.auto = true; L.scale = 1; L.offset = 0; L.tilt = 0; regenerate(L); again(); };
+$('flatLine').onclick = () => { remember(); const L = hillOf(), y = L.points.reduce((s, q) => s + q.y, 0) / L.points.length; L.auto = false; L.points = [{ x: 0, y }, { x: 1, y }]; setMode('points'); };
+for (const [id, m] of [['lakeModePoints', 'points'], ['lakeModeDraw', 'draw']]) $(id).onclick = () => setMode(mode === m ? 'preview' : m);
+$('lakeReset').onclick = () => { remember(); const L = layers[active]; L.points = copy(LAKE.points); L.stretch = 1; again(); };
+$('lakeRamp').onchange = () => { remember(); const L = layers[active]; L.ramp = $('lakeRamp').value; if (L.tint === L.ramp) L.tint = 'none'; again(); };
+$('lakeGrad').onchange = () => { remember(); layers[active].gradient = $('lakeGrad').value; render(); };
+$('lakeInv').onchange = () => { remember(); layers[active].ginv = $('lakeInv').checked; render(); };
+$('lakeTint').onchange = () => { remember(); layers[active].tint = $('lakeTint').value; render(); };
+$('lakeShore').onchange = () => { remember(); layers[active].shore = $('lakeShore').value; render(); };
+$('camera').oninput = () => { camera = +$('camera').value; later(); };
+$('exportSvg').onclick = () => {
+  const pic = sceneMarkup(false), { w, h } = pic.size;
+  download('pagorki-v1.svg', '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w * 3 + '" height="' + h * 3 + '">' + pic.body + '</svg>', 'image/svg+xml');
+};
+$('saveProject').onclick = () => download('pagorki-v1.json', JSON.stringify(projectData(), null, 2), 'application/json');
+$('loadProject').onclick = () => $('projectFile').click();
+$('projectFile').onchange = async () => {
+  const file = $('projectFile').files[0];
+  if (!file) return;
+  try { remember(); loadProjectData(JSON.parse(await file.text())); render(); } catch (e) { $('notice').textContent = 'Błąd projektu: ' + e.message; }
+  $('projectFile').value = '';
+};
+$('showFrame').checked = showFrame;
+$('showFrame').onchange = (e) => { showFrame = e.target.checked; localStorage.setItem('sj2027.mountains.frame', showFrame ? '1' : '0'); render(); };
+window.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !(e.target instanceof HTMLInputElement && e.target.type === 'text')) { e.preventDefault(); undo(); } });
+
+// URL parameters (?preset=fjord&light=45&view=scene&layer2.cover=snow) make screenshots reproducible.
+function applyQuery() {
+  const q = new URLSearchParams(location.search);
+  applyPreset(q.get('preset') || 'winter');
+  if (PolyMountains.tones[q.get('palette')]) scene.palette = q.get('palette');
+  for (const [k, v] of q) {
+    const m = k.match(/^layer(\d)\.(\w+)$/);
+    if (m && layers[+m[1] - 1] && m[2] in layers[+m[1] - 1]) layers[+m[1] - 1][m[2]] = Number.isFinite(+v) && v !== '' ? +v : v;
+    else if (k !== 'palette' && k in scene && Number.isFinite(+v)) scene[k] = +v;
+  }
+  if (q.has('camera')) camera = +q.get('camera');
+  if (q.has('active')) active = clamp(+q.get('active') - 1, 0, layers.length - 1);
+  if (q.get('view') === 'scene') {
+    document.querySelector('header').remove();
+    document.querySelector('aside').hidden = true;
+    for (const e of document.querySelectorAll('.workspace>.hint,.workspace>label,.toolbar')) e.hidden = true;
+    document.querySelector('main').style.display = 'block';
+    document.querySelector('.workspace').style.padding = '0';
+    document.querySelector('.stage').style.cssText = 'border:0;margin:0';
+    $('scene').style.maxHeight = 'none';
+  }
+}
+
+for (const [id, p] of Object.entries(PolyCore.palettes)) if (PolyMountains.tones[id]) $('palette').add(new Option(p.label, id));
+applyQuery();
+render();
+</script>
+<script type="module" src="hills-game.js"></script>
+</body>
+</html>

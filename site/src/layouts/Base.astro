@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { t, href, at, playHref, type Lang, type PageKey } from '../i18n';
+import { CONFIG } from '../site.config';
+
+interface Props { lang: Lang; title?: string; pageKey?: PageKey | 'home' | 'play'; description?: string }
+const { lang, title, pageKey = 'home', description } = Astro.props;
+const d = t(lang);
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const otherHref = pageKey === 'home' ? href(other) : pageKey === 'play' ? playHref(other) : href(other, pageKey);
+const full = title ? `${title} · ${CONFIG.name}` : `${CONFIG.name} — ${d.home.tagline}`;
+const navKeys: PageKey[] = ['about', 'tribute', 'changelog', 'addons', 'community', 'author'];
+const isHome = pageKey === 'home';
+---
+<!doctype html>
+<html lang={d.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1634" />
+    <title>{full}</title>
+    <meta name="description" content={description ?? d.home.lead} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description ?? d.home.lead} />
+    <meta property="og:image" content={new URL(at('/evening.webp'), Astro.site)} />
+    <link rel="icon" href={at('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" hreflang={other} href={otherHref} />
+  </head>
+  <body class={isHome ? 'home' : pageKey === 'play' ? 'playing' : 'sub'} style={`--evening: url('${at('/evening.webp')}')`}>
+    <a class="skip" href="#main">{d.skip}</a>
+    <header class="top">
+      {!isHome && <a class="brand" href={href(lang)}><Logo /></a>}
+      <nav>
+        {navKeys.map((k) => <a href={href(lang, k)} aria-current={pageKey === k ? 'page' : undefined}>{d.nav[k]}</a>)}
+        <a class="lang" href={otherHref} hreflang={other} lang={other}>{d.switchTo}</a>
+        <a class="btn small" href={playHref(lang)}>{d.nav.play}</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>{d.footer.note}</p>
+      <p class="footer-links">
+        {(['privacy', 'license', 'press'] as PageKey[]).map((k) => <a href={href(lang, k)}>{d.footer[k]}</a>)}
+        {CONFIG.repo && <a href={CONFIG.repo} rel="noopener">GitHub</a>}
+      </p>
+    </footer>
+  </body>
+</html>

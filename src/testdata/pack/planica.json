@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "planica",
+  "name": "Planica (pack)",
+  "author": "",
+  "profile": "profiles/planica.svg",
+  "base": {
+    "kr": 185,
+    "hs": 222,
+    "pk": 1.06,
+    "plsave": 0.3208,
+    "vxfinal": 169,
+    "gates": 30
+  },
+  "layers": [
+    {
+      "id": "tlo",
+      "file": "BACK2.png",
+      "k": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 0.5,
+      "parallaxY": 0.5,
+      "z": -10,
+      "mirror": false,
+      "brightness": 90
+    },
+    {
+      "id": "teren",
+      "file": "FRONT19.png",
+      "k": 1,
+      "offsetX": 80,
+      "offsetY": 40,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 0,
+      "mirror": false,
+      "brightness": 100
+    }
+  ],
+  "view": {
+    "fov": 320,
+    "n": null
+  }
+}

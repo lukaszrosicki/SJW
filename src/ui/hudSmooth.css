@@ -1,0 +1,84 @@
+/* Smooth retro HUD skin (#stage.smooth). Sizes are multiples of --s (picture width / 960).
+   SJ3 places: hill and standings top right, round and jumper bottom left, wind and lights bottom right. */
+#stage.smooth {
+  --s: 1px;
+}
+#stage.smooth #hud {
+  font-family: var(--sj-font);
+  font-size: calc(var(--s) * 13); letter-spacing: .03em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.smooth .hs-label { color: var(--hud-label); font-size: .8em; }
+.smooth b { font-weight: 700; }
+.smooth #hud .sj-head { padding: calc(var(--s) * 3) calc(var(--s) * 10); gap: calc(var(--s) * 10); border-bottom-width: calc(var(--s) * 2); }
+.smooth #hud .sj-panel { overflow: hidden; }
+
+.hs-socket { fill: var(--hud-socket); }
+.hs-lamp { fill: var(--hud-lamp-off); }
+.hs-case { fill: url(#hs-chrome); stroke: var(--hud-chrome-stroke); }
+.hs-chrome-top { stop-color: var(--hud-chrome-top); }
+.hs-chrome-bottom { stop-color: var(--hud-chrome-bottom); }
+.hs-glint { fill: #fff; opacity: .18; }
+.hs-lights[data-light='red'] .red { fill: #ff3b30; filter: drop-shadow(0 0 3px #ff3b30); }
+.hs-lights[data-light='blink'] .amber { fill: #ffc21f; animation: hs-blink .5s steps(1) infinite; }
+.hs-lights[data-light='green'] .green { fill: #3ee05a; filter: drop-shadow(0 0 3px #3ee05a); }
+.hs-lights.off .hs-lamp { opacity: .45; filter: none; }
+@keyframes hs-blink { 50% { fill: var(--hud-lamp-off); } }
+
+.smooth .hs-wind-box {
+  position: absolute; right: calc(var(--s) * 10); bottom: calc(var(--s) * 10); white-space: nowrap;
+  display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 4); min-width: calc(var(--s) * 124);
+  padding: calc(var(--s) * 6) calc(var(--s) * 8);
+}
+.smooth .hs-lights { width: calc(var(--s) * 66); height: calc(var(--s) * 22); }
+.smooth .hs-wind { display: flex; align-items: center; gap: calc(var(--s) * 6); }
+.smooth .hs-wind b { font-size: calc(var(--s) * 15); }
+.smooth .hs-arrows { display: inline-flex; justify-content: center; min-width: calc(var(--s) * 24); }
+.hs-arrows svg { width: calc(var(--s) * 8); height: calc(var(--s) * 12); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* the jump goes right, so a headwind blows left */
+.hs-arrows.head { color: var(--hud-good); }
+.hs-arrows.head svg { transform: scaleX(-1); }
+.hs-arrows.tail { color: var(--hud-bad); }
+
+/* hill and standings: top right */
+.smooth .hs-hill { display: flex; align-items: center; gap: calc(var(--s) * 7); }
+.smooth .hs-title b { font-size: 1.1em; }
+.smooth .hs-title .hs-k { color: var(--hud-accent); }
+/* training: nothing under the line */
+.hs-side.alone .hs-sep { display: none; }
+.smooth .hs-side { position: absolute; top: calc(var(--s) * 10); right: calc(var(--s) * 10); min-width: calc(var(--s) * 178); white-space: nowrap; line-height: 1.35; }
+.smooth .hs-meta { display: flex; justify-content: space-between; gap: calc(var(--s) * 12); padding: calc(var(--s) * 3) calc(var(--s) * 10); background: var(--sj-panel-2); }
+.smooth .hs-rows { padding: calc(var(--s) * 3) calc(var(--s) * 10) calc(var(--s) * 5); }
+.smooth .hs-side .hud-row { align-items: baseline; gap: calc(var(--s) * 10); }
+.smooth .hs-sep { height: 1px; margin: calc(var(--s) * 3) 0; background: var(--hud-rule); }
+.hs-side.compact .full { display: none; }
+#stage.narrow .hs-rows, #stage.narrow .hs-meta { display: none; }
+#stage.narrow .hs-side { min-width: 0; }
+
+/* the jumper as in a broadcast: round, flag and name, then the jump itself (distance, marks, points); bottom left */
+.smooth .hs-jumper { position: absolute; left: calc(var(--s) * 10); bottom: calc(var(--s) * 10); min-width: calc(var(--s) * 210); max-width: calc(var(--s) * 420); white-space: nowrap; }
+.smooth .hs-banner { padding: calc(var(--s) * 2.5) calc(var(--s) * 11); font-size: .85em; color: var(--sj-muted); background: var(--sj-panel-2); white-space: pre-wrap; }
+.smooth .hs-banner:empty { display: none; }
+.smooth .hs-athlete { display: flex; align-items: center; gap: calc(var(--s) * 8); padding: calc(var(--s) * 6) calc(var(--s) * 11); background: var(--sj-head); border-bottom: calc(var(--s) * 2) solid var(--hud-accent); }
+.smooth .hs-athlete b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: calc(var(--s) * 17); }
+.smooth .hs-flag { flex: none; display: inline-flex; font-size: calc(var(--s) * 15); }
+.smooth .hs-flag:empty { display: none; }
+.smooth .hs-result { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--s) * 14); padding: calc(var(--s) * 5) calc(var(--s) * 11); }
+.smooth .hs-result:not(:has(> [data-k$='Panel']:not([hidden]))) { display: none; }
+.smooth .hs-distance b { font-size: calc(var(--s) * 25); }
+.smooth .hs-notes [data-k='notes'] { display: flex; gap: calc(var(--s) * 7); }
+.hs-notes .dropped { color: var(--hud-label); opacity: .6; text-decoration: line-through; }
+.smooth .hs-points { display: flex; align-items: baseline; gap: calc(var(--s) * 4); }
+.smooth .hs-points b { font-size: calc(var(--s) * 25); color: var(--hud-accent); }
+.smooth .hs-split { padding: 0 calc(var(--s) * 11) calc(var(--s) * 5); text-transform: none; }
+.smooth .hs-split:empty { display: none; }
+
+/* what to press, or what happened: bottom middle */
+.smooth .hs-message { position: absolute; left: 50%; bottom: calc(var(--s) * 10); transform: translateX(-50%); padding: calc(var(--s) * 4) calc(var(--s) * 16); white-space: nowrap; background: var(--sj-panel); border: 1px solid var(--sj-line); border-radius: 99px; box-shadow: var(--hud-shadow); }
+.smooth .hs-message.hud-good, .smooth .hs-message.hud-bad { font-size: calc(var(--s) * 17); font-weight: 700; }
+#stage.narrow .hs-message { bottom: auto; top: calc(var(--s) * 10); }
+
+
+/* the corner belongs to the HUD: the developer buttons move to the free top left */
+body.hud-smooth #devBtn { right: auto; left: 8px; }
+body.hud-smooth #quitBtn { right: auto !important; left: 8px !important; }

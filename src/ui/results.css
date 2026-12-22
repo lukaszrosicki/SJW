@@ -1,0 +1,65 @@
+/* Competition tables over the picture (colours and parts: theme.css). Pixel sizes in --u by default, smooth under #stage.smooth. */
+#results { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: var(--hud-overlay);
+  font-family: 'HudPixel', ui-monospace, monospace; font-size: calc(var(--u) * 8); line-height: 1.25; color: var(--hud-text); }
+#results[hidden] { display: none; }
+.res-panel { display: flex; flex-direction: column; max-width: 96%; max-height: 90%; min-width: 70%; box-sizing: border-box; overflow: hidden; }
+.res-head, .res-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--u) * 4); }
+.res-head { padding: calc(var(--u) * 2) calc(var(--u) * 5); }
+.res-foot { padding: calc(var(--u) * 3) calc(var(--u) * 5); border-top: 1px solid var(--sj-line); }
+.res-title { color: var(--sj-accent); }
+.res-sub { text-transform: none; letter-spacing: .02em; }
+.res-watch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 2); color: var(--sj-muted); }
+.res-body { flex: 1; min-height: 0; overflow: auto; position: relative; scrollbar-color: var(--sj-line) transparent; }
+.res-table th, .res-table td { padding: calc(var(--u) * .5) calc(var(--u) * 5); }
+.res-table tr.q td:last-child { color: var(--sj-good); font-weight: 700; }
+.res-table tbody tr.player td { color: var(--sj-accent-ink); font-weight: 700; }
+/* the cut line: who is above it goes on */
+.res-table tr.cut td { border-bottom: calc(var(--u) * 2) solid var(--sj-bad); }
+/* a team over its four jumpers */
+.res-table tbody tr.head td { font-weight: 700; border-top: 1px solid var(--sj-line); }
+.res-table:has(tr.head) tbody tr:not(.head) td { color: var(--sj-muted); }
+.res-table:has(tr.head) tbody tr:not(.head) td:nth-child(2) { padding-left: 2.2em; }
+/* medals and empty results; also inside the player's row */
+.res-table tbody tr td.p1 { background: rgba(255, 210, 63, .34); }
+.res-table tbody tr td.p2 { background: rgba(205, 220, 245, .26); }
+.res-table tbody tr td.p3 { background: rgba(222, 140, 76, .38); }
+.res-table tbody tr.player td.p1 { background: #f2b200; }
+.res-table tbody tr.player td.p2 { background: #c6d2e8; }
+.res-table tbody tr.player td.p3 { background: #dd9a62; }
+.res-table tbody tr td.zero { color: var(--sj-muted); }
+.res-table tbody tr.player td.zero { color: var(--sj-accent-ink); opacity: .55; }
+
+/* season matrix: a column per competition; place, name, country and the sum stay while the rest scrolls sideways */
+.res-matrix { --res-solid: #0f1f4a; width: auto; min-width: 100%; border-collapse: separate; border-spacing: 0; }
+.res-matrix .stick { position: sticky; left: 0; z-index: 1; }
+.res-matrix thead th { z-index: 2; }
+.res-matrix thead th.stick { z-index: 3; }
+.res-matrix td.stick { background-color: var(--res-solid); }
+.res-matrix tbody tr:nth-child(even) td.stick { background-image: linear-gradient(rgba(255, 255, 255, .05), rgba(255, 255, 255, .05)); }
+.res-matrix tbody tr.player td.stick { background-color: var(--sj-accent); background-image: none; }
+.res-matrix tbody tr td.stick.p1 { background-image: linear-gradient(rgba(255, 210, 63, .34), rgba(255, 210, 63, .34)); }
+.res-matrix tbody tr td.stick.p2 { background-image: linear-gradient(rgba(205, 220, 245, .26), rgba(205, 220, 245, .26)); }
+.res-matrix tbody tr td.stick.p3 { background-image: linear-gradient(rgba(222, 140, 76, .38), rgba(222, 140, 76, .38)); }
+.res-matrix tbody tr.player td.stick.p1 { background: #f2b200; }
+.res-matrix tbody tr.player td.stick.p2 { background: #c6d2e8; }
+.res-matrix tbody tr.player td.stick.p3 { background: #dd9a62; }
+.res-matrix .total { font-weight: 700; }
+.res-matrix .ev { min-width: 2.4em; text-align: center; border-left: 1px solid var(--sj-rule); }
+.res-matrix th.latest { color: var(--sj-accent); }
+.res-table.res-matrix th, .res-table.res-matrix td { padding-left: calc(var(--u) * 2); padding-right: calc(var(--u) * 2); }
+
+.res-actions { display: inline-flex; gap: calc(var(--u) * 4); margin-left: auto; }
+.res-button { padding: var(--u) calc(var(--u) * 4); }
+
+#stage.smooth #results { font-family: var(--sj-font); font-size: calc(var(--s) * 13); letter-spacing: .03em; }
+.smooth .res-head { padding: calc(var(--s) * 7) calc(var(--s) * 14); }
+.smooth .res-foot { padding: calc(var(--s) * 7) calc(var(--s) * 14); gap: calc(var(--s) * 6); }
+.smooth .res-title { font-size: 1.25em; }
+.smooth .res-table th, .smooth .res-table td { padding: calc(var(--s) * 1.5) calc(var(--s) * 14); }
+.smooth .res-table tr.cut td { border-bottom: calc(var(--s) * 2) solid var(--sj-bad); }
+.smooth .res-table.res-matrix th, .smooth .res-table.res-matrix td { padding-left: calc(var(--s) * 5); padding-right: calc(var(--s) * 5); }
+.smooth .res-button { padding: calc(var(--s) * 3) calc(var(--s) * 10); }
+
+/* the HUD underneath would only distract (and shows the last jump) */
+#stage:has(#results:not([hidden])) #hud, #stage:has(#results:not([hidden])) #pause { visibility: hidden; }
+.res-table .flag { width: 1.3em; height: .87em; margin-right: .45em; vertical-align: -.08em; }

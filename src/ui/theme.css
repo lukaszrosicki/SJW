@@ -1,0 +1,54 @@
+/* Shared look of all HTML UI: Ski Jump International 3 convention (navy boxes, white text, gold choice, a title strip),
+   redrawn smooth. Every screen takes its colours from these variables. */
+@font-face { font-family: 'HudPixel'; font-weight: 400; src: url('/fonts/silkscreen-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: 'HudPixel'; font-weight: 400; src: url('/fonts/silkscreen-latin-ext-400.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+@font-face { font-family: 'HudPixel'; font-weight: 700; src: url('/fonts/silkscreen-latin-700.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: 'HudPixel'; font-weight: 700; src: url('/fonts/silkscreen-latin-ext-700.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+
+:root {
+  --sj-bg: #0b1634;
+  --sj-panel: rgba(15, 31, 74, .93);
+  /* rows, buttons, fields on a panel */
+  --sj-panel-2: #1b346f;
+  /* title strip of a panel */
+  --sj-head: linear-gradient(180deg, #3560bd, #213f8c);
+  --sj-ink: #f2f6ff;
+  --sj-muted: #a9bce6;
+  --sj-accent: #ffd23f;
+  /* text on the accent */
+  --sj-accent-ink: #14213f;
+  --sj-line: #5b82d6;
+  --sj-rule: rgba(169, 188, 230, .22);
+  --sj-good: #62e283;
+  --sj-bad: #ff7264;
+  --sj-shadow: 0 4px 18px rgba(4, 10, 30, .45);
+  --sj-font: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', system-ui, sans-serif;
+  --sj-radius: 6px;
+}
+body.hud-pixel { --sj-font: 'HudPixel', ui-monospace, monospace; --sj-radius: 0px; }
+
+/* ---- components ---- */
+.sj-panel { background: var(--sj-panel); color: var(--sj-ink); border: 1px solid var(--sj-line); border-radius: var(--sj-radius); box-shadow: var(--sj-shadow); }
+/* title strip: the first child of a panel */
+.sj-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; background: var(--sj-head);
+  border-bottom: 2px solid var(--sj-accent); text-transform: uppercase; letter-spacing: .06em; }
+.sj-head h1, .sj-head h2 { margin: 0; font-size: 1.25em; }
+
+/* button / list row; .on = the keyboard or mouse choice */
+.sj-btn { font: inherit; color: var(--sj-ink); background: var(--sj-panel-2); border: 1px solid transparent; border-radius: var(--sj-radius); padding: 6px 12px; cursor: pointer; }
+.sj-btn:hover { border-color: var(--sj-line); }
+.sj-btn.on { background: var(--sj-accent); color: var(--sj-accent-ink); border-color: var(--sj-accent); }
+.sj-btn:disabled { opacity: .45; cursor: default; }
+
+/* table of results / statistics; numbers get .num, the player's row .player */
+.sj-table { width: 100%; border-collapse: collapse; color: var(--sj-ink); font-variant-numeric: tabular-nums; }
+.sj-table th, .sj-table td { text-align: left; padding: 2px 10px; white-space: nowrap; }
+.sj-table th { position: sticky; top: 0; background: var(--sj-panel-2); color: var(--sj-muted); font-weight: 400; font-size: .85em; text-transform: uppercase; }
+.sj-table .num { text-align: right; }
+.sj-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, .05); }
+.sj-table tbody tr.player { background: var(--sj-accent); color: var(--sj-accent-ink); font-weight: 700; }
+
+.sj-label { color: var(--sj-muted); font-size: .85em; text-transform: uppercase; }
+.sj-accent { color: var(--sj-accent); }
+.sj-good { color: var(--sj-good); }
+.sj-bad { color: var(--sj-bad); }

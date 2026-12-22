@@ -1,0 +1,22 @@
+Ski Jump World — skoki narciarskie
+=======================
+
+Jak zagrac (Windows):
+1. Rozpakuj caly folder (nie uruchamiaj z wnetrza ZIP-a).
+2. Kliknij dwa razy "Graj.bat".
+   Otworzy sie czarne okno serwera i gra w przegladarce (Chrome, Edge albo Firefox).
+3. Zeby skonczyc, zamknij przegladarke i czarne okno.
+
+Jesli Windows pokaze "System Windows ochronil ten komputer", kliknij
+"Wiecej informacji" -> "Uruchom mimo to" (plik nie ma podpisu, bo to gra hobbystyczna).
+
+Sterowanie:
+  Enter / strzalka w prawo  start z belki, dalej w tabelach
+  strzalka w gore / Spacja  wybicie
+  strzalki w prawo / w lewo pochylenie i odchylenie w locie
+  T  telemark,  R  ladowanie na dwie nogi
+  N  przewin skoki CPU do mojego skoku,  Esc  menu
+
+Gra fanowska, niekomercyjna. Licencja GPL-3.0-or-later.
+Postep (sezon, profile) zapisuje sie w przegladarce.
+Uwaga: zapis jest powiazany z adresem, wiec uruchamiaj gre zawsze przez Graj.bat.

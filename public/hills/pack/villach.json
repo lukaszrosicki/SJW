@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "id": "villach",
+  "name": "Villach",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/villach.svg",
+  "base": {
+    "kr": 90,
+    "hs": 98,
+    "p": 60,
+    "pk": 0.891,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Villach",
+      "k": 90,
+      "hs": 98,
+      "p": null,
+      "knollLen": 43.64,
+      "slopeDeg": 37.05,
+      "flattenAt": 96.53,
+      "tailLen": 36.58,
+      "outrunLen": 51.36,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 8.22,
+      "inrunLen": 61.21,
+      "inrunDeg": 30,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 2304,
+      "style": "alpy",
+      "character": {
+        "flight": "high"
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 2304,
+    "scenery": "alpy",
+    "build": {
+      "country": "AT",
+      "inrun": "trestle",
+      "start": "booth",
+      "landmark": "church"
+    }
+  },
+  "modernSpeedKmh": 86,
+  "attendance": "full"
+}

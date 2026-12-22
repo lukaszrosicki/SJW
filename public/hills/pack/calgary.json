@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "id": "calgary",
+  "name": "Calgary",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/calgary.svg",
+  "base": {
+    "kr": 89,
+    "hs": 95,
+    "p": 59,
+    "pk": 0.887,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Calgary",
+      "k": 89,
+      "hs": 95,
+      "p": null,
+      "knollLen": 47.42,
+      "slopeDeg": 35.85,
+      "flattenAt": 93.58,
+      "tailLen": 36.96,
+      "outrunLen": 46.15,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 8.16,
+      "inrunLen": 59.79,
+      "inrunDeg": 30,
+      "top": "extend",
+      "topLen": 8.9,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 2316,
+      "style": "preria",
+      "character": {
+        "tower": "tall"
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 2316,
+    "scenery": "preria",
+    "build": {
+      "country": "CA",
+      "inrun": "piers",
+      "start": "control",
+      "legs": 3
+    }
+  },
+  "modernSpeedKmh": 85.7,
+  "attendance": "full"
+}

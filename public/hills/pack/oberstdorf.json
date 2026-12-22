@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "id": "oberstdorf",
+  "name": "Oberstdorf",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/oberstdorf.svg",
+  "base": {
+    "kr": 120,
+    "hs": 137,
+    "p": 80,
+    "pk": 1,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Oberstdorf",
+      "k": 120,
+      "hs": 137,
+      "p": null,
+      "knollLen": 58.43,
+      "slopeDeg": 38.36,
+      "flattenAt": 134.95,
+      "tailLen": 48.06,
+      "outrunLen": 61.76,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 7.64,
+      "inrunLen": 65.16,
+      "inrunDeg": 36.5,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 1106,
+      "style": "alpy",
+      "character": {
+        "inrunAngle": "steep",
+        "takeoff": "strong",
+        "flight": "high",
+        "landing": [
+          "steep"
+        ]
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 1106,
+    "scenery": "alpy",
+    "build": {
+      "country": "DE",
+      "inrun": "piers",
+      "start": "modern"
+    }
+  },
+  "modernSpeedKmh": 92,
+  "attendance": "full"
+}

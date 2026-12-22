@@ -1,0 +1,44 @@
+---
+// Add-ons made by the players: a file to download, or straight into the game (it keeps its pack in the storage of the same address).
+import { t, at, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const a = t(lang).addons;
+---
+<section>
+  <h2>{a.packsH}</h2>
+  <ul class="addons">
+    {a.items.map((i) => (
+      <li>
+        <div>
+          <h3>{i.name} <span class="tag">{a.unofficial}</span></h3>
+          <p>{i.desc}</p>
+          <p class="said" role="status" hidden></p>
+        </div>
+        <button class="btn small load" type="button" data-file={at(i.file)} data-ok={a.loaded} data-bad={a.failed}>{a.load}</button>
+        <a class="btn small quiet" href={at(i.file)} download>{a.download}</a>
+      </li>
+    ))}
+  </ul>
+  <p>{a.back}</p>
+</section>
+<script>
+  // the key of src/game/athletePackStore.ts
+  const KEY = 'sj2027.athletePack';
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.addons .load')) {
+    b.addEventListener('click', async () => {
+      const said = b.closest('li')?.querySelector<HTMLElement>('.said');
+      let text = b.dataset.ok ?? '';
+      try {
+        const r = await fetch(b.dataset.file ?? '');
+        if (!r.ok) throw new Error(String(r.status));
+        localStorage.setItem(KEY, JSON.stringify(await r.json()));
+      } catch {
+        text = b.dataset.bad ?? '';
+      }
+      if (said) {
+        said.textContent = text;
+        said.hidden = false;
+      }
+    });
+  }
+</script>

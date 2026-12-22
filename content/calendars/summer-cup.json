@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "summer-cup",
+  "name": "Puchar Letni",
+  "note": "Osiem konkursów na igielicie, od Wisły po Innsbruck.",
+  "summer": true,
+  "events": [
+    { "hill": "pack-wisla" },
+    { "hill": "pack-wisla" },
+    { "hill": "pack-kranj" },
+    { "hill": "pack-villach" },
+    { "hill": "pack-frenstat" },
+    { "hill": "pack-predazzo" },
+    { "hill": "pack-zakopane" },
+    { "hill": "pack-innsbruck" }
+  ]
+}

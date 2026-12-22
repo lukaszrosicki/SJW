@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "career-fis",
+  "name": "Puchar Międzynarodowy",
+  "note": "Kariera: Puchar Międzynarodowy (docs/23).",
+  "events": [
+    { "hill": "pack-kranj" },
+    { "hill": "pack-villach" },
+    { "hill": "pack-falun" },
+    { "hill": "pack-calgary" },
+    { "hill": "pack-rovaniemi" },
+    { "hill": "pack-predazzo" },
+    { "hill": "pack-frenstat" },
+    { "hill": "pack-zao" },
+    { "hill": "pack-kranj" },
+    { "hill": "pack-falun" },
+    { "hill": "pack-predazzo" },
+    { "hill": "pack-frenstat" }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "id": "seefeld",
+  "name": "Seefeld",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/seefeld.svg",
+  "base": {
+    "kr": 75,
+    "hs": 82,
+    "p": 50,
+    "pk": 0.829,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Seefeld",
+      "k": 75,
+      "hs": 82,
+      "p": null,
+      "knollLen": 36.87,
+      "slopeDeg": 37.06,
+      "flattenAt": 80.77,
+      "tailLen": 31.9,
+      "outrunLen": 59.54,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 7.77,
+      "inrunLen": 54.39,
+      "inrunDeg": null,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 2315,
+      "style": "alpy",
+      "character": {
+        "flight": "high",
+        "outrun": "long"
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 2315,
+    "scenery": "alpy",
+    "build": {
+      "country": "AT",
+      "inrun": "slope",
+      "start": "modern",
+      "landmark": "church"
+    }
+  },
+  "modernSpeedKmh": 82,
+  "attendance": "full"
+}

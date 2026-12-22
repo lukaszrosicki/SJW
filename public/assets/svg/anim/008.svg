@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="36" viewBox="0 0 30 36" shape-rendering="crispEdges" data-frame="8" data-pivot-x="0" data-pivot-y="0">
+<style>.suit-1{fill:#d745d7}.suit-2{fill:#ba3dba}.suit-3{fill:#a235a2}.suit-4{fill:#862d86}.ski{fill:#ffff82}</style>
+<path data-c="240" fill="#ffffff" d="M0 0h6v6h-6zM18 0h6v6h-6zM0 6h6v6h-6zM18 6h6v6h-6zM0 12h24v6h-24zM0 18h6v6h-6zM18 18h6v6h-6zM0 24h6v6h-6zM18 24h6v6h-6z"/>
+<path data-c="242" fill="#000000" d="M6 6h6v6h-6zM24 6h6v6h-6zM24 12h6v6h-6zM6 18h12v6h-12zM24 18h6v6h-6zM6 24h6v6h-6zM24 24h6v6h-6zM6 30h6v6h-6zM24 30h6v6h-6z"/>
+</svg>

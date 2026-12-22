@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="60" viewBox="0 0 54 60" shape-rendering="crispEdges" data-frame="133" data-pivot-x="1" data-pivot-y="9">
+<style>.suit-1{fill:#d745d7}.suit-2{fill:#ba3dba}.suit-3{fill:#a235a2}.suit-4{fill:#862d86}.ski{fill:#ffff82}</style>
+<path data-c="216" class="suit-2" d="M18 30h12v6h-12zM30 36h12v6h-12zM24 42h6v6h-6zM18 48h6v6h-6zM12 54h6v6h-6z"/>
+<path data-c="218" class="suit-4" d="M36 6h6v6h-6zM12 30h6v6h-6zM30 30h6v6h-6zM18 36h12v6h-12zM18 42h6v6h-6zM30 42h6v6h-6zM12 48h6v6h-6zM24 48h6v6h-6zM18 54h6v6h-6z"/>
+<path data-c="220" fill="#c6b600" d="M30 12h6v6h-6zM24 18h6v6h-6zM18 24h6v6h-6z"/>
+<path data-c="221" fill="#8a7d00" d="M24 12h6v6h-6zM18 18h6v6h-6zM30 18h6v6h-6zM24 24h6v6h-6z"/>
+<path data-c="223" fill="#e3dbdb" d="M6 12h18v6h-18zM36 12h6v6h-6zM42 18h6v6h-6z"/>
+<path data-c="224" fill="#ffff55" d="M42 0h6v6h-6zM0 12h6v6h-6zM48 18h6v6h-6z"/>
+<path data-c="225" fill="#dbd228" d="M6 54h6v6h-6z"/>
+<path data-c="226" fill="#aaaaaa" d="M36 0h6v6h-6zM48 0h6v6h-6z"/>
+<path data-c="228" fill="#555555" d="M48 6h6v6h-6z"/>
+<path data-c="229" fill="#e7b69a" d="M42 6h6v6h-6z"/>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "championships": {
+    "olympics": 20,
+    "worlds": 22,
+    "flying": 26
+  },
+  "id": "world-cup",
+  "name": "Puchar Świata 2026/27",
+  "note": "30 konkursów na 18 skoczniach: TCS (KO), loty w Vikersund i Planicy",
+  "tours": {
+    "four-hills": {
+      "name": "Turniej Czterech Skoczni",
+      "ko": true
+    },
+    "planica": {
+      "name": "Planica",
+      "sharedQuali": true
+    }
+  },
+  "events": [
+    { "hill": "pack-lillehammer" },
+    { "hill": "pack-lillehammer" },
+    { "hill": "pack-ruka" },
+    { "hill": "pack-ruka" },
+    { "hill": "pack-wisla" },
+    { "hill": "pack-wisla" },
+    { "hill": "pack-titisee" },
+    { "hill": "pack-titisee" },
+    { "hill": "pack-engelberg" },
+    { "hill": "pack-engelberg" },
+    { "hill": "pack-oberstdorf", "tour": "four-hills" },
+    { "hill": "pack-garmisch", "tour": "four-hills" },
+    { "hill": "pack-innsbruck", "tour": "four-hills" },
+    { "hill": "pack-bischofshofen", "tour": "four-hills" },
+    { "hill": "pack-zakopane" },
+    { "hill": "pack-zakopane" },
+    { "hill": "pack-sapporo" },
+    { "hill": "pack-sapporo" },
+    { "hill": "pack-willingen" },
+    { "hill": "pack-willingen" },
+    { "hill": "pack-lake-placid" },
+    { "hill": "pack-lake-placid" },
+    { "hill": "pack-lahti" },
+    { "hill": "pack-lahti-nh" },
+    { "hill": "pack-vikersund" },
+    { "hill": "pack-vikersund" },
+    { "hill": "pack-oslo" },
+    { "hill": "pack-oslo" },
+    { "hill": "pack-planica", "tour": "planica" },
+    { "hill": "pack-planica", "tour": "planica" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "source": "docs/19_KALENDARZ_PS.md (2026-12-08). Character = hints for the generator, not copies of the real hills; town names only (docs/14).",
+  "default": "zakopane",
+  "hills": [
+    { "id": "lillehammer", "name": "Lillehammer", "k": 123, "hs": 140, "style": "jeziora", "build": { "country": "NO", "inrun": "slope", "start": "modern", "landmark": "stave" }, "seed": 1101, "character": { "inrun": "long", "flight": "low", "landing": ["gentle", "long"], "outrun": "long" } },
+    { "id": "ruka", "name": "Ruka", "k": 120, "hs": 142, "style": "laponia", "build": { "country": "FI", "inrun": "trestle", "start": "booth" }, "seed": 1102, "character": { "inrunAngle": "steep", "takeoff": "strong", "flight": "high", "outrun": "long" } },
+    { "id": "wisla", "name": "Wisła", "k": 120, "hs": 134, "style": "beskidy", "build": { "country": "PL", "inrun": "trestle", "start": "modern" }, "seed": 1103, "character": { "inrunAngle": "steep", "landing": ["steep", "quick-flatten"], "outrun": "short", "outrunSlope": "uphill" } },
+    { "id": "titisee", "name": "Titisee-Neustadt", "k": 125, "hs": 142, "style": "schwarzwald", "build": { "country": "DE", "inrun": "slope", "start": "hut" }, "seed": 1104, "character": { "flight": "low", "landing": ["long"], "outrunSlope": "rise" } },
+    { "id": "engelberg", "name": "Engelberg", "k": 125, "hs": 140, "style": "alpy", "build": { "country": "CH", "inrun": "slope", "start": "modern" }, "seed": 1105, "character": { "inrunAngle": "steep", "knoll": "pronounced", "landing": ["steep", "long"] } },
+    { "id": "oberstdorf", "name": "Oberstdorf", "k": 120, "hs": 137, "style": "alpy", "build": { "country": "DE", "inrun": "piers", "start": "modern" }, "seed": 1106, "character": { "inrunAngle": "steep", "takeoff": "strong", "flight": "high", "landing": ["steep"] } },
+    { "id": "garmisch", "name": "Garmisch-Partenkirchen", "k": 125, "hs": 142, "style": "alpy", "build": { "country": "DE", "inrun": "piers", "start": "modern", "legs": 2 }, "seed": 1107, "character": { "inrunAngle": "steep", "flight": "low", "landing": ["gentle"] } },
+    { "id": "innsbruck", "name": "Innsbruck", "k": 120, "hs": 128, "style": "tyrol", "build": { "country": "AT", "inrun": "piers", "start": "control", "legs": 1 }, "seed": 1108, "character": { "inrun": "short", "inrunAngle": "steep", "landing": ["quick-flatten"], "outrun": "short", "outrunSlope": "uphill" } },
+    { "id": "bischofshofen", "name": "Bischofshofen", "k": 125, "hs": 142, "style": "alpy", "build": { "country": "AT", "inrun": "slope", "start": "hut" }, "seed": 1109, "character": { "inrun": "very-long", "inrunAngle": "gentle", "flight": "low", "landing": ["very-long"], "speed": 1 } },
+    { "id": "zakopane", "name": "Zakopane", "k": 125, "hs": 140, "style": "tatra", "build": { "country": "PL", "inrun": "slope", "start": "hut" }, "seed": 1110, "character": { "takeoff": "strong", "flight": "high" } },
+    { "id": "sapporo", "name": "Sapporo", "k": 123, "hs": 137, "style": "japonia", "build": { "country": "JP", "inrun": "trestle", "start": "modern" }, "seed": 1111, "character": { "takeoff": "short", "flight": "high" } },
+    { "id": "willingen", "name": "Willingen", "k": 130, "hs": 147, "style": "schwarzwald", "build": { "country": "DE", "inrun": "piers", "start": "control", "legs": 3, "landmark": "lookout" }, "seed": 1112, "character": { "flight": "low", "landing": ["long"], "outrunSlope": "rise", "speed": 2 } },
+    { "id": "lake-placid", "name": "Lake Placid", "k": 115, "hs": 128, "style": "adirondack", "build": { "country": "US", "inrun": "piers", "start": "control", "legs": 3 }, "seed": 1113, "character": { "tower": "tall", "knoll": "pronounced" } },
+    { "id": "lahti", "name": "Lahti", "k": 116, "hs": 130, "style": "jeziora", "build": { "country": "FI", "inrun": "piers", "start": "control", "legs": 4 }, "seed": 1114, "character": { "inrun": "short", "flight": "low" } },
+    { "id": "lahti-nh", "name": "Lahti (normalna)", "k": 90, "hs": 100, "style": "jeziora", "build": { "country": "FI", "inrun": "piers", "start": "booth", "legs": 3 }, "seed": 1115, "character": { "inrun": "short", "takeoff": "strong" } },
+    { "id": "vikersund", "name": "Vikersund", "k": 200, "hs": 240, "style": "fiord", "build": { "country": "NO", "inrun": "slope", "start": "hut" }, "seed": 1116, "character": { "inrun": "long", "inrunAngle": "steep", "flight": "low", "landing": ["long"] } },
+    { "id": "oslo", "name": "Oslo", "k": 120, "hs": 134, "style": "miasto", "build": { "country": "NO", "inrun": "piers", "start": "under", "legs": 2 }, "seed": 1117, "character": { "noInrunSupports": true, "outrun": "bowl" } },
+    { "id": "planica", "name": "Planica", "k": 200, "hs": 240, "style": "dolina", "build": { "country": "SI", "inrun": "slope", "start": "modern" }, "seed": 1118, "character": { "inrun": "long", "inrunAngle": "steep", "flight": "high", "landing": ["steep"] } },
+    { "id": "kulm", "name": "Bad Mitterndorf", "k": 200, "hs": 235, "style": "tyrol", "build": { "country": "AT", "inrun": "slope", "start": "booth", "landmark": "onion" }, "seed": 1119, "character": { "inrun": "long", "flight": "low", "landing": ["very-long"], "outrunSlope": "rise" } },
+    { "id": "oberstdorf-loty", "name": "Oberstdorf (loty)", "k": 200, "hs": 235, "style": "alpy", "build": { "country": "DE", "inrun": "piers", "start": "control", "legs": 2 }, "seed": 1120, "character": { "inrunAngle": "steep", "flight": "high", "landing": ["steep"] } },
+    { "id": "harrachov-loty", "name": "Harrachov (loty)", "k": 185, "hs": 210, "style": "karkonosze", "build": { "country": "CZ", "inrun": "trestle", "start": "hut" }, "seed": 1121, "character": { "inrun": "long", "takeoff": "strong", "landing": ["long"] } }
+  ]
+}

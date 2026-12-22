@@ -1,0 +1,7 @@
+---
+// A 1600x900 screenshot of the game from public/img.
+import { at } from '../i18n';
+interface Props { name: string; alt: string; class?: string }
+const { name, alt, class: cls } = Astro.props;
+---
+<img class:list={['shot', cls]} src={at(`/img/${name}.webp`)} alt={alt} width="1600" height="900" loading="lazy" decoding="async" />

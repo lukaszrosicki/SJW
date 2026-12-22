@@ -1,0 +1,6 @@
+# checkout keeps LF (golden hashes compare bytes)
+* text=auto eol=lf
+# cmd.exe wants CRLF in batch files
+*.bat text eol=crlf
+# the SJ3 sprite file: never touch its bytes
+*.SKI binary

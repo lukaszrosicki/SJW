@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "championships": {
+    "olympics": 12,
+    "worlds": 14,
+    "flying": 17
+  },
+  "id": "career-wc-short",
+  "name": "Puchar Świata (skrócony)",
+  "note": "Kariera: 20 konkursów (docs/23).",
+  "tours": {
+    "four-hills": {
+      "name": "Turniej Czterech Skoczni",
+      "ko": true
+    },
+    "planica": {
+      "name": "Planica",
+      "sharedQuali": true
+    }
+  },
+  "events": [
+    { "hill": "pack-lillehammer" },
+    { "hill": "pack-ruka" },
+    { "hill": "pack-wisla" },
+    { "hill": "pack-titisee" },
+    { "hill": "pack-engelberg" },
+    { "hill": "pack-oberstdorf", "tour": "four-hills" },
+    { "hill": "pack-garmisch", "tour": "four-hills" },
+    { "hill": "pack-innsbruck", "tour": "four-hills" },
+    { "hill": "pack-bischofshofen", "tour": "four-hills" },
+    { "hill": "pack-zakopane" },
+    { "hill": "pack-sapporo" },
+    { "hill": "pack-willingen" },
+    { "hill": "pack-lake-placid" },
+    { "hill": "pack-lahti" },
+    { "hill": "pack-lahti-nh" },
+    { "hill": "pack-vikersund" },
+    { "hill": "pack-vikersund" },
+    { "hill": "pack-oslo" },
+    { "hill": "pack-planica", "tour": "planica" },
+    { "hill": "pack-planica", "tour": "planica" }
+  ]
+}

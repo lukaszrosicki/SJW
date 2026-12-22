@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "id": "garmisch",
+  "name": "Garmisch-Partenkirchen",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/garmisch.svg",
+  "base": {
+    "kr": 125,
+    "hs": 142,
+    "p": 83,
+    "pk": 1,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Garmisch-Partenkirchen",
+      "k": 125,
+      "hs": 142,
+      "p": null,
+      "knollLen": 66.54,
+      "slopeDeg": 33.67,
+      "flattenAt": 139.87,
+      "tailLen": 61.97,
+      "outrunLen": 59.63,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 9.26,
+      "inrunLen": 65.13,
+      "inrunDeg": 36.5,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 1107,
+      "style": "alpy",
+      "character": {
+        "inrunAngle": "steep",
+        "flight": "low",
+        "landing": [
+          "gentle"
+        ]
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 1107,
+    "scenery": "alpy",
+    "build": {
+      "country": "DE",
+      "inrun": "piers",
+      "start": "modern",
+      "legs": 2
+    }
+  },
+  "modernSpeedKmh": 92.8,
+  "attendance": "full"
+}

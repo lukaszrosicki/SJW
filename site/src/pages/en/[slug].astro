@@ -1,0 +1,9 @@
+---
+import Page from '../../components/Page.astro';
+import { dict, PAGE_KEYS } from '../../i18n';
+export function getStaticPaths() {
+  return PAGE_KEYS.map((key) => ({ params: { slug: dict.en.slugs[key] }, props: { key } }));
+}
+const { key } = Astro.props;
+---
+<Page lang="en" pageKey={key} />

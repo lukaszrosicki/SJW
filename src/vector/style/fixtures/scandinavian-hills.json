@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "id": "scandinavian-hills",
+  "name": "Skandynawski (jeziora)",
+  "palette": {
+    "snow": [
+      "#b4c8e0",
+      "#d6e4f2",
+      "#eef4fa",
+      "#ffffff"
+    ],
+    "sky": [
+      "#3474c0",
+      "#5c94d4",
+      "#92b8e2",
+      "#d4e4f0"
+    ],
+    "rock": [
+      "#3e4a5a",
+      "#5a6676",
+      "#7e8896",
+      "#a8b0ba"
+    ],
+    "forest": [
+      "#123c2a",
+      "#1c5232",
+      "#2a6a3c",
+      "#468448"
+    ],
+    "grass": [
+      "#4e8a32",
+      "#66a03a",
+      "#84b648",
+      "#a8cc66"
+    ],
+    "water": [
+      "#163f70",
+      "#22578e",
+      "#3e7ab0",
+      "#a0cce8"
+    ],
+    "wood": [
+      "#3a2820",
+      "#7a4e34"
+    ],
+    "roof": [
+      "#3a3c40",
+      "#5c5e60"
+    ],
+    "wall": [
+      "#a8322a",
+      "#f0eadc"
+    ],
+    "accent": [
+      "#2c5ca0",
+      "#ffd060"
+    ]
+  },
+  "grade": {
+    "warmth": 0.04,
+    "blueCut": 0.08,
+    "saturation": 1
+  },
+  "seasons": {
+    "winter": {
+      "snowKeep": 1,
+      "spriteSnow": 0.5,
+      "roofSnow": true,
+      "cover": [
+        0.8,
+        1
+      ],
+      "ice": true
+    },
+    "summer": {
+      "snowKeep": 0,
+      "spriteSnow": 0,
+      "roofSnow": false
+    }
+  },
+  "fog": {
+    "air": "#cfe0ee",
+    "plans": {
+      "far": {
+        "haze": 0.42,
+        "mist": 0.45
+      },
+      "massif": {
+        "haze": 0.24,
+        "mist": 0.4
+      },
+      "ridge": {
+        "haze": 0.17,
+        "mist": 0.35
+      },
+      "low": {
+        "haze": 0.11,
+        "mist": 0.3
+      },
+      "side": {
+        "haze": 0.06,
+        "mist": 0.2
+      },
+      "near": {
+        "haze": 0.03,
+        "mist": 0.1
+      }
+    }
+  },
+  "times": {
+    "morning": {
+      "light": "#fff0de",
+      "shadow": "#b4bcd0",
+      "air": "#f0d8c8"
+    },
+    "dusk": {
+      "light": "#ffc09a",
+      "shadow": "#5e5a8c",
+      "air": "#b07a86",
+      "sky": [
+        "#28346e",
+        "#5e5294",
+        "#d0848c",
+        "#ffc088"
+      ]
+    },
+    "night": {
+      "light": "#7488b4",
+      "shadow": "#26304e",
+      "air": "#16203a",
+      "saturation": 0.75,
+      "sky": [
+        "#050a1a",
+        "#0a142c",
+        "#13224a",
+        "#24365e"
+      ]
+    },
+    "overcast": {
+      "light": "#dcdedf",
+      "shadow": "#9aa2ac",
+      "air": "#b8c0c6",
+      "saturation": 0.7
+    },
+    "fog": {
+      "light": "#eceeef",
+      "shadow": "#bcc2c8",
+      "air": "#d6dade",
+      "saturation": 0.65
+    }
+  },
+  "generators": {
+    "sky": {
+      "scene": {
+        "light": 135,
+        "seed": 11,
+        "sun": {
+          "on": false,
+          "x": 0.8,
+          "y": 0.3,
+          "size": 11
+        },
+        "moon": {
+          "on": true,
+          "x": 0.76,
+          "y": 0.26,
+          "size": 7,
+          "crescent": true
+        },
+        "aurora": {
+          "on": true,
+          "count": 3,
+          "height": 0.45,
+          "hue": "green",
+          "seed": 5
+        }
+      },
+      "clouds": {
+        "cloud1": {
+          "visible": true,
+          "seed": 144,
+          "count": 1.4,
+          "size": 58,
+          "top": 0.28,
+          "bottom": 0.5,
+          "spread": 0.6,
+          "flat": 0.2,
+          "streaks": 0.6,
+          "px": 0.03,
+          "py": 0.02
+        },
+        "cloud2": {
+          "visible": true,
+          "seed": 145,
+          "count": 1,
+          "size": 84,
+          "top": 0.4,
+          "bottom": 0.62,
+          "spread": 0.6,
+          "flat": 0.22,
+          "streaks": 0,
+          "px": 0.06,
+          "py": 0.04
+        },
+        "cloud3": {
+          "visible": false,
+          "seed": 146,
+          "count": 0.6,
+          "size": 110,
+          "top": 0.55,
+          "bottom": 0.75,
+          "spread": 0.6,
+          "flat": 0.22,
+          "streaks": 0,
+          "px": 0.1,
+          "py": 0.07
+        }
+      }
+    },
+    "mountains": {
+      "scene": {
+        "light": 150,
+        "contrast": 1,
+        "irregularity": 0.6,
+        "islandHeight": 16
+      },
+      "plans": {
+        "far": {
+          "visible": true,
+          "seed": 1290,
+          "count": 2.2,
+          "height": 28,
+          "base": 16,
+          "tilt": 0,
+          "variation": 0.6,
+          "valley": 35,
+          "blunt": 0.85,
+          "rough": 0.15,
+          "facet": 15,
+          "snowLine": 40,
+          "gullies": 10,
+          "green": 0,
+          "wooded": false,
+          "forest": 0.3,
+          "treeHeight": 4,
+          "treeRows": 3,
+          "forestLine": 3,
+          "sections": [],
+          "px": 0.1,
+          "py": 0.07
+        },
+        "massif": {
+          "visible": true,
+          "seed": 2204,
+          "count": 1.6,
+          "height": 40,
+          "base": 34,
+          "tilt": 0,
+          "variation": 0.6,
+          "valley": 40,
+          "blunt": 0.9,
+          "rough": 0.15,
+          "facet": 15,
+          "snowLine": 30,
+          "gullies": 20,
+          "green": 0.3,
+          "wooded": false,
+          "forest": 0.6,
+          "treeHeight": 6,
+          "treeRows": 3,
+          "forestLine": 8,
+          "sections": [],
+          "px": 0.18,
+          "py": 0.12
+        },
+        "ridge": {
+          "visible": false,
+          "seed": 2054,
+          "count": 2,
+          "height": 60,
+          "base": 10,
+          "tilt": 0,
+          "variation": 0.75,
+          "valley": 45,
+          "blunt": 0.35,
+          "rough": 0.25,
+          "facet": 13,
+          "snowLine": 0,
+          "gullies": 25,
+          "green": 0,
+          "wooded": false,
+          "forest": 0,
+          "treeHeight": 8,
+          "treeRows": 3,
+          "forestLine": 6,
+          "sections": [],
+          "px": 0.25,
+          "py": 0.17
+        },
+        "low": {
+          "visible": true,
+          "seed": 3380,
+          "count": 2,
+          "height": 22,
+          "base": 50,
+          "tilt": 0,
+          "variation": 0.75,
+          "valley": 45,
+          "blunt": 1,
+          "rough": 0.15,
+          "facet": 15,
+          "snowLine": 0,
+          "gullies": 25,
+          "green": 0,
+          "wooded": true,
+          "forest": 0.85,
+          "treeHeight": 9,
+          "treeRows": 3,
+          "forestLine": 6,
+          "sections": [],
+          "px": 0.3,
+          "py": 0.2
+        },
+        "side": {
+          "visible": true,
+          "seed": 5540,
+          "count": 2,
+          "height": 40,
+          "base": 50,
+          "tilt": 0,
+          "variation": 0.75,
+          "valley": 45,
+          "blunt": 0.9,
+          "rough": 0.25,
+          "facet": 13,
+          "snowLine": 0,
+          "gullies": 25,
+          "green": 0,
+          "wooded": true,
+          "forest": 0.9,
+          "treeHeight": 10,
+          "treeRows": 3,
+          "forestLine": 4,
+          "sections": [
+            {
+              "end": 24,
+              "count": 1.8,
+              "height": 46,
+              "tilt": -22,
+              "valley": 45,
+              "snowLine": 0,
+              "gap": false
+            },
+            {
+              "end": 74,
+              "count": 2,
+              "height": 40,
+              "tilt": 0,
+              "valley": 45,
+              "snowLine": 0,
+              "gap": true
+            },
+            {
+              "end": 100,
+              "count": 1.8,
+              "height": 52,
+              "tilt": 26,
+              "valley": 45,
+              "snowLine": 0,
+              "gap": false
+            }
+          ],
+          "px": 0.38,
+          "py": 0.26
+        },
+        "valley": {
+          "visible": false,
+          "seed": 97,
+          "base": 38,
+          "town": false,
+          "townX": 0.7,
+          "townScale": 7,
+          "houses": 5,
+          "haze": 0.06,
+          "px": 0.45,
+          "py": 0.3
+        },
+        "near": {
+          "visible": false,
+          "seed": 5962,
+          "count": 2,
+          "height": 60,
+          "base": 10,
+          "tilt": 0,
+          "variation": 0.75,
+          "valley": 45,
+          "blunt": 0.35,
+          "rough": 0.25,
+          "facet": 13,
+          "snowLine": 0,
+          "gullies": 25,
+          "green": 0,
+          "wooded": false,
+          "forest": 0,
+          "treeHeight": 8,
+          "treeRows": 3,
+          "forestLine": 6,
+          "sections": [],
+          "px": 0.52,
+          "py": 0.36
+        }
+      },
+      "lakes": [
+        {
+          "x": 50,
+          "level": 44,
+          "width": 76,
+          "depth": 40,
+          "islands": 4,
+          "cliffs": 0,
+          "shine": 0.6,
+          "shore": "snow",
+          "seed": 41
+        }
+      ]
+    }
+  }
+}

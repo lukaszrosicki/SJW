@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "kuopio",
+  "name": "Kuopio (pack)",
+  "author": "",
+  "profile": "profiles/kuopio.svg",
+  "base": {
+    "kr": 120,
+    "hs": 144,
+    "pk": 0.89,
+    "plsave": 0.3217,
+    "vxfinal": 148,
+    "gates": 30
+  },
+  "layers": [
+    {
+      "id": "tlo",
+      "file": "BACK0.png",
+      "k": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 0.5,
+      "parallaxY": 0.5,
+      "z": -10,
+      "mirror": false,
+      "brightness": 90
+    },
+    {
+      "id": "teren",
+      "file": "FRONT1.png",
+      "k": 1,
+      "offsetX": 80,
+      "offsetY": 40,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 0,
+      "mirror": false,
+      "brightness": 100
+    }
+  ],
+  "view": {
+    "fov": 320,
+    "n": null
+  }
+}

@@ -1,0 +1,102 @@
+/* The menus over the evening picture (menuBackdrop.ts): the sign of the game and the list on the left, the hill and the jumper free
+   on the right. Colours and parts: theme.css. */
+#menu { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: #3c4a92; color: var(--sj-ink); font-family: var(--sj-font); letter-spacing: .03em; }
+#menu[hidden] { display: none; }
+.menu-back { position: absolute; inset: 0; }
+.menu-back img, .menu-back canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.menu-back img { object-fit: cover; object-position: 60% 60%; }
+.menu-back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 22, 62, .72), rgba(12, 22, 62, .34) 34%, rgba(12, 22, 62, 0) 56%); transition: background-color .2s; }
+.menu-back.deep::after { background-color: rgba(12, 22, 62, .62); }
+
+/* the pages are drawn for a window of 1280 × 720 and scaled to the real one (menuBackdrop.ts) */
+.menu-page, .cv { zoom: var(--menu-zoom, 1); }
+.menu-page { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box;
+  padding: 24.5px 51px 11.5px; gap: 14.5px; }
+
+/* the sign: white letters with a navy edge, the O of WORLD is a snowflake */
+.menu-logo { flex: none; line-height: .86; text-transform: uppercase; user-select: none; }
+.menu-logo b { display: block; font-size: 67.5px; font-weight: 800; letter-spacing: .01em; color: #fff; text-shadow: 0 .045em 0 #9db4ea, 0 .09em 0 #14245c, 0 .16em .22em rgba(6, 12, 40, .55); }
+.menu-logo b.two { display: flex; align-items: center; color: var(--sj-accent); text-shadow: 0 .045em 0 #d98f1c, 0 .09em 0 #14245c, 0 .16em .22em rgba(6, 12, 40, .55); }
+.menu-logo svg { width: .74em; height: .74em; margin: 0 .03em; color: #fff; filter: drop-shadow(0 .05em 0 #14245c); }
+.menu-logo span { display: block; margin-top: 1.1em; font-size: 13.5px; letter-spacing: .34em; color: #dfe8ff; text-shadow: 0 1px 4px rgba(6, 12, 40, .8); }
+.menu-page:not(.first) .menu-logo { display: flex; align-items: baseline; gap: .5em; font-size: 23px; }
+.menu-page:not(.first) .menu-logo b { font-size: 1.25em; }
+.menu-page:not(.first) .menu-logo span { display: none; }
+
+.menu-panel { position: relative; min-height: 0; width: min(430px, 100%); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+.menu-panel.wide { width: min(1040px, 100%); }
+.menu-page:not(.first) .menu-panel { width: min(560px, 100%); }
+.menu-page:not(.first) .menu-panel.wide { width: min(1040px, 100%); }
+.menu-panel .sj-head h1 { font-size: 20px; }
+.menu-back-btn { font: inherit; font-size: 13px; color: inherit; background: rgba(9, 18, 52, .35); border: 1px solid rgba(255, 255, 255, .3); border-radius: var(--sj-radius); padding: 3px 10px; cursor: pointer; }
+.menu-back-btn:hover { background: var(--sj-accent); color: var(--sj-accent-ink); }
+.menu-body { display: flex; min-height: 0; }
+.menu-list { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; min-height: 0; padding: 8px; scrollbar-width: thin; scrollbar-color: var(--sj-line) transparent; }
+.menu-group { position: sticky; top: -8px; z-index: 1; margin: 6px -8px 2px; padding: 5px 16px 4px; font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--sj-muted); background: #14275c; border-bottom: 1px solid var(--sj-rule); }
+.menu-group.blank { position: static; height: 0; padding: 0; margin: 5px 6px; background: none; overflow: hidden; }
+.menu-group:first-child { margin-top: -8px; }
+.menu-item { flex: none; display: flex; align-items: center; gap: 10px; font-size: 16px; text-align: left; padding: 6px 12px; }
+.menu-text { flex: 1; min-width: 0; }
+.menu-label { display: block; overflow: hidden; text-overflow: ellipsis; }
+.menu-item small, .menu-field small { display: block; font-size: 12.5px; color: var(--sj-muted); }
+.menu-item.on small, .menu-item.on .menu-tag { color: var(--sj-accent-ink); }
+.menu-tag { flex: none; color: var(--sj-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.menu-swatches { flex: none; display: inline-flex; gap: 4px; }
+.menu-swatches i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, .55); }
+.menu-arrows { flex: none; display: inline-flex; gap: 4px; }
+.menu-arrows i { font-style: normal; line-height: 1.2; padding: 0 9px 2px; border-radius: 4px; background: rgba(9, 18, 52, .45); color: var(--sj-ink); }
+.menu-arrows i:hover { background: var(--sj-bg); }
+
+/* the first screen: big plain entries, the note of the chosen one under the list */
+.first .menu-list { padding: 8px 10px; gap: 1px; }
+.first .menu-item { font-size: 18px; line-height: 1.22; padding: 4px 14px; background: transparent; font-weight: 600; }
+.first .menu-item.on { background: var(--sj-accent); }
+.menu-hint { min-height: 1.3em; padding: 7px 24px 9px; font-size: 13.5px; color: #d5e0fb; background: rgba(9, 18, 52, .5); border-top: 1px solid var(--sj-rule); }
+.menu-help { flex: none; margin-top: auto; font-size: 12.5px; color: #e4ebff; text-shadow: 0 1px 3px rgba(6, 12, 40, .9); white-space: pre-wrap; }
+
+/* the sheet beside the list: a picture and the facts of the chosen item */
+.menu-sheet { flex: 1 1 520px; min-width: 0; box-sizing: border-box; padding: 12px 14px; border-left: 1px solid var(--sj-rule); background: rgba(9, 18, 52, .35); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--sj-line) transparent; font-size: 15px; }
+.menu-sheet:empty { display: none; }
+.menu-sheet h2 { margin: 10px 0 2px; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+.menu-sheet p { margin: 6px 0; line-height: 1.4; color: #d5e0fb; }
+.hill-pic { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--sj-radius); border: 1px solid var(--sj-line); box-sizing: border-box; background: #1b57ae; }
+.sheet-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; margin: 10px 0 0; }
+.sheet-facts span { display: flex; flex-direction: column; padding: 5px 10px; background: var(--sj-panel-2); border-radius: var(--sj-radius); }
+.sheet-facts small { font-size: 11.5px; text-transform: uppercase; color: var(--sj-muted); }
+.sheet-facts b { font-size: 19px; font-variant-numeric: tabular-nums; }
+.sheet-stops { list-style: none; margin: 8px 0 0; padding: 0; columns: 2; column-gap: 18px; font-size: 14px; }
+.sheet-stops li { display: flex; align-items: center; gap: 7px; padding: 2.5px 0; break-inside: avoid; border-bottom: 1px solid var(--sj-rule); }
+.sheet-stops li > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet-stops li > b { font-weight: 400; color: var(--sj-muted); font-variant-numeric: tabular-nums; }
+.sheet-stops li > i { min-width: 1.6em; font-style: normal; text-align: right; color: var(--sj-muted); }
+.sheet-keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin: 0; }
+.sheet-keys dt { text-align: right; }
+.sheet-keys dd { margin: 0; color: #d5e0fb; }
+kbd { display: inline-block; min-width: 1.4em; padding: 1px 7px 2px; font: inherit; font-size: .92em; text-align: center; color: var(--sj-accent-ink); background: #eaf0ff; border-radius: 4px; box-shadow: 0 2px 0 #8fa5d8; }
+
+.flag { flex: none; width: 1.5em; height: 1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(6, 12, 40, .45); }
+
+/* the jumper in an outfit (jumperArt.ts) on a piece of winter sky */
+.jumper-tile { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--sj-radius); border: 1px solid var(--sj-line);
+  background: linear-gradient(180deg, #2f7fd8, #a8d2f5 72%, #f4f8ff 72.5%, #d6e4f7); }
+.jumper-tile .jumper-fig { position: relative; width: min(86%, 420px); }
+.jumper-fig img { position: absolute; display: block; }
+
+/* a text field in the menu (profile names) */
+.menu-field { flex: none; display: grid; grid-template-columns: minmax(80px, 34%) 1fr; align-items: center; gap: 2px 10px; font-size: 15px; background: var(--sj-panel-2); border: 1px solid transparent; border-radius: var(--sj-radius); padding: 5px 12px; }
+.menu-field input { min-width: 0; font: inherit; font-size: 17px; color: var(--sj-ink); background: var(--sj-bg); border: 1px solid var(--sj-line); border-radius: var(--sj-radius); padding: 3px 8px; }
+.menu-field small { grid-column: 2; }
+.menu-field.on { border-color: var(--sj-accent); }
+
+@media (max-width: 680px) {
+  .wide .menu-body { flex-direction: column; overflow-y: auto; }
+  .wide .menu-list { flex: none; max-height: 331px; }
+  .menu-sheet { flex: none; border-left: 0; }
+}
+body.hud-pixel #menu { letter-spacing: 0; }
+body.hud-pixel .menu-panel { border-width: 3px; }
+body.hud-pixel .menu-logo b { font-size: 50.5px; }
+body.hud-pixel .menu-item { font-size: 13.5px; }
+
+/* the developer's buttons would lie on the sign */
+body:has(:is(#menu, #results):not([hidden])) :is(#devBtn, #quitBtn) { display: none !important; }

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "id": "k90",
+  "name": "K90",
+  "author": "SJ4 · generator profilu (Klasyczny (SJ3))",
+  "profile": "profiles/k90.svg",
+  "base": {
+    "kr": 90,
+    "hs": 108,
+    "p": 60,
+    "pk": 0.8913,
+    "plsave": 0.32,
+    "vxfinal": 117.2,
+    "gates": 30
+  },
+  "layers": [
+    {
+      "id": "art-trybuny",
+      "file": "k90-art-trybuny@k3.png",
+      "k": 3,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 1,
+      "mirror": false,
+      "brightness": 100
+    },
+    {
+      "id": "art-bandy",
+      "file": "k90-art-bandy@k3.png",
+      "k": 3,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 2,
+      "mirror": false,
+      "brightness": 100
+    },
+    {
+      "id": "art-najazd",
+      "file": "k90-art-najazd@k3.png",
+      "k": 3,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 3,
+      "mirror": false,
+      "brightness": 100
+    },
+    {
+      "id": "art-zeskok",
+      "file": "k90-art-zeskok@k3.png",
+      "k": 3,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 4,
+      "mirror": false,
+      "brightness": 100
+    }
+  ],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "startX": 50,
+  "guides": {
+    "on": {
+      "snow": true,
+      "snow-split": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "trees": true,
+      "stands": true,
+      "fence": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "K90",
+      "k": 90,
+      "hs": null,
+      "p": null,
+      "knollLen": null,
+      "slopeDeg": null,
+      "flattenAt": null,
+      "tailLen": null,
+      "outrunLen": null,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": null,
+      "inrunLen": null,
+      "inrunDeg": null,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    }
+  },
+  "art": {
+    "version": 1,
+    "k": 3,
+    "seed": 313179,
+    "slots": {
+      "stands": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "crowd"
+          }
+        ]
+      },
+      "fence": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "fence-boards"
+          }
+        ]
+      },
+      "bands": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "ad-boards"
+          }
+        ]
+      },
+      "distance": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "distance-board"
+          }
+        ]
+      },
+      "inrun-rail": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "rail-steel"
+          }
+        ]
+      },
+      "inrun-track": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "track-snow"
+          }
+        ]
+      },
+      "inrun-structure": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "lattice-wood"
+          }
+        ]
+      },
+      "snow-top": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "snow-bright"
+          }
+        ]
+      },
+      "snow-body": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "snow-shaded"
+          },
+          {
+            "kind": "builtin",
+            "id": "snow-crust"
+          }
+        ],
+        "mixScale": 40
+      },
+      "runout": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "snow-groomed"
+          }
+        ]
+      },
+      "foundation": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "cobble"
+          }
+        ]
+      },
+      "inrun-deck": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "concrete-deck"
+          }
+        ]
+      },
+      "inrun-pylon": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "concrete-pylon"
+          }
+        ]
+      },
+      "landing-deck": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "concrete-deck"
+          }
+        ]
+      },
+      "landing-support": {
+        "materials": [
+          {
+            "kind": "builtin",
+            "id": "concrete-pylon"
+          }
+        ]
+      }
+    },
+    "distance": {
+      "step": 10
+    }
+  },
+  "vector": {
+    "version": 1,
+    "theme": "day",
+    "seed": 13179,
+    "horizon": 0.53,
+    "peaks": 1,
+    "clouds": 1,
+    "forest": 1,
+    "trees": 1,
+    "lamps": true,
+    "boards": true
+  }
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skoki 2D · Niebo V1</title>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Parametry: README-poly.md. Wymaga poly-core.js i poly-sky.js obok. -->
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#111b27;color:#e5edf5;font:14px/1.4 system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:10px 18px;border-bottom:1px solid #354556}
+h1{font-size:18px;margin:0}.hint,small{color:#a6b8ca;font-size:12px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number]{background:#233649;border:1px solid #40556a;border-radius:6px;padding:6px 9px}
+button{cursor:pointer}button:hover,button.active{border-color:#9bd7ff;background:#335a73}button.primary{background:#a5d9fa;color:#142838;font-weight:650}button:disabled{opacity:.45}
+main{flex:1;min-height:0;display:grid;grid-template-columns:285px minmax(0,1fr)}
+aside{padding:12px;border-right:1px solid #354556;overflow-y:auto;min-height:0}
+.workspace{padding:14px;min-width:0;min-height:0;overflow:auto}
+section{margin-bottom:16px}h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin:12px 0 6px;color:#bacbdb}
+label.slider{display:grid;grid-template-columns:1fr auto;gap:2px;margin:8px 0}label.slider input,label.slider select{grid-column:1/-1;width:100%;margin:0;accent-color:#a5d9fa}
+output{color:#a5d9fa;font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:#a5d9fa}
+.check{display:flex;gap:7px;align-items:start;margin:8px 0}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select{width:100%}
+[hidden]{display:none!important}
+.stage{border:1px solid #41566b;border-radius:7px;overflow:hidden;margin-bottom:10px}
+.stage svg{display:block;width:100%;max-height:52vh}
+</style>
+</head>
+<body>
+<header><h1>Niebo V1</h1></header>
+<main>
+<aside>
+  <section>
+    <h2>Scena</h2>
+    <label class="slider"><span>Układ startowy</span><output></output><select id="preset"><option value="winter">Zima (referencja 1)</option><option value="fjord">Fiord (referencja 2)</option></select></label>
+    <div class="row" id="weatherTabs"></div>
+    <div class="hint">Podgląd pogody. Zapisują się wszystkie pięć: dzień, zmierzch, noc, pochmurno, lato.</div>
+    <div id="sceneSliders"></div>
+  </section>
+  <section>
+    <h2>Słońce i księżyc</h2>
+    <label class="check"><input type="checkbox" id="sunOn"> Słońce (dzień, lato; o zmierzchu nisko)</label>
+    <div id="sunSliders"></div>
+    <label class="check"><input type="checkbox" id="moonOn"> Księżyc (noc)</label>
+    <label class="check"><input type="checkbox" id="crescent"> sierp</label>
+    <div id="moonSliders"></div>
+  </section>
+  <section>
+    <h2>Zorza (noc)</h2>
+    <label class="check"><input type="checkbox" id="auroraOn"> Zorza</label>
+    <label class="slider"><span>Barwa</span><output></output><select id="auroraHue"><option value="green">zielona</option><option value="mixed">zielono-fioletowa</option></select></label>
+    <div id="auroraSliders"></div>
+  </section>
+  <section>
+    <h2>Chmury</h2>
+    <label class="slider"><span>Liczba warstw chmur</span><output></output><select id="cloudCount"><option value="0">0 · bez chmur</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+    <div class="row" id="cloudTabs"></div>
+    <div id="cloudSliders"></div>
+    <div class="row"><button id="reroll">Losuj tę warstwę</button><button id="rerollAll">Losuj wszystko</button></div>
+  </section>
+  <section>
+    <h2>Pliki</h2>
+    <div class="row"><button id="exportSvg">Pobierz SVG warstwy</button></div>
+  </section>
+</aside>
+<div class="workspace">
+  <div class="hint">Rysunek pokazuje wybraną warstwę chmur na całą szerokość, z niebem pod spodem. Biała ramka to kadr skoczka (z paralaksą, jak w grze).</div>
+  <label class="row hint"><input type="checkbox" id="showFrame" checked> okienko podglądu skoczka (biała ramka)</label>
+  <label class="row hint">start <input id="camera" type="range" min="0" max="1" step="0.01" value="0.4" style="flex:1" aria-label="Pozycja skoczka"> wybieg</label>
+  <div class="stage"><svg id="scene" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</div>
+</main>
+<script src="poly-core.js"></script>
+<script src="poly-sky.js"></script>
+<script src="poly-style.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const copy = (o) => JSON.parse(JSON.stringify(o));
+// K120, used until a hill of the game is loaded
+const DEMO_FRAME = { W: 1263, H: 474, fovW: 320, fovH: 200, horizon: 0.53 };
+const KEYS = ['sky', 'cloud1', 'cloud2', 'cloud3'];
+const CLOUD_KEYS = KEYS.slice(1);
+// the weathers that are saved; 'day' is drawn in the colours of the preset (winter day or fjord)
+const WEATHERS = [['day', 'Dzień'], ['dusk', 'Zmierzch'], ['night', 'Noc'], ['overcast', 'Pochmurno'], ['summer', 'Lato']];
+const cloudLayer = (o) => ({ visible: true, count: 1, size: 70, top: 0.18, bottom: 0.45, spread: 0.6, flat: 0.24, streaks: 0, front: false, px: 0.04, py: 0.02, ...o });
+
+const PRESETS = {
+  winter: {
+    scene: { light: 135, seed: 7,
+      sun: { on: false, x: 0.82, y: 0.3, size: 11 }, moon: { on: true, x: 0.78, y: 0.28, size: 7, crescent: false },
+      aurora: { on: true, count: 2, height: 0.5, hue: 'mixed', seed: 3 } },
+    clouds: {
+      cloud1: cloudLayer({ seed: 101, count: 1.4, size: 58, top: 0.3, bottom: 0.5, streaks: 0.6, flat: 0.2, px: 0.03, py: 0.02 }),
+      cloud2: cloudLayer({ seed: 202, count: 1, size: 82, top: 0.4, bottom: 0.62, px: 0.06, py: 0.04 }),
+      cloud3: cloudLayer({ visible: false, seed: 303, count: 0.6, size: 110, top: 0.55, bottom: 0.75, flat: 0.28, px: 0.1, py: 0.07 }),
+    },
+  },
+  fjord: {
+    scene: { light: 135, seed: 11,
+      sun: { on: false, x: 0.2, y: 0.3, size: 11 }, moon: { on: true, x: 0.24, y: 0.25, size: 7, crescent: true },
+      aurora: { on: true, count: 3, height: 0.45, hue: 'green', seed: 5 } },
+    clouds: {
+      cloud1: cloudLayer({ seed: 111, count: 1.3, size: 64, top: 0.28, bottom: 0.48, streaks: 0.4, flat: 0.22, px: 0.03, py: 0.02 }),
+      cloud2: cloudLayer({ seed: 222, count: 0.9, size: 90, top: 0.38, bottom: 0.6, px: 0.06, py: 0.04 }),
+      cloud3: cloudLayer({ visible: false, seed: 333, count: 0.6, size: 120, top: 0.55, bottom: 0.72, flat: 0.28, px: 0.1, py: 0.07 }),
+    },
+  },
+};
+
+// the picture the preview is composed for: the demo, or the hill of the editor
+let viewFrame = DEMO_FRAME;
+let preset = 'winter', scene, clouds, weather = 'day', active = 'cloud1', camera = 0.4;
+/** set by sky-game.js: where the game camera is and the picture of the jump */
+let gameView = null;
+let showFrame = localStorage.getItem('sj2027.sky.frame') !== '0';
+
+function applyPreset(name) {
+  preset = PRESETS[name] ? name : 'winter';
+  ({ scene, clouds } = copy(PRESETS[preset]));
+}
+
+/** the look (colours of PolySky.tones) of a weather */
+// a style's preset (style:<id>, sky-game.js) draws in the looks PolyStyle.install made: <id>, <id>-summer, <id>-dusk …
+const lookOf = (w) => preset.startsWith('style:') ? preset.slice(6) + (w === 'day' ? '' : '-' + w) : w === 'day' ? (preset === 'fjord' ? 'fjord' : 'winter-day') : w;
+const parallaxOf = (key) => key === 'sky' ? { px: 0, py: 0 } : { px: clouds[key].px, py: clouds[key].py };
+const visibleKeys = () => KEYS.filter((k) => k === 'sky' || clouds[k].visible);
+const horizonRow = (frame, py) => frame.horizon * frame.fovH + 0.4 * py * Math.max(0, frame.H - frame.fovH);
+function layerSizeOf(frame, key) {
+  const { px, py } = parallaxOf(key);
+  return { w: Math.ceil(frame.fovW + px * Math.max(0, frame.W - frame.fovW)), h: Math.ceil(frame.fovH + py * Math.max(0, frame.H - frame.fovH)) };
+}
+
+/** one layer in its own pixels (or at `size`, for the panorama of the sky); the preview and the saved file use the same call */
+function layerMarkup(key, w = weather, frame = viewFrame, size = layerSizeOf(frame, key)) {
+  const { py } = parallaxOf(key), hy = horizonRow(frame, py), look = lookOf(w);
+  if (key === 'sky') return PolySky.sky({ ...scene, look, horizon: hy, id: key }, size.w, size.h);
+  return PolySky.clouds({ ...clouds[key], look, horizon: hy, light: scene.light, id: key }, size.w, size.h);
+}
+
+/** the whole text of a layer file */
+function fileText(key, w, frame = viewFrame) {
+  const size = layerSizeOf(frame, key);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size.w + ' ' + size.h +
+    '" width="' + size.w + '" height="' + size.h + '">' + layerMarkup(key, w, frame) + '</svg>';
+}
+
+function cameraNow() {
+  if (gameView) return gameView.camera(camera);
+  return { gx: camera * Math.max(0, viewFrame.W - viewFrame.fovW), gy: 0.4 * Math.max(0, viewFrame.H - viewFrame.fovH) };
+}
+
+/** the selected cloud layer in full over the sky drawn as wide, the other clouds where the camera places them */
+function sceneMarkup() {
+  const key = clouds[active]?.visible ? active : (visibleKeys().find((k) => k !== 'sky') ?? 'cloud1');
+  const own = parallaxOf(key), size = layerSizeOf(viewFrame, key), { gx, gy } = cameraNow();
+  const { fovW: fw, fovH: fh, W, H } = viewFrame;
+  const fx = gx * own.px, fy = gy * own.py;
+  let out = PolySky.sky({ ...scene, look: lookOf(weather), horizon: horizonRow(viewFrame, own.py), id: 'stage' }, size.w, size.h);
+  for (const k of visibleKeys()) {
+    if (k === 'sky') continue;
+    const p = parallaxOf(k);
+    out += '<g transform="translate(' + (gx * (own.px - p.px)).toFixed(2) + ' ' + (gy * (own.py - p.py)).toFixed(2) + ')">' + layerMarkup(k) + '</g>';
+  }
+  if (showFrame) {
+    if (gameView?.art) out += '<svg x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" viewBox="' + gx + ' ' + gy + ' ' + fw + ' ' + fh + '" pointer-events="none"><image href="' + gameView.art + '" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/></svg>';
+    out += '<path d="M0 0h' + size.w + 'v' + size.h + 'h' + -size.w + 'Z M' + fx + ' ' + fy + 'h' + fw + 'v' + fh + 'h' + -fw + 'Z" fill="#000" fill-opacity=".35" fill-rule="evenodd" pointer-events="none"/>';
+    out += '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="none" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+  }
+  return { size, body: out };
+}
+
+function render() {
+  const pic = sceneMarkup();
+  $('scene').setAttribute('viewBox', '0 0 ' + pic.size.w + ' ' + pic.size.h);
+  $('scene').innerHTML = pic.body;
+  syncUI();
+}
+
+/** what is saved in the browser and in the project of a hill */
+const projectData = () => ({ version: 1, preset, scene: copy(scene), clouds: copy(clouds) });
+function loadProjectData(d) {
+  if (!d || d.version !== 1) throw new Error('nieznany projekt');
+  applyPreset(d.preset);
+  scene = { ...scene, ...d.scene, sun: { ...scene.sun, ...d.scene?.sun }, moon: { ...scene.moon, ...d.scene?.moon }, aurora: { ...scene.aurora, ...d.scene?.aurora } };
+  for (const k of CLOUD_KEYS) clouds[k] = { ...clouds[k], ...d.clouds?.[k] };
+}
+
+// ---- panel ----
+const sliders = {
+  sceneSliders: [['scene', 'light', 'Kierunek światła na chmurach (0 z prawej, 180 z lewej)', 0, 180, 5], ['scene', 'seed', 'Ziarno nieba', 1, 999, 1]],
+  sunSliders: [['sun', 'x', 'Słońce: w poziomie', 0, 1, 0.01], ['sun', 'y', 'Słońce: wysokość (część do horyzontu)', 0.05, 0.9, 0.01], ['sun', 'size', 'Słońce: wielkość', 4, 30, 1]],
+  moonSliders: [['moon', 'x', 'Księżyc: w poziomie', 0, 1, 0.01], ['moon', 'y', 'Księżyc: wysokość', 0.05, 0.9, 0.01], ['moon', 'size', 'Księżyc: wielkość', 3, 24, 1]],
+  auroraSliders: [['aurora', 'count', 'Wstęgi', 1, 3, 1], ['aurora', 'height', 'Wysokość (część do horyzontu)', 0.2, 0.85, 0.01], ['aurora', 'seed', 'Ziarno zorzy', 1, 999, 1]],
+  cloudSliders: [['cloud', 'count', 'Liczba (na kadr)', 0, 3, 0.05], ['cloud', 'size', 'Wielkość (px)', 20, 200, 1], ['cloud', 'top', 'Pas: góra (część do horyzontu)', 0, 1, 0.01],
+    ['cloud', 'bottom', 'Pas: dół', 0, 1.1, 0.01], ['cloud', 'spread', 'Rozrzut', 0, 1, 0.05], ['cloud', 'flat', 'Wysokość / szerokość', 0.08, 0.5, 0.01],
+    ['cloud', 'streaks', 'Smugi (na kadr)', 0, 4, 0.1], ['cloud', 'seed', 'Ziarno', 1, 9999, 1], ['cloud', 'px', 'Paralaksa X', 0, 0.3, 0.005], ['cloud', 'py', 'Paralaksa Y', 0, 0.3, 0.005]],
+};
+const target = (group) => group === 'scene' ? scene : group === 'cloud' ? clouds[active] : scene[group];
+function buildSliders() {
+  for (const [box, list] of Object.entries(sliders)) {
+    $(box).innerHTML = list.map(([g, k, label, min, max, step]) => '<label class="slider"><span>' + label + '</span><output></output><input type="range" data-g="' + g + '" data-k="' + k + '" min="' + min + '" max="' + max + '" step="' + step + '"></label>').join('');
+  }
+}
+function syncUI() {
+  for (const i of document.querySelectorAll('input[data-g]')) {
+    const v = target(i.dataset.g)[i.dataset.k];
+    i.value = v;
+    i.previousElementSibling.textContent = +(+v).toFixed(3);
+  }
+  $('preset').value = preset;
+  $('sunOn').checked = scene.sun.on;
+  $('moonOn').checked = scene.moon.on;
+  $('crescent').checked = scene.moon.crescent;
+  $('auroraOn').checked = scene.aurora.on;
+  $('auroraHue').value = scene.aurora.hue;
+  const n = CLOUD_KEYS.filter((k) => clouds[k].visible).length;
+  $('cloudCount').value = String(n);
+  $('weatherTabs').innerHTML = WEATHERS.map(([id, label]) => '<button data-weather="' + id + '"' + (id === weather ? ' class="active"' : '') + '>' + label + '</button>').join('');
+  const shown = CLOUD_KEYS.filter((k) => clouds[k].visible);
+  if (shown.length && !shown.includes(active)) active = shown[0];
+  $('cloudTabs').innerHTML = shown.map((k, i) => '<button data-cloud="' + k + '"' + (k === active ? ' class="active"' : '') + '>Warstwa ' + (i + 1) + '</button>').join('');
+  $('cloudSliders').hidden = !shown.length;
+}
+
+document.querySelector('aside').addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.g) target(t.dataset.g)[t.dataset.k] = +t.value;
+  else if (t.id === 'preset') applyPreset(t.value);
+  else if (t.id === 'sunOn') scene.sun.on = t.checked;
+  else if (t.id === 'moonOn') scene.moon.on = t.checked;
+  else if (t.id === 'crescent') scene.moon.crescent = t.checked;
+  else if (t.id === 'auroraOn') scene.aurora.on = t.checked;
+  else if (t.id === 'auroraHue') scene.aurora.hue = t.value;
+  else if (t.id === 'cloudCount') CLOUD_KEYS.forEach((k, i) => { clouds[k].visible = i < +t.value; });
+  else return;
+  render();
+});
+document.querySelector('aside').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.weather) weather = b.dataset.weather;
+  else if (b.dataset.cloud) active = b.dataset.cloud;
+  else if (b.id === 'reroll') clouds[active].seed = 1 + Math.floor(Math.random() * 9998);
+  else if (b.id === 'rerollAll') { scene.seed = 1 + Math.floor(Math.random() * 998); scene.aurora.seed = 1 + Math.floor(Math.random() * 998); for (const k of CLOUD_KEYS) clouds[k].seed = 1 + Math.floor(Math.random() * 9998); }
+  else if (b.id === 'exportSvg') {
+    const key = clouds[active]?.visible ? active : 'sky';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([fileText(key, weather)], { type: 'image/svg+xml' }));
+    a.download = 'niebo-' + key + '-' + weather + '.svg';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    return;
+  } else return;
+  render();
+});
+$('camera').oninput = (e) => { camera = +e.target.value; render(); };
+$('showFrame').onchange = (e) => {
+  showFrame = e.target.checked;
+  localStorage.setItem('sj2027.sky.frame', showFrame ? '1' : '0');
+  render();
+};
+
+// URL parameters (?preset=fjord&weather=night&aurora=1&cloud2.count=1.2&view=scene) make screenshots reproducible.
+function applyQuery() {
+  const q = new URLSearchParams(location.search);
+  applyPreset(q.get('preset') || 'winter');
+  if (WEATHERS.some(([id]) => id === q.get('weather'))) weather = q.get('weather');
+  for (const [k, v] of q) {
+    const m = k.match(/^(cloud[123]|sun|moon|aurora)\.(\w+)$/);
+    const value = v === 'true' ? true : v === 'false' ? false : Number.isFinite(+v) ? +v : v;
+    if (m) {
+      const o = m[1].startsWith('cloud') ? clouds[m[1]] : scene[m[1]];
+      if (m[2] in o) o[m[2]] = value;
+    } else if (k === 'aurora') scene.aurora.on = v === '1';
+    else if (k in scene && typeof scene[k] === 'number' && Number.isFinite(+v)) scene[k] = +v;
+  }
+  if (q.has('camera')) camera = +q.get('camera');
+  if (q.get('view') === 'scene') {
+    document.querySelector('header').remove();
+    document.querySelector('aside').hidden = true;
+    for (const e of document.querySelectorAll('.workspace>.hint,.workspace>label')) e.hidden = true;
+    document.querySelector('main').style.display = 'block';
+    document.querySelector('.workspace').style.padding = '0';
+    document.querySelector('.stage').style.cssText = 'border:0;margin:0';
+    $('scene').style.maxHeight = 'none';
+  }
+}
+
+buildSliders();
+applyQuery();
+$('showFrame').checked = showFrame;
+$('camera').value = camera;
+render();
+</script>
+<script type="module" src="sky-game.js"></script>
+</body>
+</html>

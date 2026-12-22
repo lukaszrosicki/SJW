@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "id": "frenstat",
+  "name": "Frenštát",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/frenstat.svg",
+  "base": {
+    "kr": 100,
+    "hs": 111,
+    "p": 67,
+    "pk": 0.93,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Frenštát",
+      "k": 100,
+      "hs": 111,
+      "p": null,
+      "knollLen": 50.81,
+      "slopeDeg": 37.04,
+      "flattenAt": 109.34,
+      "tailLen": 42.95,
+      "outrunLen": 51,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 8.24,
+      "inrunLen": 60.54,
+      "inrunDeg": null,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 2308,
+      "style": "beskidy",
+      "character": {
+        "landing": [
+          "steep"
+        ]
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 2308,
+    "scenery": "beskidy",
+    "build": {
+      "country": "CZ",
+      "inrun": "piers",
+      "start": "booth",
+      "landmark": "onion"
+    }
+  },
+  "modernSpeedKmh": 88,
+  "attendance": "full"
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "lahti",
+  "name": "Lahti (pack)",
+  "author": "",
+  "profile": "profiles/lahti.svg",
+  "base": {
+    "kr": 90,
+    "hs": 108,
+    "pk": 0.84,
+    "plsave": 0.3222,
+    "vxfinal": 131,
+    "gates": 30
+  },
+  "layers": [
+    {
+      "id": "tlo",
+      "file": "BACK1.png",
+      "k": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "parallaxX": 0.5,
+      "parallaxY": 0.5,
+      "z": -10,
+      "mirror": false,
+      "brightness": 90
+    },
+    {
+      "id": "teren",
+      "file": "FRONT2.png",
+      "k": 1,
+      "offsetX": 80,
+      "offsetY": 40,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "z": 0,
+      "mirror": false,
+      "brightness": 100
+    }
+  ],
+  "view": {
+    "fov": 320,
+    "n": null
+  }
+}

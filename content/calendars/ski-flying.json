@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "ski-flying",
+  "name": "Puchar w lotach",
+  "note": "Pięć mamutów, dziesięć konkursów.",
+  "events": [
+    { "hill": "pack-harrachov-loty" },
+    { "hill": "pack-harrachov-loty" },
+    { "hill": "pack-kulm" },
+    { "hill": "pack-kulm" },
+    { "hill": "pack-oberstdorf-loty" },
+    { "hill": "pack-oberstdorf-loty" },
+    { "hill": "pack-vikersund" },
+    { "hill": "pack-vikersund" },
+    { "hill": "pack-planica" },
+    { "hill": "pack-planica" }
+  ]
+}

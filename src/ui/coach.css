@@ -1,0 +1,64 @@
+/* the coach's card, left, above the name of the jumper (the start of the inrun is in the top corner); sizes follow the HUD (--s of the smooth skin) */
+#coach { position: absolute; left: calc(var(--s) * 10); bottom: calc(var(--s) * 104); width: calc(var(--s) * 250); overflow: hidden; pointer-events: none; line-height: 1.3;
+  font-family: var(--sj-font); font-size: calc(var(--s) * 12.5); color: var(--sj-ink); background: var(--sj-panel); border: 1px solid var(--sj-line); border-radius: var(--sj-radius); box-shadow: var(--sj-shadow);
+  animation: co-in .25s ease-out; }
+#coach[hidden] { display: none; }
+body.competition #coach { bottom: calc(var(--s) * 128); }
+#stage.narrow #coach { width: 210px; font-size: 12px; }
+@keyframes co-in { from { transform: translateX(-12%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #coach { animation: none; } }
+#coach .co-head { display: flex; align-items: center; gap: calc(var(--s) * 8); padding: calc(var(--s) * 4) calc(var(--s) * 9); background: var(--sj-head); border-bottom: 2px solid var(--sj-accent); }
+#coach .cv-portrait { flex: none; width: calc(var(--s) * 30); height: calc(var(--s) * 30); }
+#coach .co-head span { display: grid; }
+#coach small { font-size: .82em; color: var(--sj-ink); opacity: .85; }
+#coach p { margin: 0; padding: calc(var(--s) * 6) calc(var(--s) * 9); }
+#coach ul { list-style: none; margin: 0; padding: 0 calc(var(--s) * 9) calc(var(--s) * 7); display: grid; gap: calc(var(--s) * 3); }
+#coach li { display: grid; grid-template-columns: 5.2em auto 1fr; align-items: center; gap: calc(var(--s) * 6); font-size: .88em; }
+#coach li i { display: inline-flex; gap: calc(var(--s) * 2); }
+#coach li i b { width: calc(var(--s) * 7); height: calc(var(--s) * 7); border-radius: 50%; background: rgba(169, 188, 230, .28); }
+#coach li em { font-style: normal; color: var(--sj-muted); white-space: nowrap; }
+#coach li.g3 i b, #coach li.g2 i b:nth-child(-n+2), #coach li.g1 i b:first-child { background: var(--co); }
+#coach li.g3 { --co: var(--sj-good); }
+#coach li.g2 { --co: var(--sj-accent); }
+#coach li.g1, #coach li.g0 { --co: var(--sj-bad); }
+#coach li.g0 em { color: var(--sj-bad); }
+
+/* the sound switch: always in sight, in the game and over the menu */
+#speaker { position: fixed; z-index: 60; left: 10px; top: 10px; width: 34px; height: 34px; padding: 6px; cursor: pointer; color: var(--sj-ink); background: var(--sj-panel); border: 1px solid var(--sj-line); border-radius: var(--sj-radius); }
+#speaker svg { display: block; width: 100%; height: 100%; }
+#speaker:hover { border-color: var(--sj-accent); color: var(--sj-accent); }
+#speaker .waves, #speaker .cross { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#speaker .cross, #speaker.muted .waves { display: none; }
+#speaker.muted { color: var(--sj-muted); }
+#speaker.muted .cross { display: inline; stroke: var(--sj-bad); }
+#fullKey { position: fixed; z-index: 60; left: 50px; top: 10px; width: 34px; height: 34px; padding: 7px; cursor: pointer; color: var(--sj-ink); background: var(--sj-panel); border: 1px solid var(--sj-line); border-radius: var(--sj-radius); }
+#fullKey[hidden] { display: none; }
+#fullKey svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#fullKey:hover { border-color: var(--sj-accent); color: var(--sj-accent); }
+#fullKey .shrink, #fullKey.on .grow { display: none; }
+#fullKey.on .shrink { display: inline; }
+#menuKey { position: fixed; z-index: 45; left: 90px; top: 10px; height: 34px; padding: 0 12px; cursor: pointer; font: 600 14px var(--sj-font); letter-spacing: .04em; color: var(--sj-ink); background: var(--sj-panel); border: 1px solid var(--sj-line); border-radius: var(--sj-radius); }
+#menuKey:hover { border-color: var(--sj-accent); color: var(--sj-accent); }
+#menu:not([hidden]) ~ #menuKey, #pause:not([hidden]) ~ #menuKey { display: none; }
+
+#pause { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(8, 16, 40, .5); font-family: var(--sj-font); }
+#pause[hidden] { display: none; }
+#pause > div { width: min(380px, 90vw); overflow: hidden; padding-bottom: 10px; }
+#pause button { display: block; width: calc(100% - 20px); margin: 10px 10px 0; padding: 11px 16px; text-align: left; font-size: 18px; }
+#pause p { margin: 10px 18px 0; font-size: 16px; line-height: 1.35; }
+#pause input { display: block; width: calc(100% - 20px); margin: 10px 10px 0; padding: 8px 10px; font: 14px var(--sj-font); color: var(--sj-ink); background: var(--sj-panel-2); border: 1px solid var(--sj-line); border-radius: var(--sj-radius); }
+#pause small { display: block; margin-top: 2px; font-size: 13px; opacity: .8; }
+
+/* a hill opens (app/intro.ts) */
+#intro { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; cursor: pointer; line-height: 1.25; text-align: center; font-family: var(--sj-font); color: var(--sj-ink); }
+#intro[hidden] { display: none; }
+#intro.wait { background: var(--sj-bg); }
+#intro > div { max-width: min(62%, 820px); padding: 18px 34px 20px; background: var(--sj-panel); border: 1px solid var(--sj-line); border-bottom: 3px solid var(--sj-accent); border-radius: var(--sj-radius); box-shadow: var(--sj-shadow); transition: opacity .5s; }
+#intro.wait > div { transition: none; }
+#intro.off > div { opacity: 0; }
+#intro p { margin: 0; font-size: clamp(20px, 2.3vw, 34px); font-weight: 600; text-wrap: balance; }
+#intro em { display: block; margin-top: 8px; font-style: normal; font-size: clamp(15px, 1.45vw, 22px); color: var(--sj-muted); text-wrap: balance; }
+#intro small { display: block; margin-bottom: 8px; font-size: clamp(13px, 1.1vw, 17px); color: var(--sj-accent); letter-spacing: .05em; }
+
+#menu:not([hidden]) ~ #speaker { left: auto; top: auto; right: 14px; bottom: 14px; }
+#menu:not([hidden]) ~ #fullKey { left: auto; top: auto; right: 54px; bottom: 14px; }

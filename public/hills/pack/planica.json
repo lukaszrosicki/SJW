@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "id": "planica",
+  "name": "Planica",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/planica.svg",
+  "base": {
+    "kr": 200,
+    "hs": 240,
+    "p": 133,
+    "pk": 1,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Planica",
+      "k": 200,
+      "hs": 240,
+      "p": null,
+      "knollLen": 97.36,
+      "slopeDeg": 38.19,
+      "flattenAt": 236.4,
+      "tailLen": 84.28,
+      "outrunLen": 80.03,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 8.87,
+      "inrunLen": 79.85,
+      "inrunDeg": 36.5,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 1118,
+      "style": "dolina",
+      "character": {
+        "inrun": "long",
+        "inrunAngle": "steep",
+        "flight": "high",
+        "landing": [
+          "steep"
+        ]
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 1118,
+    "scenery": "dolina",
+    "build": {
+      "country": "SI",
+      "inrun": "slope",
+      "start": "modern"
+    }
+  },
+  "modernSpeedKmh": 102.1,
+  "attendance": "full"
+}

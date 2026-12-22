@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "career-summer",
+  "name": "Puchar Letni",
+  "note": "Kariera: cztery konkursy na igielicie przed Pucharem Świata (docs/23).",
+  "summer": true,
+  "events": [
+    { "hill": "pack-wisla" },
+    { "hill": "pack-kranj" },
+    { "hill": "pack-predazzo" },
+    { "hill": "pack-zakopane" }
+  ]
+}

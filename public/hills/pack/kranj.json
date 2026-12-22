@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "id": "kranj",
+  "name": "Kranj",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/kranj.svg",
+  "base": {
+    "kr": 85,
+    "hs": 95,
+    "p": 57,
+    "pk": 0.871,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Kranj",
+      "k": 85,
+      "hs": 95,
+      "p": null,
+      "knollLen": 50.95,
+      "slopeDeg": 35.93,
+      "flattenAt": 93.58,
+      "tailLen": 35.97,
+      "outrunLen": 47.28,
+      "outrunDeg": 0,
+      "step": null,
+      "flatLen": 7.97,
+      "inrunLen": 59.82,
+      "inrunDeg": 30,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 2305,
+      "style": "julijskie",
+      "character": {
+        "knoll": "pronounced"
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "seed": 2305,
+    "scenery": "julijskie",
+    "build": {
+      "country": "SI",
+      "inrun": "trestle",
+      "start": "hut",
+      "landmark": "church"
+    }
+  },
+  "modernSpeedKmh": 84.7,
+  "attendance": "full"
+}

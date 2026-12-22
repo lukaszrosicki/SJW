@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": 2,
+  "id": "zakopane",
+  "name": "Zakopane",
+  "author": "SJ4 · generator skoczni (krok 3)",
+  "profile": "profiles/zakopane.svg",
+  "base": {
+    "kr": 125,
+    "hs": 140,
+    "p": 83,
+    "pk": 1,
+    "plsave": 0.32,
+    "vxfinal": 131.3,
+    "gates": 30
+  },
+  "layers": [],
+  "view": {
+    "fov": 320,
+    "n": null
+  },
+  "guides": {
+    "on": {
+      "snow": true,
+      "base-hill": true,
+      "base-ramp": true,
+      "bands": true,
+      "ramp-pylon": true,
+      "hill-supports": true,
+      "hill-ground": true
+    },
+    "params": {
+      "snow": {
+        "start": 12,
+        "max": 48,
+        "endK": 0.65
+      },
+      "base-hill": {
+        "max": 40,
+        "start": 0,
+        "rise": 0.45,
+        "fadeDeg": 20,
+        "flatDeg": 4,
+        "shape": "solid",
+        "hangFrom": 0.2,
+        "hangTo": 0.75,
+        "deck": 9,
+        "gap": 46,
+        "spacing": 48,
+        "pillarW": 7
+      },
+      "base-ramp": {
+        "start": 4,
+        "max": 30,
+        "shape": "solid",
+        "deck": 9,
+        "pylonAt": 0.3,
+        "pylonW": 16,
+        "footW": 26,
+        "foot": 90,
+        "head": 14,
+        "pierW": 12
+      },
+      "bands": {
+        "height": 8,
+        "maxDeg": 3
+      },
+      "ramp-pylon": {},
+      "hill-supports": {},
+      "hill-ground": {}
+    }
+  },
+  "recipe": {
+    "kind": "classic-profile",
+    "version": 2,
+    "params": {
+      "name": "Zakopane",
+      "k": 125,
+      "hs": 140,
+      "p": null,
+      "knollLen": 61.16,
+      "slopeDeg": 37.18,
+      "flattenAt": 137.9,
+      "tailLen": 55.11,
+      "outrunLen": 61.63,
+      "outrunDeg": -4,
+      "step": null,
+      "flatLen": 7.6,
+      "inrunLen": 68.47,
+      "inrunDeg": 30,
+      "top": "platform",
+      "topLen": 0,
+      "mPerUnit": null
+    },
+    "hill": {
+      "seed": 1110,
+      "style": "tatra",
+      "character": {
+        "takeoff": "strong",
+        "flight": "high",
+        "outrun": "bowl"
+      }
+    }
+  },
+  "vector": {
+    "version": 1,
+    "theme": "day",
+    "seed": 1110,
+    "horizon": 0.53,
+    "peaks": 1,
+    "clouds": 1,
+    "forest": 1,
+    "trees": 0,
+    "lamps": true,
+    "boards": true,
+    "layers": {
+      "clouds": false,
+      "mtn-far": false,
+      "fog-far": false,
+      "ridges": false,
+      "fog-mid": false,
+      "valley": false,
+      "fog-valley": false,
+      "forest": false,
+      "ground": false,
+      "stadium": false,
+      "front": false,
+      "sky": false
+    },
+    "files": {
+      "custom-1": "zakopane-poly-sky.svg",
+      "custom-2": "zakopane-poly-cloud-1.svg",
+      "custom-3": "zakopane-poly-cloud-2.svg",
+      "custom-4": "zakopane-mountain-1.svg",
+      "custom-15": "zakopane-mountain-2.svg",
+      "custom-16": "zakopane-mountain-ridge.svg",
+      "custom-5": "zakopane-near-1.svg",
+      "custom-6": "zakopane-near-2.svg",
+      "custom-7": "zakopane-slope-1.svg",
+      "custom-8": "zakopane-slope-2.svg",
+      "custom-9": "zakopane-slope-3.svg"
+    },
+    "extra": [
+      {
+        "id": "custom-10",
+        "label": "Za skocznią: miasteczko",
+        "zone": "arena"
+      },
+      {
+        "id": "custom-11",
+        "label": "Za skocznią: tył",
+        "zone": "arena"
+      },
+      {
+        "id": "custom-12",
+        "label": "Za skocznią: światła",
+        "lights": true,
+        "zone": "arena",
+        "lightsFor": "custom-11"
+      },
+      {
+        "id": "custom-13",
+        "label": "Za skocznią: trybuny",
+        "zone": "arena"
+      },
+      {
+        "id": "custom-14",
+        "label": "Za skocznią: kibice",
+        "crowd": {
+          "host": "custom-13",
+          "blocks": [],
+          "few": 0.35,
+          "full": 1,
+          "fromSprites": true
+        },
+        "zone": "arena"
+      },
+      {
+        "id": "custom-1",
+        "label": "Niebo"
+      },
+      {
+        "id": "custom-2",
+        "label": "Niebo: chmury 1"
+      },
+      {
+        "id": "custom-3",
+        "label": "Niebo: chmury 2"
+      },
+      {
+        "id": "custom-4",
+        "label": "Góry: dalekie"
+      },
+      {
+        "id": "custom-15",
+        "label": "Góry: masywy"
+      },
+      {
+        "id": "custom-16",
+        "label": "Góry: grzbiet"
+      },
+      {
+        "id": "custom-5",
+        "label": "Góry: bliskie 1"
+      },
+      {
+        "id": "custom-6",
+        "label": "Góry: bliskie 2"
+      },
+      {
+        "id": "custom-7",
+        "label": "Zbocze 1"
+      },
+      {
+        "id": "custom-8",
+        "label": "Zbocze 2"
+      },
+      {
+        "id": "custom-9",
+        "label": "Zbocze 3"
+      }
+    ],
+    "order": [
+      "sky",
+      "custom-1",
+      "custom-2",
+      "custom-3",
+      "clouds",
+      "custom-4",
+      "custom-15",
+      "custom-16",
+      "custom-5",
+      "custom-6",
+      "mtn-far",
+      "fog-far",
+      "ridges",
+      "fog-mid",
+      "valley",
+      "fog-valley",
+      "forest",
+      "custom-10",
+      "custom-7",
+      "custom-8",
+      "custom-9",
+      "ground",
+      "custom-11",
+      "custom-12",
+      "custom-13",
+      "custom-14",
+      "stadium",
+      "glow-back",
+      "hill",
+      "bands",
+      "front",
+      "glow-front"
+    ],
+    "parallax": {
+      "custom-10": {
+        "x": 0.55,
+        "y": 0.4
+      },
+      "custom-1": {
+        "x": 0,
+        "y": 0
+      },
+      "custom-2": {
+        "x": 0.03,
+        "y": 0.02
+      },
+      "custom-3": {
+        "x": 0.06,
+        "y": 0.04
+      },
+      "custom-4": {
+        "x": 0.1,
+        "y": 0.07
+      },
+      "custom-15": {
+        "x": 0.18,
+        "y": 0.12
+      },
+      "custom-16": {
+        "x": 0.25,
+        "y": 0.17
+      },
+      "custom-5": {
+        "x": 0.3,
+        "y": 0.201
+      },
+      "custom-6": {
+        "x": 0.45,
+        "y": 0.302
+      },
+      "custom-8": {
+        "x": 1.05,
+        "y": 1.05
+      },
+      "custom-9": {
+        "x": 1.12,
+        "y": 1.12
+      }
+    },
+    "variants": {
+      "custom-1": [
+        {
+          "season": "summer",
+          "file": "zakopane-poly-sky-summer.svg"
+        },
+        {
+          "weather": "dusk",
+          "file": "zakopane-poly-sky-dusk.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "dusk",
+          "file": "zakopane-poly-sky-dusk.svg",
+          "asDrawn": true
+        },
+        {
+          "weather": "night",
+          "file": "zakopane-poly-sky-night.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "night",
+          "file": "zakopane-poly-sky-night.svg",
+          "asDrawn": true
+        },
+        {
+          "weather": "overcast",
+          "file": "zakopane-poly-sky-overcast.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "overcast",
+          "file": "zakopane-poly-sky-overcast.svg",
+          "asDrawn": true
+        }
+      ],
+      "custom-2": [
+        {
+          "season": "summer",
+          "file": "zakopane-poly-cloud-1-summer.svg"
+        },
+        {
+          "weather": "dusk",
+          "file": "zakopane-poly-cloud-1-dusk.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "dusk",
+          "file": "zakopane-poly-cloud-1-dusk.svg",
+          "asDrawn": true
+        },
+        {
+          "weather": "night",
+          "file": "zakopane-poly-cloud-1-night.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "night",
+          "file": "zakopane-poly-cloud-1-night.svg",
+          "asDrawn": true
+        },
+        {
+          "weather": "overcast",
+          "file": "zakopane-poly-cloud-1-overcast.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "overcast",
+          "file": "zakopane-poly-cloud-1-overcast.svg",
+          "asDrawn": true
+        }
+      ],
+      "custom-3": [
+        {
+          "season": "summer",
+          "file": "zakopane-poly-cloud-2-summer.svg"
+        },
+        {
+          "weather": "dusk",
+          "file": "zakopane-poly-cloud-2-dusk.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "dusk",
+          "file": "zakopane-poly-cloud-2-dusk.svg",
+          "asDrawn": true
+        },
+        {
+          "weather": "night",
+          "file": "zakopane-poly-cloud-2-night.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "night",
+          "file": "zakopane-poly-cloud-2-night.svg",
+          "asDrawn": true
+        },
+        {
+          "weather": "overcast",
+          "file": "zakopane-poly-cloud-2-overcast.svg",
+          "asDrawn": true
+        },
+        {
+          "season": "summer",
+          "weather": "overcast",
+          "file": "zakopane-poly-cloud-2-overcast.svg",
+          "asDrawn": true
+        }
+      ],
+      "custom-4": [
+        {
+          "season": "summer",
+          "file": "zakopane-mountain-1-summer.svg"
+        }
+      ],
+      "custom-15": [
+        {
+          "season": "summer",
+          "file": "zakopane-mountain-2-summer.svg"
+        }
+      ],
+      "custom-16": [
+        {
+          "season": "summer",
+          "file": "zakopane-mountain-ridge-summer.svg"
+        }
+      ],
+      "custom-5": [
+        {
+          "season": "summer",
+          "file": "zakopane-near-1-summer.svg"
+        }
+      ],
+      "custom-6": [
+        {
+          "season": "summer",
+          "file": "zakopane-near-2-summer.svg"
+        }
+      ],
+      "custom-7": [
+        {
+          "season": "summer",
+          "file": "zakopane-slope-1-summer.svg"
+        }
+      ],
+      "custom-8": [
+        {
+          "season": "summer",
+          "file": "zakopane-slope-2-summer.svg"
+        }
+      ],
+      "custom-9": [
+        {
+          "season": "summer",
+          "file": "zakopane-slope-3-summer.svg"
+        }
+      ]
+    },
+    "sprites": [
+      {
+        "id": 0,
+        "layer": "custom-11",
+        "file": "zakopane-arena-lamp-1-1.svg",
+        "x": 902,
+        "y": 400,
+        "w": 44.8,
+        "h": 65.8,
+        "gen": {
+          "kind": "lamp",
+          "shape": 0,
+          "variant": 0
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "zakopane-arena-lamp-1-1-summer.svg"
+          }
+        ],
+        "lamps": [
+          [
+            0.1586,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.382,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.25,
+            0.0855
+          ],
+          [
+            0.382,
+            0.25,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.25,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.25,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.382,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.3954,
+            0.0855
+          ]
+        ]
+      },
+      {
+        "id": 1,
+        "layer": "custom-13",
+        "file": "zakopane-arena-grandstand-2-1.svg",
+        "x": 1009,
+        "y": 421,
+        "w": 106.5,
+        "h": 48,
+        "gen": {
+          "kind": "grandstand",
+          "shape": 1,
+          "variant": 0
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "zakopane-arena-grandstand-2-1-summer.svg"
+          }
+        ],
+        "seats": [
+          {
+            "points": [
+              [
+                0.0792,
+                0.6406
+              ],
+              [
+                0.3049,
+                0.6406
+              ],
+              [
+                0.2821,
+                0.9094
+              ],
+              [
+                0.042,
+                0.9094
+              ]
+            ],
+            "rows": 3,
+            "size": 0.1747,
+            "spacing": 0.0333
+          },
+          {
+            "points": [
+              [
+                0.3599,
+                0.6406
+              ],
+              [
+                0.6396,
+                0.6406
+              ],
+              [
+                0.6539,
+                0.9094
+              ],
+              [
+                0.3455,
+                0.9094
+              ]
+            ],
+            "rows": 3,
+            "size": 0.1747,
+            "spacing": 0.0333
+          },
+          {
+            "points": [
+              [
+                0.6945,
+                0.6406
+              ],
+              [
+                0.9203,
+                0.6406
+              ],
+              [
+                0.9575,
+                0.9094
+              ],
+              [
+                0.7173,
+                0.9094
+              ]
+            ],
+            "rows": 3,
+            "size": 0.1747,
+            "spacing": 0.0333
+          }
+        ],
+        "front": "zakopane-arena-grandstand-2-1-front.svg"
+      },
+      {
+        "id": 2,
+        "layer": "custom-11",
+        "file": "zakopane-arena-screen-1-1.svg",
+        "x": 1185,
+        "y": 413,
+        "w": 51,
+        "h": 45,
+        "gen": {
+          "kind": "screen",
+          "shape": 0,
+          "variant": 0
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "zakopane-arena-screen-1-1-summer.svg"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "layer": "custom-11",
+        "file": "zakopane-arena-lamp-1-2.svg",
+        "x": 1259,
+        "y": 388,
+        "w": 44.8,
+        "h": 65.8,
+        "gen": {
+          "kind": "lamp",
+          "shape": 0,
+          "variant": 1
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "zakopane-arena-lamp-1-2-summer.svg"
+          }
+        ],
+        "lamps": [
+          [
+            0.1586,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.382,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.25,
+            0.0855
+          ],
+          [
+            0.382,
+            0.25,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.25,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.25,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.382,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.3954,
+            0.0855
+          ]
+        ]
+      },
+      {
+        "id": 4,
+        "layer": "custom-11",
+        "file": "sprite.lamp-1-1-tatra.svg",
+        "x": 902,
+        "y": 400,
+        "w": 44.8,
+        "h": 65.8,
+        "gen": {
+          "kind": "lamp",
+          "shape": 0,
+          "variant": 0
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "sprite.lamp-1-1-tatra-summer.svg"
+          }
+        ],
+        "lamps": [
+          [
+            0.1586,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.382,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.25,
+            0.0855
+          ],
+          [
+            0.382,
+            0.25,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.25,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.25,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.382,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.3954,
+            0.0855
+          ]
+        ]
+      },
+      {
+        "id": 5,
+        "layer": "custom-13",
+        "file": "sprite.grandstand-2-1-tatra.svg",
+        "x": 1009,
+        "y": 421,
+        "w": 106.5,
+        "h": 48,
+        "gen": {
+          "kind": "grandstand",
+          "shape": 1,
+          "variant": 0
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "sprite.grandstand-2-1-tatra-summer.svg"
+          }
+        ],
+        "seats": [
+          {
+            "points": [
+              [
+                0.0792,
+                0.6406
+              ],
+              [
+                0.3049,
+                0.6406
+              ],
+              [
+                0.2821,
+                0.9094
+              ],
+              [
+                0.042,
+                0.9094
+              ]
+            ],
+            "rows": 3,
+            "size": 0.1747,
+            "spacing": 0.0333
+          },
+          {
+            "points": [
+              [
+                0.3599,
+                0.6406
+              ],
+              [
+                0.6396,
+                0.6406
+              ],
+              [
+                0.6539,
+                0.9094
+              ],
+              [
+                0.3455,
+                0.9094
+              ]
+            ],
+            "rows": 3,
+            "size": 0.1747,
+            "spacing": 0.0333
+          },
+          {
+            "points": [
+              [
+                0.6945,
+                0.6406
+              ],
+              [
+                0.9203,
+                0.6406
+              ],
+              [
+                0.9575,
+                0.9094
+              ],
+              [
+                0.7173,
+                0.9094
+              ]
+            ],
+            "rows": 3,
+            "size": 0.1747,
+            "spacing": 0.0333
+          }
+        ],
+        "front": "sprite.grandstand-2-1-tatra-front.svg"
+      },
+      {
+        "id": 6,
+        "layer": "custom-11",
+        "file": "sprite.screen-1-1-tatra.svg",
+        "x": 1185,
+        "y": 413,
+        "w": 51,
+        "h": 45,
+        "gen": {
+          "kind": "screen",
+          "shape": 0,
+          "variant": 0
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "sprite.screen-1-1-tatra-summer.svg"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "layer": "custom-11",
+        "file": "sprite.lamp-1-2-tatra.svg",
+        "x": 1259,
+        "y": 388,
+        "w": 44.8,
+        "h": 65.8,
+        "gen": {
+          "kind": "lamp",
+          "shape": 0,
+          "variant": 1
+        },
+        "alt": [
+          {
+            "season": "summer",
+            "file": "sprite.lamp-1-2-tatra-summer.svg"
+          }
+        ],
+        "lamps": [
+          [
+            0.1586,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.382,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.1046,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.25,
+            0.0855
+          ],
+          [
+            0.382,
+            0.25,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.25,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.25,
+            0.0855
+          ],
+          [
+            0.1586,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.382,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.6055,
+            0.3954,
+            0.0855
+          ],
+          [
+            0.8289,
+            0.3954,
+            0.0855
+          ]
+        ]
+      }
+    ],
+    "poly": {
+      "style": "alpine",
+      "palette": "tatra",
+      "light": 135,
+      "seed": 1110,
+      "snow": 0.5
+    },
+    "style": "tatra"
+  },
+  "modernSpeedKmh": 92.8
+}
