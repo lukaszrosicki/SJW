@@ -22,8 +22,6 @@ export interface SoundTabOpts {
   /** the hill's settings changed here */
   changed: () => void;
   saveHill: () => Promise<void>;
-  /** the settings are a style's, not a hill's */
-  forStyle?: boolean;
 }
 
 /** speed of the ride and flight loops when they are listened to alone, km/h */
@@ -180,12 +178,12 @@ export class SoundTab {
     const cfg = this.o.model().cfg;
     const own = this.hillSound();
     return h('div', { class: 'box important' }, [
-      h('b', { textContent: this.o.forStyle ? 'Dźwięki tego stylu' : `Ta skocznia: ${cfg.name}` }),
-      ...(this.o.forStyle ? [] : [h('div', { class: 'note', textContent: `Trybuny: ${ATTENDANCES.find(([v]) => v === normalizeAttendance(cfg.attendance))![1]} (ustawia się w edytorze stylów, karta „Kibice”).` })]),
+      h('b', { textContent: `Ta skocznia: ${cfg.name}` }),
+      h('div', { class: 'note', textContent: `Trybuny: ${ATTENDANCES.find(([v]) => v === normalizeAttendance(cfg.attendance))![1]}.` }),
       field('tor najazdu', selectOf([['', 'automatycznie (lato: letni, zima: lodowy)'], ...INRUN_SURFACES.map(([v, l]) => [v, l] as [string, string])], own.inrun ?? '', (v) => this.putHill({ inrun: (v || undefined) as HillSound['inrun'] }))),
       field('opad', selectOf([['', 'jak w grze (klawisz S; latem nie pada)'], ...PRECIPS.map(([v, l]) => [v, l] as [string, string])], own.precip ?? '', (v) => this.putHill({ precip: (v || undefined) as HillSound['precip'] }))),
       h('div', { class: 'note', textContent: 'To dotyczy tylko dźwięku (fizyki nie). Nawierzchnia zeskoku wynika z pory roku: zimą śnieg, latem igelit. Deszczu gra jeszcze nie rysuje.' }),
-      ...(this.o.forStyle ? [] : [h('div', { class: 'row' }, [h('button', { class: 'primary', textContent: 'zapisz skocznię', disabled: !this.o.dev(), onclick: () => void this.o.saveHill() })])]),
+      h('div', { class: 'row' }, [h('button', { class: 'primary', textContent: 'zapisz skocznię', disabled: !this.o.dev(), onclick: () => void this.o.saveHill() })]),
     ]);
   }
 
@@ -195,10 +193,10 @@ export class SoundTab {
     const store = this.o.store;
     return h('div', { class: 'box' }, [
       h('b', { textContent: 'Które dźwięki zmieniasz' }),
-      h('div', { class: 'row' }, [choose('shared', 'wszystkie skocznie'), choose('hill', this.o.forStyle ? 'tylko ten styl' : 'tylko ta skocznia')]),
+      h('div', { class: 'row' }, [choose('shared', 'wszystkie skocznie'), choose('hill', 'tylko ta skocznia')]),
       h('div', { class: 'note', textContent: this.scope === 'shared'
         ? `Zmiany trafią do ${store.path}. Skocznia, która ma własne ustawienie gniazda, zostaje przy swoim.`
-        : this.o.forStyle ? 'Zmiany trafią do stylu („Zapisz styl”). Gniazda bez zmian grają jak wszędzie.' : 'Zmiany trafią do pliku skoczni (przycisk „zapisz skocznię” wyżej). Gniazda bez zmian grają jak wszędzie.' }),
+        : 'Zmiany trafią do pliku skoczni (przycisk „zapisz skocznię” wyżej). Gniazda bez zmian grają jak wszędzie.' }),
       h('div', { class: 'row' }, [
         h('button', { class: 'primary', textContent: store.dirty ? 'zapisz dźwięki wspólne *' : 'zapisz dźwięki wspólne', disabled: !this.o.dev() || !store.dirty, onclick: () => void this.saveShared() }),
       ]),

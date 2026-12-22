@@ -94,7 +94,6 @@
     input.sw.from-default { border: 2px dashed #8d9bb3; }
     input.sw.from-glow { border: 2px solid var(--warn); }
     @media (max-width: 900px) { .split { flex-direction: column; } .split > .side { width: auto; max-height: 45%; } }
-    #toStyle { color: inherit; align-self: center; margin-right: 8px; }
     #sections #guidesSide { width: auto; border: 0; padding: 0; overflow: visible; }
     #tab-perf.on { overflow-y: auto; }
     #perfSide { max-width: 760px; width: 100%; margin: 0 auto; }
@@ -105,19 +104,12 @@
     <main id="main">
       <div id="tabs">
         <h1>Edytor skoczni</h1>
-        <span id="styleBar" class="stylebar"></span>
-        <a id="toStyle" href="style-editor.html" target="sjw-style">Edytuj styl →</a>
         <button data-tab="data" class="on">1 · Skocznia</button>
         <button data-tab="vector">2 · Wygląd</button>
-        <button data-tab="slopes" hidden></button>
-        <button data-tab="mountains" hidden></button>
-        <button data-tab="hills" hidden></button>
-        <button data-tab="arena" hidden></button>
-        <button data-tab="sky" hidden></button>
         <button data-tab="layers" hidden></button>
         <button data-tab="glows" hidden></button>
         <button data-tab="colours" hidden></button>
-        <button data-tab="sound" hidden></button>
+        <button data-tab="sound">Dźwięk</button>
         <button data-tab="play">3 · Test</button>
         <button data-tab="perf">4 · Wydajność</button>
         <div id="status" class="note"></div>
@@ -168,22 +160,12 @@
           <div id="glowView"></div>
         </div>
       </section>
-      <section class="tab" id="tab-arena">
-        <div class="layerLayout">
-          <div id="arenaSide" class="layerSide"></div>
-          <div id="arenaView" class="layerView"></div>
-        </div>
-      </section>
       <section class="tab" id="tab-layers">
         <div id="layerLayout">
           <div id="layerSide"></div>
           <div id="layerView"></div>
         </div>
       </section>
-      <section class="tab" id="tab-slopes"></section>
-      <section class="tab" id="tab-mountains"></section>
-      <section class="tab" id="tab-hills"></section>
-      <section class="tab" id="tab-sky"></section>
       <section class="tab" id="tab-sound">
         <div id="soundSide"></div>
       </section>

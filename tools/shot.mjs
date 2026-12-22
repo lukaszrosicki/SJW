@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'vite';
-import { BROWSERS, cdp } from './lib/scene-build.mjs';
+import { BROWSERS, cdp } from './lib/chrome.mjs';
 
 const CAMS = ['start', 'k', 'outrun'];
 const TIMES = ['morning', 'day', 'dusk', 'night', 'overcast', 'fog'];

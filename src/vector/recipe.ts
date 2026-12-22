@@ -11,7 +11,6 @@ import { normalizeBands, type BandField } from './hill2/bands';
 import { normalizeSubstructure, type Substructure } from './hill2/substructure';
 import { normalizeGlowStyles, normalizeGlows, type Glow, type GlowFileStyles } from './glow';
 import { normalizeCrowd, type CrowdCfg } from './crowd/model';
-import type { Choice } from './style/variants';
 
 export type VecThemeId = 'day';
 
@@ -206,11 +205,8 @@ export interface VectorRecipe {
   place?: Partial<Record<VecLayerId, LayerPlace>>;
   /** separate pictures put on layers by hand (see Sprite) */
   sprites?: Sprite[];
-  /** how the low poly sprite generator draws the sprites of this hill (generatory_pasm/poly-kit.js); missing = defaults */
+  /** how the low poly sprite generator draws the sprites of this hill (files made by an old editor); missing = defaults */
   poly?: PolyLook;
-  /** the scenery style the generators build this hill from (public/styles/<id>.json, docs/20_STYL.md); missing = none */
-  style?: string;
-  styleVariants?: Choice;
 }
 
 /** the look of the generated sprites of a hill: style, day palette (winter), light direction, kit seed, snow on rocks */
@@ -610,18 +606,10 @@ export function normalizeVector(raw: Partial<VectorRecipe> | undefined, seed = 1
     ...optional('poly', normalizePoly(o.poly)),
     ...optional('scenery', isScenery(o.scenery) ? o.scenery : undefined),
     ...optional('build', readBuild(o.build)),
-    ...optional('style', isStyleId(o.style) ? o.style : undefined),
-    ...optional('styleVariants', normalizeChoice(o.styleVariants)),
     ...optional('glows', normalizeGlows(o.glows, ownLightLayers(o.extra))),
     ...optional('glowStyles', normalizeGlowStyles(o.glowStyles, ownLightLayers(o.extra))),
     ...(normalizeHillLight(o.light) ? { light: normalizeHillLight(o.light) } : {}),
   };
-}
-
-/** the variants of the style a hill takes (style/variants.ts), by kind; missing kinds are drawn by the hill's seed */
-function normalizeChoice(raw: VectorRecipe['styleVariants']): VectorRecipe['styleVariants'] {
-  const list = Object.entries(raw ?? {}).filter(([, id]) => typeof id === 'string' && /^([a-z0-9-]+\/)?[a-z0-9-]+$/.test(id));
-  return list.length ? (Object.fromEntries(list) as VectorRecipe['styleVariants']) : undefined;
 }
 
 function namedFiles(raw: VectorRecipe['files']): VectorRecipe['files'] {

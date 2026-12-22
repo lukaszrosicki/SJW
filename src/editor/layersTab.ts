@@ -13,7 +13,7 @@ import { sceneFiles, styledScene } from '../vector/light/apply';
 import { recolourFile } from '../vector/light/load';
 import { SEASONS, WEATHERS, styleLabel, seasonOf, weatherOf, type LightStyleId, type SeasonId, type WeatherId } from '../vector/light/styles';
 import {
-  JUMPER, LOCKED_PARALLAX, addCrowdLayer, arenaLayers, crowdHost, crowdOf, mayHostCrowd, addCustomLayer, addLightLayer, isCustomLayer, layerIds, layerInfo, layerList, layerStack, mayCoverJumper, moveInStack, pickVariant, removeCustomLayer, usesFiles, type LayerInfo, type StackItem,
+  JUMPER, LOCKED_PARALLAX, addCrowdLayer, crowdHost, crowdOf, mayHostCrowd, addCustomLayer, addLightLayer, isCustomLayer, layerIds, layerInfo, layerList, layerStack, mayCoverJumper, moveInStack, pickVariant, removeCustomLayer, usesFiles, type LayerInfo, type StackItem,
 } from '../vector/layerModel';
 import {
   DEFAULT_FPS, DEFAULT_PLACE, LAYER_SCALE_MIN, LEGACY_LAYERS, MAX_SPRITES, dropLegacyLayers, scaleOf, fitPlace, nativePlace, normalizeVector, placeOf, spritesOf, vectorSeed, type Clip, type LayerPlace, type LayerVariant, type Sprite, type SunCfg, type VectorRecipe,
@@ -26,7 +26,6 @@ import type { VecLayerId, VecScene } from '../vector/types';
 import { clear, field, h, numInput, selectOf } from './dom';
 import { landscapeBox } from './landscapeBox';
 import { crowdBox, newCrowdUi, reactionRuns } from './crowdBox';
-import { arenaBox, newLibraryUi } from './arenaBox';
 import { standsRect } from '../vector/crowd/scene';
 import { normalizeAttendance } from '../audio/settings';
 import type { Attendance } from '../audio/catalogue';
@@ -50,8 +49,6 @@ export interface LayersOpts {
   download: (name: string, text: string, type?: string) => void;
   /** the lights of a layer in the tab "Światła" */
   editLights: (id: VecLayerId) => void;
-  /** 'arena': the tab "Za skocznią" — only the layers of the zone, the sprite library of the generator */
-  mode?: 'arena';
 }
 
 const MAX_N = 8;
@@ -85,7 +82,6 @@ export class LayersTab {
   /** where the camera of the picture stands, grid px */
   private cam = { gx: 0, gy: 0, w: 320, h: 200 };
   private readonly crowdUi = newCrowdUi();
-  private readonly library = newLibraryUi();
   private loop = 0;
   private last = 0;
   private bakeMsg = '';
@@ -520,11 +516,6 @@ export class LayersTab {
     if (!layerIds(r).includes(this.selected)) this.selected = 'clouds';
     const m = this.o.model();
     b.append(h('div', { class: 'box' }, [styleBar({ current: this.style(), label: 'podgląd', set: (id) => { this.o.light.view = id; this.render(); this.draw(); } })]));
-    if (this.o.mode === 'arena') {
-      this.renderArena(b, r, frame);
-      b.scrollTop = scroll;
-      return;
-    }
     if (r.mode !== 'manual') {
       b.append(h('div', { class: 'box important' }, [
         h('div', { class: 'warn', textContent: 'Skocznia jest w trybie automatycznym: pliki SVG warstw wbudowanych są pomijane (własne warstwy działają zawsze).' }),
@@ -537,41 +528,6 @@ export class LayersTab {
       h('div', { class: 'note', textContent: 'Układ warstw jest częścią skoczni (pole vector). Pliki SVG trafiają do public/assets/svg/hills/ od razu po wgraniu.' }),
     ]));
     b.scrollTop = scroll;
-  }
-
-  /** the panel of the tab "Za skocznią" */
-  private renderArena(b: HTMLElement, r: VectorRecipe, frame: SceneFrame): void {
-    const m = this.o.model();
-    const zone = arenaLayers(r);
-    if (zone.length && !zone.includes(this.selected)) this.selected = zone.find((id) => spritesOf(r, id).length) ?? zone[0]!;
-    const redraw = (): void => {
-      this.render();
-      this.draw();
-    };
-    b.append(...arenaBox({
-      r,
-      hill: m.cfg.id,
-      selected: this.selected,
-      sprite: this.sprite,
-      // (also called inside an edit: the panel is drawn again once the change is in)
-      select: (id) => { this.selected = id; this.sprite = null; queueMicrotask(redraw); },
-      pick: (id) => { this.sprite = id; queueMicrotask(redraw); },
-      edit: (change) => this.edit(change),
-      upload: (name, text, overwrite) => this.upload(name, text, undefined, overwrite),
-      size: (f) => this.o.svg.size(f),
-      preview: (f) => this.o.svg.preview(f),
-      centre: (id) => {
-        const L = layerInfo(r, id);
-        return { x: L.parallax * this.cam.gx + this.cam.w / 2, y: L.parallaxY * this.cam.gy + this.cam.h * 0.62 };
-      },
-      status: this.o.status,
-    }, this.library, redraw));
-    const L = layerInfo(r, this.selected);
-    if (zone.includes(this.selected) && crowdOf(r, this.selected)) b.append(h('div', { class: 'box' }, [h('b', { textContent: L.label }), this.crowdPanel(r, L, this.size(frame, L))]));
-    b.append(h('div', { class: 'box important' }, [
-      h('div', { class: 'row' }, [h('button', { textContent: 'zapisz skocznię', disabled: !this.o.dev() || !m.built, onclick: () => void this.o.saveHill().then(() => this.o.status(`zapisano ${m.cfg.id}`, 'ok')) })]),
-      h('div', { class: 'note', textContent: 'Układ strefy jest częścią skoczni (pole vector). Pliki sprite\'ów są w public/assets/sprites/; podmieniony tam plik (ta sama nazwa) gra pokaże sama.' }),
-    ]));
   }
 
   private listBox(r: VectorRecipe): HTMLElement {

@@ -20,3 +20,13 @@ export async function userStore(): Promise<boolean> {
     return false;
   }
 }
+
+/** the release has no editors: a worker left by an older version of the page goes away (the files saved with it stay in the cache) */
+export async function dropUserStore(): Promise<void> {
+  try {
+    const at = new URL('./', window.location.href).href;
+    for (const r of (await navigator.serviceWorker?.getRegistrations()) ?? []) if (r.scope === at) await r.unregister();
+  } catch {
+    /* no worker, nothing to do */
+  }
+}

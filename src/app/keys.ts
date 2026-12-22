@@ -1,6 +1,6 @@
 // The keyboard and the buttons around the picture: who gets a key (menu, panel, tables, jump) and the game commands.
 import { DEV_TOOLS } from '../devMode';
-import { isGameKey, mapKey, type InputQueue } from '../game/input';
+import { isGameKey, type InputQueue } from '../game/input';
 import type { GameLoop } from '../game/loop';
 import type { PackRenderer } from '../game/render/pack/renderer';
 import { ReplayPlayer } from '../game/replay';
@@ -32,13 +32,10 @@ export interface KeysContext {
   screen: Screen;
   sound: SoundControls;
   devPack: DevPack;
-  /** the hill list of the page */
-  select: HTMLSelectElement;
 }
 
-export function installKeys({ intro, pause, session, hills, store, renderer, input, loop, play, duel, menus, screen, sound, devPack, select }: KeysContext): { runCommand(c: string): void; ask(items: PauseItem[], panel: PausePanel): void; resume(): void } {
+export function installKeys({ intro, pause, session, hills, store, renderer, input, loop, play, duel, menus, screen, sound, devPack }: KeysContext): { runCommand(c: string): void; ask(items: PauseItem[], panel: PausePanel): void; resume(): void } {
   const { menu, results } = menus;
-  const { syncControls } = play;
 
   /** the pause asks what next: go on, jump again, leave */
   const setPaused = (p: boolean): void => {
@@ -67,11 +64,11 @@ export function installKeys({ intro, pause, session, hills, store, renderer, inp
   menus.askToLeave = () => setPaused(true);
   $('menuKey').addEventListener('click', () => ($('menuKey').blur(), setPaused(true)));
   window.addEventListener('blur', () => input.clearAll());
-  $('pauseBtn').addEventListener('click', () => setPaused(!loop.paused));
 
   const full = installFullscreen(() => !loop.paused && setPaused(true));
 
   const runCommand = (c: string): void => {
+    if (!DEV_TOOLS && ['hillPrev', 'hillNext', 'snow'].includes(c)) return; // players choose the hill and the weather in the menu
     const { player, competition } = play;
     if (duel.fixed && ['gateUp', 'gateDown', 'newWind', 'hillPrev', 'hillNext'].includes(c)) return; // the rival's gate and wind
     if (player && c !== 'pause' && c !== 'snow' && c !== 'replay' && c !== 'sound') return; // gate, hill and wind belong to the live session
@@ -114,7 +111,6 @@ export function installKeys({ intro, pause, session, hills, store, renderer, inp
         session.selectHill(session.hillIndex + 1);
         break;
     }
-    syncControls();
   };
 
   window.addEventListener('keydown', (e) => {
@@ -166,7 +162,7 @@ export function installKeys({ intro, pause, session, hills, store, renderer, inp
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.shiftKey && (e.code === 'Minus' || e.code === 'Equal')) {
+    if (DEV_TOOLS && e.shiftKey && (e.code === 'Minus' || e.code === 'Equal')) {
       // Shift+- / Shift+=: screen scale N; plain -/= stay the start gate
       e.preventDefault();
       void renderer.stepRes(e.code === 'Equal' ? 1 : -1).then(() => {
@@ -174,12 +170,6 @@ export function installKeys({ intro, pause, session, hills, store, renderer, inp
         devPack.resolutionStepped();
       });
       return;
-    }
-    if (e.target instanceof HTMLSelectElement && mapKey(e.code, e.key)) {
-      // The hill list keeps focus after the mouse closes it without a change; it must not eat the game's keys
-      // (arrows would change the hill instead of steering the jumper). Hills: [ ] / PgUp / PgDn.
-      e.target.blur();
-      e.preventDefault();
     }
     if (isGameKey(e.code)) e.preventDefault();
     const { player, competition } = play;
@@ -202,20 +192,7 @@ export function installKeys({ intro, pause, session, hills, store, renderer, inp
   });
   window.addEventListener('keyup', (e) => input.up(e.code));
 
-  select.addEventListener('change', () => {
-    session.selectHill(Number(select.value));
-    syncControls();
-    select.blur();
-  });
-  $('gateUp').addEventListener('click', () => runCommand('gateUp'));
-  $('gateDown').addEventListener('click', () => runCommand('gateDown'));
-  $('wind').addEventListener('click', () => runCommand('newWind'));
-  $('soundBtn').addEventListener('click', () => runCommand('sound'));
   $('speaker').addEventListener('click', () => ($('speaker').blur(), sound.toggleMute()));
-  $('soundVol').addEventListener('input', () => sound.set({ volume: Number($<HTMLInputElement>('soundVol').value) / 100, muted: false }));
-  // the slider gives the keys back to the jump
-  $('soundVol').addEventListener('change', () => $('soundVol').blur());
-  for (const id of ['gateUp', 'gateDown', 'wind', 'pauseBtn', 'soundBtn']) $(id).addEventListener('mouseup', () => $(id).blur());
 
   return { runCommand, ask, resume: () => setPaused(false) };
 }

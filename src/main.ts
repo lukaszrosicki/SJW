@@ -12,7 +12,7 @@ import { createScreen } from './app/screen';
 import { createSound, soundTestFrom } from './app/sound';
 import { createOverlays, installDebugHook, installEditorSetters, installTestHooks } from './app/testHooks';
 import { snapshotOf } from './audio/director';
-import { devSearch } from './devMode';
+import { DEV_TOOLS, devSearch } from './devMode';
 import { loadAssets } from './game/assets';
 import { loadAthletePack } from './game/athletePackStore';
 import { hillLines } from './game/hillLines';
@@ -28,8 +28,7 @@ import { createPauseMenu } from './ui/pauseMenu';
 import { createCoachPanel } from './ui/coachPanel';
 import { parseDevState } from './ui/devState';
 import { setJumperFrames } from './ui/jumperArt';
-import { userStore } from './userStore';
-import { setDraftTexts } from './vector/svgLayers';
+import { dropUserStore, userStore } from './userStore';
 
 /** The game ships as Modern (user, 2026-11-26); Classic is a developer switch, ?physics=classic. */
 function rulesetFrom(search: string): Ruleset {
@@ -68,12 +67,8 @@ async function main(): Promise<void> {
   const wanted = rulesetFrom(SEARCH);
   TrainingSession.smoothTrack = dev.pack.smooth; // H2: smooth drawing track (render only)
   const draft = query.get('draft') === '1';
-  if (draft && window.parent !== window) {
-    // the style editor's test jump: its drawings are not on disk
-    const host = window.parent as Window & { styleEditor?: { svg: { texts: Map<string, string> } } };
-    setDraftTexts((f) => host.styleEditor?.svg.texts.get(f));
-  }
-  await userStore(); // the player's own hills and styles (saved by the editors in this browser)
+  if (DEV_TOOLS) await userStore(); // the player's own hills and styles (saved by the editors in this browser)
+  else void dropUserStore();
   const assets = await loadAssets(import.meta.env.BASE_URL, { draft });
   const store = safeStore();
   setActiveAthletePack(loadAthletePack(store)); // the player's own CPU jumpers, if any (none = fictional generator)
@@ -95,12 +90,10 @@ async function main(): Promise<void> {
     dev, assets, renderer, session, hills,
     competing: () => play.competition !== null,
     replaying: () => play.player !== null,
-    syncControls: () => play.syncControls(),
     fit: () => screen.fit(),
     replay: () => keys.runCommand('replay'),
   });
   devPack.ensureOffset();
-  document.body.classList.add('pack-full');
   renderer.cfgTransform = devPack.effectiveCfg;
   renderer.setView(devPack.packView());
   // ?stands= forces how full the stands are, in the picture and in the sound
@@ -109,24 +102,21 @@ async function main(): Promise<void> {
   setJumperFrames(await renderer.jumperFrames()); // the athlete in the menus is the one of the game
   const overlays = createOverlays({ dev, renderer, look, query });
   const sound = createSound(renderer, store, query);
-  installEditorSetters({ dev, renderer, look, sound });
+  if (DEV_TOOLS) installEditorSetters({ dev, renderer, look, sound });
 
   let loadedFor = session.hill.profile;
   await renderer.load(session.hill.def, loadedFor);
 
-  const select = $<HTMLSelectElement>('hill');
-  hills.forEach((h, i) => select.add(new Option(`${i + 1}. ${h.def.name} (K${h.def.kr})`, String(i))));
   const screen = createScreen(renderer, store, SEARCH);
 
   // ---- single competition (docs/17): Modern only; it drives the training session while it runs ----
   const intro = new Intro();
   const pause = createPauseMenu($('pause'));
   const play = createPlay({
-    intro, session, renderer, input, modern, select,
+    intro, session, renderer, input, modern,
     defaultCompetition: () => menus.singleCompetition(),
     hideResults: () => menus.results.show(null),
   });
-  play.syncControls();
   const duel = createDuel({
     session, hills, play,
     ask: (items, panel) => keys.ask(items, panel),
@@ -157,7 +147,6 @@ async function main(): Promise<void> {
       } else if (competition) {
         competition.tick(ti);
         if (competition.closed) menus.competitionClosed();
-        else play.syncControls();
       } else {
         session.tick(ti);
       }
@@ -202,9 +191,9 @@ async function main(): Promise<void> {
     },
   });
 
-  installTestHooks({ assets, renderer, session, loop, watching: overlays.watching });
+  if (DEV_TOOLS) installTestHooks({ assets, renderer, session, loop, watching: overlays.watching });
   devPack.mountPanel();
-  const keys = installKeys({ intro, pause, session, hills, store, renderer, input, loop, play, duel, menus, screen, sound, devPack, select });
+  const keys = installKeys({ intro, pause, session, hills, store, renderer, input, loop, play, duel, menus, screen, sound, devPack });
 
   const opened = modern ? openedChallenge() : null;
   window.addEventListener('hashchange', () => {
@@ -216,7 +205,7 @@ async function main(): Promise<void> {
   else if (query.get('mode') === 'comp') play.startCompetition();
   else if (!query.has('mode') && !query.has('hill') && !query.has('draft')) menus.mainMenu();
 
-  installDebugHook({ session, loop, renderer, sound, play, menus });
+  if (DEV_TOOLS) installDebugHook({ session, loop, renderer, sound, play, menus });
 }
 
 main().catch((e: unknown) => {

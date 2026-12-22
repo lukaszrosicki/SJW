@@ -19,7 +19,6 @@ export interface DevPackContext {
   /** a competition / a replay is running: they own the hill, the gate and the wind */
   competing(): boolean;
   replaying(): boolean;
-  syncControls(): void;
   /** sizes the canvas again */
   fit(): void;
   /** the panel's replay button */
@@ -159,10 +158,10 @@ export function createDevPack(ctx: DevPackContext) {
 
   /** builds the panel and starts following the game; once, when the game is up */
   const mountPanel = (): void => {
+    if (!DEV_TOOLS) return; // the release build has none of it (devMode.ts)
     // back from Affinity: a changed profile SVG or config is picked up (pictures: the reload button)
     window.addEventListener('focus', () => void packActions.reload(false));
-    // the release build has no developer panel (devMode.ts): the bundler drops it with the constant
-    panel = !DEV_TOOLS ? null : createDevPanel({
+    panel = createDevPanel({
       hills: hills.map((h, i) => ({ id: h.def.id, label: `${i + 1}. ${h.def.name} (K${h.def.kr})` })),
       state: dev,
       pack: { data: packData, actions: { ...packActions, replay: ctx.replay } },
@@ -179,7 +178,6 @@ export function createDevPack(ctx: DevPackContext) {
           else if (k === 'light') void renderer.configure({ light: dev.light });
           else if (k === 'pack') applyPack();
         }
-        ctx.syncControls();
         pullFromGame();
         writeUrl();
       },

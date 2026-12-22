@@ -1,17 +1,13 @@
 // Step 3 (docs/21_GENERATOR_SKOCZNI.md): builds the hills of a list in one command.
-//   node tools/build-hills.mjs                         every hill of content/hills/world-cup.json: profile, pack file (and the scene, see below)
+//   node tools/build-hills.mjs                         every hill of content/hills/world-cup.json: profile and pack file
 //   node tools/build-hills.mjs --only zakopane,oslo    only these
-//   node tools/build-hills.mjs --no-scene              profiles and pack files only (the scene of a hill is kept if it has one)
-//   node tools/build-hills.mjs --scene-only            the scenes only (hills already built)
 //   node tools/build-hills.mjs --list content/hills/x.json
 // For each hill: the profile from the spec (src/sim/hillgen/hillGen.ts, deterministic from the seed) → profiles/<id>.svg with the
 // guide lines, public/hills/pack/<id>.json and its entry in index.json; a Modern check by simulation (the jumpers "ideal", "good",
-// "average", "weak" from the default gate, the game's own physics). A hill with `build` is drawn from code (docs/25) and gets no
-// scene files; only a spec without it gets layers from its style, built by the hill editor in a headless Chrome / Edge
-// (tools/lib/scene-build.mjs). Stops with exit code 1 when a profile breaks a FIS check.
+// "average", "weak" from the default gate, the game's own physics). The scenery is drawn from code (docs/25): nothing to bake.
+// Stops with exit code 1 when a profile breaks a FIS check.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
-import { buildScenes } from './lib/scene-build.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -20,36 +16,20 @@ const opt = (name) => {
 };
 const listFile = opt('--list') ?? 'content/hills/world-cup.json';
 const only = opt('--only')?.split(',').map((s) => s.trim()).filter(Boolean);
-const noScene = args.includes('--no-scene');
-const sceneOnly = args.includes('--scene-only');
 const force = args.includes('--force');
 
 const list = JSON.parse(readFileSync(listFile, 'utf8'));
 const specs = list.hills.filter((h) => !only || only.includes(h.id));
 if (only) for (const id of only) if (!specs.some((h) => h.id === id)) throw new Error(`brak skoczni ${id} w ${listFile}`);
 
-const port = Number(opt('--port') ?? 5195);
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const load = (p) => server.ssrLoadModule(p);
 
-const { newHillVector } = await load('/src/vector/recipe.ts');
-/** the variants chosen for a hill in the editor stay when it is built again in the same style */
-const keepVariants = (v, old) => (old?.vector?.style === v.style && old.vector.styleVariants ? { ...v, styleVariants: old.vector.styleVariants } : v);
-/** the recipe a scene is built on: no layers of the generators yet, the style and its sprite look (as the editor's style bar) */
-function freshVector(spec) {
-  // a scenery hill (docs/25): the recipe is the style and the build of the spec, nothing to bake
-  if (spec.build) return { version: 1, seed: spec.seed, scenery: spec.style, build: spec.build };
-  const style = JSON.parse(readFileSync(`public/styles/${spec.style}.json`, 'utf8'));
-  const v = newHillVector(spec.seed);
-  v.style = spec.style;
-  v.poly = { style: 'alpine', palette: spec.style, light: style.generators?.mountains?.scene?.light ?? 135, seed: spec.seed, snow: style.seasons?.winter?.spriteSnow ?? 0.55 };
-  if (spec.character?.noInrunSupports) v.inrunSupports = false;
-  return v;
-}
+for (const s of specs) if (!s.build) throw new Error(`skocznia ${s.id} nie ma pola build (docs/25)`);
 const packFile = (id) => `public/hills/pack/${id}.json`;
 
 let failed = 0;
-if (!sceneOnly) {
+{
   const { generateProfile } = await load('/src/sim/hillgen/hillGen.ts');
   const { classicGeom } = await load('/src/sim/hillgen/classicProfile.ts');
   const { geomSvg } = await load('/src/sim/hillgen/profileGeom.ts');
@@ -69,9 +49,7 @@ if (!sceneOnly) {
     const out = geomSvg(classicGeom(res), { mPerUnit: mpu, generator: 'classic-profile' });
     const pk = Math.round(mpu * 4 * 1000) / 1000;
     const old = existsSync(packFile(spec.id)) ? JSON.parse(readFileSync(packFile(spec.id), 'utf8')) : null;
-    // --no-scene keeps the scene a hill already has (same style); otherwise the scene is built again on a fresh recipe below
-    // a scenery hill (docs/25) has no files to build: its recipe stays as it is
-    const vector = spec.build ? freshVector(spec) : old?.vector?.scenery || (noScene && old?.vector?.style === spec.style) ? old.vector : keepVariants(freshVector(spec), old);
+    const vector = { version: 1, seed: spec.seed, scenery: spec.style, build: spec.build };
 
     const config = {
       schemaVersion: 2,
@@ -86,7 +64,7 @@ if (!sceneOnly) {
       recipe: { kind: 'classic-profile', version: 2, params: g.params, hill: { seed: spec.seed, style: spec.style, character: spec.character ?? {} } },
       vector,
       modernSpeedKmh: g.speedKmh,
-      ...(old?.attendance ? { attendance: old.attendance } : spec.build ? { attendance: 'full' } : {}),
+      ...({ attendance: old?.attendance ?? 'full' }),
     };
     const imp = importPackProfile(out.svg, config.base, { id: `pack-${spec.id}`, name: spec.name, startX: out.startX });
     const lines = computeGuides(imp, res.r.k, pk, config.guides);
@@ -129,17 +107,5 @@ if (!sceneOnly) {
   for (const r of rows) for (const n of r.notes) console.log(`${n.level === 'bad' ? 'BŁĄD' : n.level === 'warn' ? 'uwaga' : 'info'} ${r.id}: ${n.text}`);
 }
 
-if (!noScene && !failed) {
-  // the generators add their layers to the recipe they find: building on a fresh one gives the same scene every time
-  if (sceneOnly) {
-    for (const spec of specs) {
-      const cfg = JSON.parse(readFileSync(packFile(spec.id), 'utf8'));
-      cfg.vector = keepVariants(freshVector(spec), cfg);
-      writeFileSync(packFile(spec.id), `${JSON.stringify(cfg, null, 2)}\n`);
-    }
-  }
-  const layered = specs.map((h) => h.id).filter((id) => !JSON.parse(readFileSync(packFile(id), 'utf8')).vector?.scenery);
-  if (layered.length && !(await buildScenes(layered, { port })).ok) failed++;
-}
 await server.close();
 process.exit(failed && !force ? 1 : 0);

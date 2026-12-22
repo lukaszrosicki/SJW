@@ -129,54 +129,6 @@ const editorSave = {
         }
       });
     });
-    // the style editor: one style file, listed in the index; the sprites the user brought (public/assets/sprites)
-    server.middlewares.use('/__pack/style', (req, res) => {
-      const id = new URL(req.url ?? '', 'http://x').searchParams.get('id') ?? '';
-      if (req.method !== 'POST' || !/^[a-z0-9-]+$/.test(id) || id === 'index') return bad(res, 'bad request');
-      bodyOf(req, (b) => {
-        try {
-          const file = JSON.parse(b.toString('utf8')) as { version?: number; id?: string };
-          if (file.version !== 2 && file.version !== 1) throw new Error('not a style');
-          if (file.id !== id) throw new Error('wrong style id');
-          writeFileSync(`public/styles/${id}.json`, `${JSON.stringify(file, null, 2)}\n`);
-          const index = JSON.parse(readFileSync('public/styles/index.json', 'utf8')) as { styles: string[] };
-          if (!index.styles.includes(id)) writeFileSync('public/styles/index.json', `${JSON.stringify({ ...index, styles: [...index.styles, id] }, null, 2)}\n`);
-          res.end('ok');
-        } catch (e) {
-          bad(res, String(e));
-        }
-      });
-    });
-    // the style editor's palette view: one palette file of the styles
-    server.middlewares.use('/__pack/style-palette', (req, res) => {
-      const id = new URL(req.url ?? '', 'http://x').searchParams.get('id') ?? '';
-      if (req.method !== 'POST' || !/^[a-z0-9-]+$/.test(id) || id === 'light') return bad(res, 'bad request');
-      bodyOf(req, (b) => {
-        try {
-          const file = JSON.parse(b.toString('utf8')) as { version?: number; id?: string; name?: string; ramps?: Record<string, string[]> };
-          if (file.version !== 1 || file.id !== id || !file.ramps) throw new Error('not a palette');
-          const ramps = Object.entries(file.ramps).map(([k, v]) => `    ${JSON.stringify(k)}: [${v.map((c) => JSON.stringify(c)).join(', ')}]`).join(',\n');
-          writeFileSync(`public/palettes/${id}.json`, `{\n  "version": 1,\n  "id": ${JSON.stringify(id)},\n  "name": ${JSON.stringify(file.name ?? id)},\n  "ramps": {\n${ramps}\n  }\n}\n`);
-          res.end('ok');
-        } catch (e) {
-          bad(res, String(e));
-        }
-      });
-    });
-    server.middlewares.use('/__pack/sprites', (req, res) => {
-      const dir = 'public/assets/sprites';
-      if (req.method === 'GET') {
-        res.setHeader('content-type', 'application/json');
-        return res.end(JSON.stringify(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.svg')) : []));
-      }
-      const name = new URL(req.url ?? '', 'http://x').searchParams.get('name') ?? '';
-      if (req.method !== 'POST' || !/^[a-z0-9-]+\.svg$/.test(name)) return bad(res, 'bad request');
-      bodyOf(req, (b) => {
-        mkdirSync(dir, { recursive: true });
-        writeFileSync(`${dir}/${name}`, b);
-        res.end('ok');
-      });
-    });
     // Dźwięk: the shared sounds of all hills, and the user's own sound files (public/sounds)
     server.middlewares.use('/__pack/sounds', (req, res) => {
       if (req.method !== 'POST') return bad(res, 'bad request');
@@ -291,16 +243,25 @@ const profilesDir = {
   },
 };
 
+/** what only the editors read: not in the release */
+const editorFiles = ['sw.js'];
+const releaseOnlyGame = {
+  name: 'sj2027-release',
+  closeBundle() {
+    for (const f of editorFiles) rmSync(`dist/${f}`, { recursive: true, force: true });
+  },
+};
+
 // step 4b: `vite build` is the release (the game only, no developer mode); `vite build --mode devtools` (npm run build:dev)
 // keeps the hill editor and the developer panel (src/devMode.ts)
 export default defineConfig(({ mode }) => ({
   base: './', // relative paths: static build works on GitHub Pages
-  plugins: [aliveServer, packSave, editorSave, profilesDir, pngIndex],
+  plugins: [aliveServer, packSave, editorSave, profilesDir, pngIndex, ...(mode === 'devtools' ? [] : [releaseOnlyGame])],
   build: {
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
-        ...(mode === 'devtools' ? { editor: resolve(import.meta.dirname, 'hill-editor.html'), styles: resolve(import.meta.dirname, 'style-editor.html') } : {}),
+        ...(mode === 'devtools' ? { editor: resolve(import.meta.dirname, 'hill-editor.html') } : {}),
       },
     },
   },

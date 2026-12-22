@@ -246,36 +246,6 @@ Dźwięk tylko słucha gry (`src/audio/director.ts` porównuje stan sesji międz
 
 **Ograniczenia:** deszcz słychać, ale gra go jeszcze nie rysuje; muzyki nie ma.
 
-## Za skocznią (2026-12-07)
+## Usunięte (2026-12-22)
 
-Karta **„7 · Za skocznią”** (dalsze karty przesunięte o jeden: 8 Inne warstwy … 12 Podgląd i skok testowy). To ta sama klasa co
-„Inne warstwy” (`editor/layersTab.ts` w trybie `arena`, panel w `editor/arenaBox.ts`), więc podgląd, kamera, styl, przeciąganie
-sprite'ów i skalowanie rogiem działają tak samo. Strefę układa się ze sprite'ów generatora (`generatory_pasm/`), bez ręcznego eksportu.
-
-- **Wygląd** (`vector.poly`: paleta zimą „Zimowy dzień” albo „Fiord”, kierunek światła, ziarno, śnieg). Latem sprite'y mają zawsze
-  paletę „Lato”. „Przerysuj wszystkie sprite'y” rysuje ułożone sprite'y od nowa (po zmianie wyglądu albo poprawkach w generatorze);
-  każdy zostaje w swoim miejscu i skali. Poprawki z generatora V2 (ta sama przeglądarka) są brane.
-- **Układ startowy** (`vector/arena.ts`): „Za skocznią: miasteczko” (paralaksa 0,55 / 0,4, tuż za zboczami, a bez nich za górami
-  albo lasem), „tył” (1 / 1, przed terenem pod skocznią) z warstwą świateł, „trybuny” i „kibice” na nich. Wyłącza wbudowany
-  „Teren za skocznią”. Warstwy strefy mają `extra[].zone = 'arena'`; lista karty pokazuje tylko je (kolejność zmienia się w „Inne warstwy”).
-- **Biblioteka**: rodzaj, wariant, miniatury kształtów w palecie skoczni. Klik wstawia sprite na zaznaczoną warstwę, na środek
-  kadru (dalsze warstwy w skali 40%, bliskie 60%). **Zaznaczony sprite**: położenie, skala (stoi w miejscu na dolnej krawędzi),
-  ▲▼, „inny wariant”, „inny kształt”, duplikuj, usuń.
-- **Przepis sprite'a** (`vector.sprites[]`): poza `file, x, y, w, h` także `gen` (rodzaj, kształt, wariant), `alt` (plik dla pory
-  roku i/lub warunków; ta sama reguła co warianty warstw), `seats` (bloki miejsc w częściach prostokąta sprite'a), `front`
-  (plik barierki) i `lamps` (lampy `[u, v, r]`). Warstwa, której sprite'y mają letni `alt`, nie dostaje latem automatu zieleni.
-- **Reflektory**: każda lampa sprite'a z `lamps` świeci w warstwie świateł, której `lightsFor` wskazuje warstwę sprite'a
-  (`vector/spriteStyle.ts`, zmierzch i noc). Światła liczy się ze sprite'ów, więc idą za przeciąganiem; warstwa świateł ma
-  paralaksę swojej warstwy. „+ światła tej warstwy” dodaje taką warstwę do dowolnej warstwy strefy.
-- **Kibice na trybunach z generatora**: pole „także na trybunach z generatora sprite'ów” (`crowd.fromSprites`, włączone w układzie
-  startowym). Miejsca podaje sama trybuna; przesunięcie i skala trybuny zabierają ludzi. Wszyscy kibice tych trybun mają jedną
-  wielkość (tę z pierwszej trybuny na warstwie), we wszystkich rzędach, więc trybuny w jednej linii mają równych ludzi niezależnie od skali;
-  większa trybuna ma więcej miejsc. Id bloków są stałe (id sprite'a × 100 + blok), więc frekwencja tylko dosadza. Barierka trybuny
-  (`front`) rysuje się w osobnej, nieruchomej warstwie tuż nad kibicami.
-- **Figury wbudowane bez nóg** (od 2026-12-07): sam tułów z głową, więc w ruchu skaczą tułowia i głowy. Wysokość miejsca dalej
-  oznacza całą osobę (`FigurePicture.person`), więc ludzie mają ten sam rozmiar co wcześniej; dół figury (pas) stoi w miejscu stóp.
-- **Stare warstwy**: nowa skocznia (`newHillVector`) startuje bez planów, które zastępują generatory (góry, mgły, dolina, las, teren
-  pod skocznią, teren za skocznią, przedni plan, choinki przedniego planu). W starej skoczni robi to przycisk „wyłącz stare warstwy”
-  w „8 · Inne warstwy” (wyłącza, nie kasuje). Uwaga: skocznia bez zboczy nie ma wtedy terenu pod skocznią.
-
-Kod: `editor/arenaBox.ts`, `editor/polyLibrary.ts`, `vector/arena.ts`, `vector/spriteStyle.ts`, `vector/crowd/scene.ts`; testy w `vector/arena.test.ts`.
+Karty generatorów (niebo, góry, pagórki, zbocza), „Za skocznią” i osobny edytor stylów: krajobraz rysuje teraz kod (docs/25).

@@ -80,7 +80,7 @@ const HILL_GROUPS: readonly (readonly [string, (k: number, hs: number) => boolea
 export type Menus = ReturnType<typeof createMenus>;
 
 export function createMenus({ coach, search, dev, store, hills, session, input, modern, play, duel, screen, sound, countryOf }: MenusContext) {
-  const { syncControls, startCompetition, endCompetition } = play;
+  const { startCompetition, endCompetition } = play;
   /** step 4b: the classifications of the saved season, looked through from the menu (Enter: next, Esc: back) */
   let browse: { views: ResultsView[]; at: number; done?: () => void } | null = null;
   /** the career slot being played (docs/23); null outside the career */
@@ -136,7 +136,6 @@ export function createMenus({ coach, search, dev, store, hills, session, input, 
     saveProfiles(store, profiles);
   };
   const singleCompetition = (): CompetitionGameOptions => (lockLevels(), { seed: dev.compSeed ?? randomSeed(), difficulty: difficultyNow(), players: hotseatAthletes(), conditions: sourceOf(choice) });
-  $('compBtn').hidden = !modern;
 
   // ---- start menu, the World Cup season and the Four Hills Tournament (docs/19) ----
   const menu = withCareerPages(createMenu($('menu')), $('menu'));
@@ -147,7 +146,6 @@ export function createMenus({ coach, search, dev, store, hills, session, input, 
   const selectHill = (i: number): void => {
     session.selectHill(i);
     dev.hill = i === 0 ? null : session.hill.def.id;
-    syncControls();
   };
   /** the competition on the season's next hill; the watch choice is carried over */
   const seasonEvent = (watch: WatchMode = 'all', intro = false): void => {
@@ -683,7 +681,7 @@ export function createMenus({ coach, search, dev, store, hills, session, input, 
     menu.show({
       title: about.title, back: () => mainMenu(),
       items: [
-        { label: 'Przyjmuję', note: 'ta sama belka i ten sam wiatr', flag: c.country, sheet, run: () => (menu.close(), input.clearAll(), (fromMenu = false), void duel.accept(c), syncControls()) },
+        { label: 'Przyjmuję', note: 'ta sama belka i ten sam wiatr', flag: c.country, sheet, run: () => (menu.close(), input.clearAll(), (fromMenu = false), void duel.accept(c)) },
         { label: 'Skoczkowie', note: 'skacze ' + playerOf().name, sheet, run: rivals },
         { label: 'Menu główne', sheet, run: () => mainMenu() },
       ],
@@ -727,21 +725,6 @@ export function createMenus({ coach, search, dev, store, hills, session, input, 
       mainMenu();
     }
   };
-  $('menuBtn').addEventListener('click', () => {
-    $('menuBtn').blur();
-    if (!menu.open) out.askToLeave();
-  });
-  $('compBtn').addEventListener('click', () => {
-    if (menu.open) return;
-    fromMenu = false;
-    if (!play.competition) startCompetition();
-    else if (play.competition.view || window.confirm('Przerwać konkurs? Wyniki przepadną.')) {
-      endCompetition();
-      season = null;
-      careerSlot = null;
-    }
-    $('compBtn').blur();
-  });
 
   const out = {
     menu,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The player's own hills and styles in the browser. Without a dev server the editors' saves (POST __pack/...) land in the
+// The player's own hills in the browser. Without a dev server the editors' saves (POST __pack/...) land in the
 // Cache API here, and every later request for that file gets the saved one: the editors and the game need no other code.
 const CACHE = 'sjw-user-v1';
 const TYPES = { json: 'application/json', svg: 'image/svg+xml', png: 'image/png', wav: 'audio/wav', ogg: 'audio/ogg', mp3: 'audio/mpeg' };
@@ -45,7 +45,6 @@ async function listed(request, key, dir) {
 
 async function read(path, request) {
   if (path === 'hills/pack/index.json') return listed(request, 'hills', 'hills/pack/');
-  if (path === 'styles/index.json') return listed(request, 'styles', 'styles/');
   if (path === 'profiles/index.json') {
     const r = await fetch(request);
     const list = r.ok ? await r.json() : { profiles: [] };
@@ -60,7 +59,6 @@ async function api(op, q, request) {
   const name = q.get('name') || '';
   const id = q.get('id') || '';
   if (op === 'ping') return new Response('ok');
-  if (op === 'sprites' && request.method === 'GET') return json(await mine('assets/sprites/', '.svg'));
   if (op === 'sound-files') return json({ files: await mine('sounds/files/', '') });
   if (request.method !== 'POST' || /[^\w@.-]/.test(name + id) || (name + id).includes('..')) return bad('bad request');
   if (op === 'delete') {
@@ -70,9 +68,9 @@ async function api(op, q, request) {
   }
   const body = await request.arrayBuffer();
   const paths = {
-    save: `hills/pack/${id}.json`, style: `styles/${id}.json`, 'style-palette': `palettes/${id}.json`, palette: 'palettes/light.json',
+    save: `hills/pack/${id}.json`, palette: 'palettes/light.json',
     sounds: 'sounds/sounds.json', profile: `profiles/${name}.svg`, svg: name.startsWith('sprite.') ? `assets/sprites/${name.slice(7)}` : `assets/svg/hills/${name}`,
-    sprites: `assets/sprites/${name}`, png: `assets/png/${name}`, 'sound-file': `sounds/files/${name}`,
+    png: `assets/png/${name}`, 'sound-file': `sounds/files/${name}`,
   };
   if (!paths[op]) return bad('unknown');
   await put(paths[op], body);

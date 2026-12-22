@@ -1,7 +1,6 @@
 // What the editors and tools/shot.mjs reach for on `window`, and the two developer overlays (contrast, frame counter).
-// The names and the behaviour of the hooks are a contract with src/editor/ and tools/shot.mjs.
+// Developer builds only (main.ts). The names and the behaviour of the hooks are a contract with src/editor/ and tools/shot.mjs.
 import type { SoundTest, SoundsFile } from '../audio/settings';
-import { DEV_TOOLS } from '../devMode';
 import type { Assets } from '../game/assets';
 import { runBenchmark, runContrastTest } from '../game/bench';
 import type { GameLoop } from '../game/loop';
@@ -119,13 +118,11 @@ export function installTestHooks({ assets, renderer, session, loop, watching }: 
     }
   };
   (window as unknown as { sjBench: typeof bench }).sjBench = bench;
-  /** G0: reference pictures for `npm run shot` (developer builds only) */
-  if (DEV_TOOLS) {
-    (window as unknown as { sjShot: unknown }).sjShot = (cam: ShotCam, light: LightStyleId): Promise<string> => {
-      loop.setPaused(true);
-      return takeShot({ assets, renderer, canvas: $<HTMLCanvasElement>('view'), hillId: session.hill.def.id, cam, light });
-    };
-  }
+  /** G0: reference pictures for `npm run shot` */
+  (window as unknown as { sjShot: unknown }).sjShot = (cam: ShotCam, light: LightStyleId): Promise<string> => {
+    loop.setPaused(true);
+    return takeShot({ assets, renderer, canvas: $<HTMLCanvasElement>('view'), hillId: session.hill.def.id, cam, light });
+  };
   /** the editor's "Skok testowy": the contrast of the jump flying now / last flown, and a contrast test on the ideal jump */
   const contrastNow = (): unknown => renderer.contrastSummary();
   const coverNow = (): unknown => renderer.coverSummary();

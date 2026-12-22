@@ -4,6 +4,7 @@ const PING_MS = 5000;
 
 export async function startAliveClient(): Promise<void> {
   if (window.self !== window.top) return; // the game inside the editor does not ping on its own
+  if (!['localhost', '127.0.0.1'].includes(window.location.hostname)) return; // on the internet there is no launcher
   try {
     const r = await fetch(`${BASE}__alive`, { cache: 'no-store' });
     if (!r.ok || (await r.text()) !== 'ok') return;

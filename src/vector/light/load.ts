@@ -5,7 +5,6 @@ import { isLightLayer, layerDepth, layerFiles, layerIds, pickVariant } from '../
 import { housingFiles } from '../glow';
 import { recolourSvg } from './apply';
 import type { VecLayerId } from '../types';
-import { styleRules, withStyleRules } from '../style/rules';
 
 export const LIGHT_FILE_PATH = 'palettes/light.json';
 
@@ -25,11 +24,9 @@ export async function loadLightFile(base: string, draft = false): Promise<LightF
 }
 
 /**
- * The lighting of a hill: its own style unless `style` says otherwise. A hill with a scenery style (vector.style) takes the rules
- * of the times of day from that style once it is loaded (src/vector/style/rules.ts loadStyleRules); before that, the shared rules.
+ * The lighting of a hill: its own style unless `style` says otherwise.
  */
-export function lightingOf(recipe: VectorRecipe, shared: LightFile, style?: LightStyleId | null): Lighting {
-  const file = withStyleRules(shared, styleRules(recipe.style));
+export function lightingOf(recipe: VectorRecipe, file: LightFile, style?: LightStyleId | null): Lighting {
   const hill = normalizeHillLight(recipe.light);
   const id = style ?? hill?.style ?? 'day';
   const ids = layerIds(recipe);

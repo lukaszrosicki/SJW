@@ -10,12 +10,15 @@
 - Brzmienie dźwięków na tle nowych scen.
 
 ## Uwagi otwarte
-- `public/assets/svg/hills/` (41 MB) to stare warstwy. Gra ich nie używa i wydanie je pomija (2,9 MB zamiast 44 MB). W repo zostały, do decyzji.
 - Edytory działają tylko z kodu (`npm run dev`), nie ma ich w wydaniu. Nowa skocznia z generatora nie wybiera jeszcze sama stylu z docs/25.
 - W karierze jury daje w niższych ligach wyższą belkę (jun +8, Puchar Międzynarodowy +6, PK +5): zmiana balansu do oceny w grze.
 - Strona: brak adresu kontaktowego i daty wydania (`site/src/site.config.ts`). Licencja nowych grafik i dźwięków do ustalenia (strona „Licencja”).
 
 ## Dziennik (najnowsze na górze)
+### 2026-12-22 · Porządek przed 1.0
+- Pasek deweloperski (skocznia, belka, wiatr, konkurs) zniknął z gry. W wydaniu nie ma też haków `window.sj*`, `sw.js` ani klawiszy zmiany skoczni, śniegu i skali.
+- Usunięte generatory low poly (`generatory_pasm/`), edytor stylów, style warstwowe i ich pliki: gra rysuje krajobraz z kodu (docs/25). Edytor skoczni został (tylko z kodu).
+- Karta „Dźwięk” jest teraz w edytorze skoczni.
 ### 2026-12-22 · Wersja 1.0 (do zatwierdzenia)
 - Grafika z kodu: 17 stylów, nowy skoczek, luźniejsze miasteczka, drzewa bez liści zimą, Planica bez jeziora, Innsbruck i Wisła z wybiegiem w górę, 7 nowych małych skoczni.
 - Nowe menu (obraz: `node tools/menu-art.mjs`), HUD z flagami, tabele z wynikami każdego konkursu, statystyki sezonu i kariery, sklep z zyskiem w metrach i premią za komplet.

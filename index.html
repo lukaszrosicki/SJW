@@ -7,12 +7,6 @@
   <style>
     html, body { margin: 0; height: 100%; background: var(--sj-bg, #0b1634); color: var(--sj-ink, #f2f6ff); font: 14px var(--sj-font, system-ui, sans-serif); overflow: hidden; }
     #app { display: flex; flex-direction: column; height: 100%; }
-    #bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 6px 10px; background: var(--sj-panel); border-bottom: 2px solid var(--sj-accent); }
-    /* The whole window is for the picture (N 8 at FOV 240 needs 1200 px); the bar shows on hover at the top edge */
-    body.pack-full #bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; opacity: 0; transition: opacity .15s; }
-    body.pack-full #bar:hover { opacity: 1; }
-    #bar button, #bar select { font: inherit; background: var(--sj-panel-2); color: inherit; border: 1px solid var(--sj-line); border-radius: var(--sj-radius); padding: 2px 8px; }
-    #bar .help { margin-left: auto; opacity: .65; font-size: 12px; }
     #main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
     #stage { position: relative; line-height: 0; }
     canvas { image-rendering: pixelated; display: block; }
@@ -27,16 +21,6 @@
 </head>
 <body>
   <div id="app">
-    <div id="bar">
-      <button id="menuBtn" title="Menu główne">Menu</button>
-      <label>Skocznia: <select id="hill"></select></label>
-      <span>Belka: <button id="gateDown" title="−">−</button> <b id="gate">15</b> <button id="gateUp" title="+">+</button></span>
-      <button id="compBtn" title="Pojedynczy konkurs na wybranej skoczni">Konkurs</button>
-      <button id="wind" title="F5">Nowy wiatr (F5)</button>
-      <button id="pauseBtn" title="P">Pauza (P)</button>
-      <span><button id="soundBtn" title="M">Dźwięk (M)</button> <input id="soundVol" type="range" min="0" max="100" aria-label="głośność" style="width: 90px; vertical-align: middle" /></span>
-      <span class="help">↑/Spacja wybicie · → pochylenie/start · ← odchylenie · T telemark · R równonóż · Enter start/dalej · S śnieg · V powtórka · M dźwięk · +/− belka · [ ] skocznia · Esc przerwa i menu</span>
-    </div>
     <div id="main">
       <div id="stage">
         <canvas id="view"></canvas>

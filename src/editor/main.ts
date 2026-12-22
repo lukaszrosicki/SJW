@@ -24,8 +24,6 @@ import { ColourTab } from './colourTab';
 import { GlowTab } from './glowTab';
 import { LayersTab } from './layersTab';
 import { SoundTab } from './soundTab';
-import { SlopesTab } from './slopesTab';
-import { SceneStyleBar } from './sceneStyle';
 import { SoundStore } from './soundStore';
 import { ATTENDANCES, INRUN_SURFACES, PRECIPS, type SoundTest, type SoundsFile } from '../audio/settings';
 import { styleBar } from './styleBar';
@@ -81,7 +79,6 @@ const svgStore = new SvgStore(() => {
   colourTab?.refresh();
   glowTab?.refresh();
   layersTab?.refresh();
-  arenaTab?.refresh();
 });
 /** the lighting styles: the shared palette and the style of the previews and of the test jump */
 const lightStore = new LightStore();
@@ -89,7 +86,6 @@ const lightStore = new LightStore();
 let colourTab: ColourTab | null = null;
 let glowTab: GlowTab | null = null;
 let layersTab: LayersTab | null = null;
-let arenaTab: LayersTab | null = null;
 // tab "Dźwięk": the shared sounds, and what the test jump forces (not saved anywhere)
 const soundStore = new SoundStore();
 let soundTab: SoundTab | null = null;
@@ -189,43 +185,6 @@ layersTab = new LayersTab($('layerSide'), $('layerView'), {
   changed: () => modelChanged('data'),
   saveHill: () => doSave(),
   download,
-});
-
-arenaTab = new LayersTab($('arenaSide'), $('arenaView'), {
-  mode: 'arena',
-  editLights: (id) => {
-    glowTab?.openLayer(id);
-    selectTab('glows');
-  },
-  model: () => m,
-  images,
-  svg: svgStore,
-  light: lightStore,
-  dev: () => dev,
-  status,
-  changed: () => modelChanged('data'),
-  saveHill: () => doSave(),
-  download,
-});
-
-const generatorHost = {
-  model: () => m,
-  svg: svgStore,
-  light: lightStore,
-  dev: () => dev,
-  changed: () => modelChanged('data'),
-  saveHill: () => doSave(),
-};
-const slopesTab = new SlopesTab($('tab-slopes'), { ...generatorHost, page: 'generator-zboczy-v6.html', title: 'Generator zboczy' });
-const mountainsTab = new SlopesTab($('tab-mountains'), { ...generatorHost, page: 'generator-gor-v1.html?part=far', title: 'Generator gór' });
-const hillsTab = new SlopesTab($('tab-hills'), { ...generatorHost, page: 'generator-pagorkow-v1.html', title: 'Generator pagórków i jezior' });
-const skyTab = new SlopesTab($('tab-sky'), { ...generatorHost, page: 'generator-nieba-v1.html', title: 'Generator nieba' });
-const sceneStyle = new SceneStyleBar($('styleBar'), {
-  ...generatorHost,
-  status: (text) => status(text),
-  // back to front: each one builds on the layers of the ones before
-  tabs: () => [skyTab, mountainsTab, hillsTab, slopesTab],
-  reopen: () => { for (const t of [slopesTab, mountainsTab, hillsTab, skyTab]) t.reset(); arenaTab?.reset(); },
 });
 
 soundTab = new SoundTab($('soundSide'), {
@@ -1106,13 +1065,7 @@ function adopt(next: Model): void {
   colourTab?.reset();
   glowTab?.reset();
   layersTab?.reset();
-  arenaTab?.reset();
   soundTab?.reset();
-  slopesTab.reset();
-  mountainsTab.reset();
-  hillsTab.reset();
-  skyTab.reset();
-  sceneStyle.refresh();
 }
 
 async function openHill(id: string): Promise<void> {
@@ -1231,12 +1184,7 @@ function selectTab(name: string): void {
   colourTab?.show(name === 'colours');
   glowTab?.show(name === 'glows');
   layersTab?.show(name === 'layers');
-  arenaTab?.show(name === 'arena');
   soundTab?.show(name === 'sound');
-  slopesTab.show(name === 'slopes');
-  mountainsTab.show(name === 'mountains');
-  hillsTab.show(name === 'hills');
-  skyTab.show(name === 'sky');
   if (view === 'jump') {
     renderPlayBar();
     lightFrame();
@@ -1250,12 +1198,6 @@ function selectTab(name: string): void {
 }
 document.querySelectorAll<HTMLElement>('#tabs button').forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.tab as string)));
 document.querySelectorAll<HTMLElement>('[data-sub]').forEach((b) => b.addEventListener('click', () => selectSub(b.dataset.sub as Sub)));
-// the style of this hill in the style editor, in its own tab of the browser so nothing here is lost
-window.name = 'sjw-hill';
-$<HTMLAnchorElement>('toStyle').addEventListener('click', (e) => {
-  const q = new URLSearchParams({ hill: m.cfg.id, ...(m.cfg.vector?.style ? { style: m.cfg.vector.style } : {}) });
-  (e.currentTarget as HTMLAnchorElement).href = `style-editor.html?${q.toString()}`;
-});
 
 // ---- Modern step A: the FIS profile generator tab ----
 const fisTab = new FisTab($('fisSide'), $<HTMLCanvasElement>('prof3'), $('readout3'), {
@@ -1273,8 +1215,7 @@ const fisTab = new FisTab($('fisSide'), $<HTMLCanvasElement>('prof3'), $('readou
 // ---- start ----
 async function start(): Promise<void> {
   await userStore();
-  $('toStyle').before(...bundleButtons({
-    kind: 'hill',
+  $('status').before(...bundleButtons({
     id: () => m.cfg.id,
     status: (t, isBad) => status(t, isBad ? 'bad' : ''),
     imported: (id) => { window.location.search = `?hill=${encodeURIComponent(id)}`; },
@@ -1285,16 +1226,6 @@ async function start(): Promise<void> {
   const q = new URLSearchParams(window.location.search).get('hill');
   const first = q && hillList.includes(q) ? q : hillList[0];
   if (first) await openHill(first);
-  // tools/build-hills.mjs (headless): ?hill=<id>&buildStyle=1 builds the scene of the hill from its style and saves it (dev server only)
-  if (dev && q === first && new URLSearchParams(window.location.search).get('buildStyle') === '1') {
-    const w = window as { __sceneBuild?: { done: boolean; ok: boolean; text: string } };
-    w.__sceneBuild = { done: false, ok: false, text: '' };
-    // &style=<id>: the hill takes that style first (the tab "Skocznie" of the style editor)
-    const style = new URLSearchParams(window.location.search).get('style');
-    if (style) await sceneStyle.use(style);
-    const r = await sceneStyle.buildAll();
-    w.__sceneBuild = { done: true, ...r };
-  }
   if (!dev) status('Tryb podglądu: bez serwera dev zapis na dysk jest wyłączony (pobierz pliki).', 'warn');
 }
 void start();

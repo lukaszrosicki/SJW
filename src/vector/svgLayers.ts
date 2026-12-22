@@ -63,13 +63,11 @@ export function manualFiles(r: VectorRecipe, ids: readonly VecLayerId[]): string
 }
 
 /** the drawings an editor holds and the server does not: set by the game when it runs in the editor's test jump */
-let draftText: ((file: string) => string | undefined) | undefined;
-export const setDraftTexts = (get: (file: string) => string | undefined): void => { draftText = get; };
 
 /** the text of a layer file: `override` gives texts the editor holds but the server does not have yet; throws when refused */
 export async function readSvgText(file: string, base: string, override?: (file: string) => string | undefined): Promise<string> {
   // the built-in spectators are not files on the server
-  let text = override?.(file) ?? draftText?.(file) ?? builtinFigureSvg(file) ?? fanSvg(file);
+  let text = override?.(file) ?? builtinFigureSvg(file) ?? fanSvg(file);
   if (text === undefined) {
     const r = await fetch(`${base}${svgPath(file)}`, { cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);

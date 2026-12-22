@@ -12,10 +12,9 @@
 | [18_PLAN_RELEASE.md](18_PLAN_RELEASE.md) | Plan do release'u 0.1 |
 | [19_PUCHAR_SWIATA.md](19_PUCHAR_SWIATA.md) | Sezon, Turniej Czterech Skoczni, loty, profile |
 | [19_KALENDARZ_PS.md](19_KALENDARZ_PS.md) | Lista skoczni i kalendarz 2026/27 |
-| [20_STYL.md](20_STYL.md) | Format stylu scenerii |
 | [21_GENERATOR_SKOCZNI.md](21_GENERATOR_SKOCZNI.md) | Generator skoczni z listy (`npm run hills`) |
 | [22_PLAN_GRAFIKA_KARIERA.md](22_PLAN_GRAFIKA_KARIERA.md) | **Aktualny plan:** grafika warstwa po warstwie, tryb kariery |
+| [25_SCENOGRAFIA.md](25_SCENOGRAFIA.md) | **Scenografia z kodu**: style, miasteczka, trybuny |
 | [26_HOSTING.md](26_HOSTING.md) | Strona z grą na swoim komputerze i w internecie |
 | [27_WYZWANIA.md](27_WYZWANIA.md) | Wyzwania przez link |
 | [scenery/EDITOR.md](scenery/EDITOR.md) | Edytor skoczni |
-| [../generatory_pasm/README-poly.md](../generatory_pasm/README-poly.md) | Generatory low poly |

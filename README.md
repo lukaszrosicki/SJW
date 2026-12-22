@@ -29,7 +29,7 @@ Na Windows można też kliknąć `Start gra.bat`, `Start edytor.bat` albo `Start
 |---|---|
 | `npm run check` | typy (`tsc`) i testy (`vitest`) |
 | `npm run build` | gra do `dist/` (bez trybu deweloperskiego) |
-| `npm run build:dev` | jak wyżej, z trybem deweloperskim i stroną edytora (bez generatorów low poly, te działają w `npm run dev`) |
+| `npm run build:dev` | jak wyżej, z trybem deweloperskim i stroną edytora |
 | `npm run zip` | `release/SkiJumpWorld.zip`: gra z `Graj.bat`, bez instalowania czegokolwiek |
 | `npm run hills` | buduje skocznie (profil i plik skoczni) z `content/hills/world-cup.json` |
 

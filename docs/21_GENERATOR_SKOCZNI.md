@@ -1,14 +1,12 @@
 # 21 — Generator skoczni (krok 3)
 
-> Status: zrobione 2026-12-08, gałąź `claude/step3-hill-generator`. Wejście: [19_KALENDARZ_PS.md](19_KALENDARZ_PS.md). Styl scenerii: [20_STYL.md](20_STYL.md).
+> Status: zrobione 2026-12-08, gałąź `claude/step3-hill-generator`. Wejście: [19_KALENDARZ_PS.md](19_KALENDARZ_PS.md). Styl scenerii: [25_SCENOGRAFIA.md](25_SCENOGRAFIA.md).
 
 ## 1. Jedno polecenie
 
 ```
 npm run hills                                   # 18 skoczni z content/hills/world-cup.json: profil i plik skoczni
 npm run hills -- --only zakopane,oslo           # tylko te
-npm run hills -- --no-scene                     # same profile i pliki skoczni (zbudowana scena zostaje)
-npm run hills -- --scene-only                   # same sceny
 npm run hills -- --list content/hills/inna.json # inna lista
 ```
 
@@ -16,9 +14,9 @@ npm run hills -- --list content/hills/inna.json # inna lista
   - `profiles/<id>.svg` z liniami pomocniczymi;
   - `public/hills/pack/<id>.json`;
   - wpis w `public/hills/pack/index.json`: najpierw `default` listy (Zakopane, gra otwiera pierwszą skocznię indeksu), potem reszta w kolejności listy, a obce wpisy zostają;
-  - plików sceny nie ma: skocznia z `build` rysowana jest z kodu (docs/25). Tylko skocznia bez `build` (styl warstwowy) dostaje warstwy w `public/assets/svg/hills/<id>-*.svg` i wymaga Chrome albo Edge.
+  - plików sceny nie ma: skocznia rysowana jest z kodu na podstawie pola `build` (docs/25).
 - **Czas:** całość ok. 40 s.
-- **Kod wyjścia 1:** gdy któryś profil łamie normę („BŁĄD” w raporcie) albo scena się nie zbudowała.
+- **Kod wyjścia 1:** gdy któryś profil łamie normę („BŁĄD” w raporcie).
 - **Determinizm:** wszystko wynika z listy (seed), więc ponowne uruchomienie daje te same pliki.
 
 ## 2. Lista skoczni (`content/hills/world-cup.json`, `content/hills/career.json`)
@@ -54,7 +52,7 @@ Nazwy to same miejscowości, bez oficjalnych nazw obiektów (docs/14). Charakter
   - `paramsOf(spec)` przelicza charakter i seed na `ClassicParams`;
   - `generateProfile(spec)` buduje profil generatorem klasycznym (`classicProfile.ts`, kształt SJ3) i sprawdza normę (`fisCheck`).
   - Testy: `hillGen.test.ts` (determinizm, seed, słowa charakteru, wszystkie 18 skoczni przechodzi kontrolę).
-- `tools/build-hills.mjs`: profil, plik skoczni, symulacja, indeks i scena (`tools/lib/scene-build.mjs`, docs/20 §3).
+- `tools/build-hills.mjs`: profil, plik skoczni, symulacja i indeks.
 - Plik skoczni zapamiętuje swoje wejście w `recipe.hill` (seed, styl, charakter).
 
 ## 4. Kontrola normy FIS (uproszczona)

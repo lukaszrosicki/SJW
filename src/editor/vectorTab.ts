@@ -224,7 +224,7 @@ export class VectorTab {
 
   private renderAuto(b: HTMLElement): void {
     b.append(
-      h('div', { class: 'note', textContent: 'Tu tylko napisy tej skoczni. Cały wygląd (krajobraz, najazd, barierki, światła, dźwięk, bandy) ustawia edytor stylów: „Edytuj styl” u góry.' }),
+      h('div', { class: 'note', textContent: 'Tu tylko napisy tej skoczni. Krajobraz i budowle rysuje kod gry (docs/25).' }),
       bandBox(this.boxCtx()),
       this.keptOpen('knoll', knollBox(this.boxCtx())),
     );

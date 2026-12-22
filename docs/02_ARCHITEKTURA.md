@@ -8,7 +8,6 @@ zapis w `localStorage`, testy w Vitest.
 ```
 ├─ index.html                 # gra (src/main.ts: tylko spina części z src/app)
 ├─ hill-editor.html           # edytor skoczni (src/editor/main.ts)
-├─ generatory_pasm/           # generatory low poly: strony w ramkach edytora i wspólne skrypty poly-*.js
 ├─ src/
 │  ├─ sim/                    # ★ czysta logika: 0 DOM, 0 Math.random, 0 Date
 │  │  ├─ core/                #   Rng, roundHalfAway, nsqrt, cosDeg
@@ -27,7 +26,7 @@ zapis w `localStorage`, testy w Vitest.
 │  ├─ editor/                 # edytor skoczni i generator profilu
 │  ├─ formats/                # pcx.ts (palety), animSki.ts (sprite'y skoczka)
 │  └─ testdata/               # dane testów
-├─ public/                    # hills/pack (skocznie, rysowane z kodu: docs/25), assets/svg, styles, sounds, palettes, fonts
+├─ public/                    # hills/pack (skocznie, rysowane z kodu: docs/25), assets/svg, sounds, palettes, fonts
 ├─ profiles/                  # profile SVG skoczni
 ├─ content/                   # kalendarze i lista skoczni do generatora
 └─ tools/                     # launch, release-zip, build-hills, jumper-art (podgląd klatek)

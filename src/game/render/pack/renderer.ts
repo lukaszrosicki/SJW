@@ -37,7 +37,6 @@ import { frameAt } from '../../../vector/anim/timeline';
 import { sceneFiles, styledScene } from '../../../vector/light/apply';
 import { cameraAt } from '../../../vector/compose';
 import { lightingOf, loadLightFile, recolourFile } from '../../../vector/light/load';
-import { loadStyleRules } from '../../../vector/style/rules';
 import { normalizeHillLight, seasonOf, styleId, type LightFile, weatherOf, type LightStyleId, type SeasonId, type WeatherId } from '../../../vector/light/styles';
 
 /** longest side of one picture tile, picture px (large pictures are split when loaded) */
@@ -340,8 +339,6 @@ export class PackRenderer implements HillRenderer {
     if (!pack || !cfg || !this.vectorActive()) return { layers: [], bake: null };
     const recipe = normalizeVector(cfg.vector);
     this.lightFile ??= loadLightFile(import.meta.env.BASE_URL, new URLSearchParams(devSearch()).get('draft') === '1');
-    // the times of day of the hill's scenery style (dusk, night...) are read before the lighting is made
-    if (recipe.style) await loadStyleRules(import.meta.env.BASE_URL, recipe.style);
     const own = normalizeHillLight(recipe.light)?.style ?? 'day';
     const timed = this.timeOfDay || this.seasonNow ? styleId(this.seasonNow ?? seasonOf(own), this.timeOfDay ?? weatherOf(own)) : null;
     const light = lightingOf(recipe, await this.lightFile, this.lightStyle ?? timed);

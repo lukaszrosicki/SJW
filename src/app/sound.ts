@@ -1,4 +1,4 @@
-// The sound and its two controls on the page. It only listens to the session (src/audio).
+// The sound and its button on the page. It only listens to the session (src/audio).
 import { loadSoundsFile } from '../audio/bank';
 import { GameSound, SOUND_PREFS_KEY, parseSoundPrefs } from '../audio/gameSound';
 import { ATTENDANCES, INRUN_SURFACES, PRECIPS, type SoundTest } from '../audio/settings';
@@ -31,8 +31,6 @@ export function createSound(renderer: PackRenderer, store: KeyValueStore | null,
     $('speaker').classList.toggle('muted', prefs.muted);
     $('speaker').setAttribute('aria-pressed', String(!prefs.muted));
     $('speaker').title = prefs.muted ? 'Włącz dźwięk (M)' : 'Wyłącz dźwięk (M)';
-    $('soundBtn').textContent = prefs.muted ? 'Dźwięk: wył. (M)' : 'Dźwięk: wł. (M)';
-    $<HTMLInputElement>('soundVol').value = String(Math.round(prefs.volume * 100));
   };
   const set = (patch: Partial<typeof prefs>): void => {
     prefs = { ...prefs, ...patch };

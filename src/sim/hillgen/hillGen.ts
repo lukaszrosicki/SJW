@@ -41,7 +41,7 @@ export interface HillSpec {
   name: string;
   k: number;
   hs: number;
-  /** scenery style (src/vector/scenery/styles.ts), or a layered one, public/styles/<id>.json */
+  /** scenery style (src/vector/scenery/styles.ts) */
   style: string;
   /** scenery styles: how the hill is built (vector/scenery/kit.ts HillBuild) */
   build?: Record<string, unknown>;
