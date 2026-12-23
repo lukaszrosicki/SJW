@@ -135,6 +135,8 @@ async function main(): Promise<void> {
   const coachPanel = createCoachPanel($('coach'));
 
   const loop = startLoop({
+    // the keys are installed right below, before any event can come
+    away: () => keys.away(),
     tick: () => {
       const ti = input.take();
       if (!menus.menu.open && !intro.active) duel.tick();

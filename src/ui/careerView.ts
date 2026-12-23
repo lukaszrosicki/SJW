@@ -44,6 +44,8 @@ export interface CareerPage {
   /** pages with the same key keep their scroll when drawn again */
   key: string;
   title: string;
+  /** marked as beta beside the title, with these words on what is still to be done */
+  beta?: string;
   /** the money, large in the header (ready text) */
   money?: string;
   tabs?: readonly CareerTab[];
@@ -145,6 +147,7 @@ export function withCareerPages(menu: Menu, root: HTMLElement): CareerMenuHost {
     back.type = 'button';
     back.addEventListener('click', () => p.back());
     head.append(back, el('h1', '', esc(p.title)));
+    if (p.beta) head.append(el('div', 'cv-beta', `<span class="sj-beta">beta</span><small>${esc(p.beta)}</small>`));
     const chips = el('div', 'cv-chips', (p.chips ?? []).map(([k, v]) => `<span><small>${esc(k)}</small><b>${esc(v)}</b></span>`).join(''));
     head.append(chips);
     if (p.money) head.append(el('div', 'cv-money', `${COIN}<b>${esc(p.money)}</b>`));

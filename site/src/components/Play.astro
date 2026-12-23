@@ -21,6 +21,8 @@ const p = t(lang).playPage;
     const focus = () => frame.contentWindow?.focus();
     frame.addEventListener('load', focus);
     full.hidden = !document.fullscreenEnabled;
+    // a press on the button must not take the keys from the game (it would stop the jump and ask)
+    full.addEventListener('mousedown', (e) => e.preventDefault());
     full.addEventListener('click', () => {
       frame.contentWindow?.dispatchEvent(new Event('sj-fullscreen'));
       full.blur();

@@ -67,8 +67,8 @@ export class GameSound {
 
   constructor(base: string, private prefs: SoundPrefs) {
     this.bank = new SoundBank(base);
+    // no frames come in a hidden tab, so update() cannot do it; a pause is told by update()
     document.addEventListener('visibilitychange', () => document.hidden && this.hold(true));
-    window.addEventListener('blur', () => this.hold(true));
   }
 
   /** call from a key press or a click */

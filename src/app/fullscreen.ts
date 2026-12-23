@@ -11,7 +11,9 @@ export function installFullscreen(left: () => void): { toggle(): void } {
     own = true;
     if (document.fullscreenElement) void document.exitFullscreen();
     // (some browsers let the game keep Esc for its pause; the others leave the whole screen with it)
-    else void root.requestFullscreen().then(() => (navigator as { keyboard?: { lock?(keys: string[]): Promise<void> } }).keyboard?.lock?.(['Escape'])).catch(() => undefined);
+    else void root.requestFullscreen().then(() => (navigator as { keyboard?: { lock?(keys: string[]): Promise<void> } }).keyboard?.lock?.(['Escape']))
+      // a refused request must not make the next leaving look like the game's own
+      .catch(() => void (own = false));
   };
   b.addEventListener('click', () => (b.blur(), toggle()));
   document.addEventListener('fullscreenchange', () => {

@@ -614,7 +614,7 @@ export function createMenus({ coach, search, dev, store, hills, session, input, 
     if (slot !== undefined) {
       const content = readSlot(store, Number(slot));
       const c = content.state === 'career' ? content.career : null;
-      return c && !c.retired ? { label: 'Graj dalej', note: `kariera: ${c.player.name}, ${LEVEL_NAME[c.level]} ${c.seasonYear}`, run: () => careerUi.hub(Number(slot)) } : null;
+      return c && !c.retired ? { label: 'Graj dalej', tag: 'BETA', note: `kariera: ${c.player.name}, ${LEVEL_NAME[c.level]} ${c.seasonYear}`, run: () => careerUi.hub(Number(slot)) } : null;
     }
     const keys = [SEASON_KEY, FOUR_HILLS_KEY, FLYING_KEY, TEAM_CUP_KEY, SUMMER_KEY];
     // a save from before this memory: the first unfinished one
@@ -630,7 +630,7 @@ export function createMenus({ coach, search, dev, store, hills, session, input, 
     const items: MenuItem[] = [];
     const last = lastPlayed();
     if (last) items.push(last);
-    if (modern) items.push({ label: 'Kariera', note: 'od juniora na małej skoczni do mistrza świata', run: () => careerUi.slots() });
+    if (modern) items.push({ label: 'Kariera', tag: 'BETA', note: 'od juniora na małej skoczni do mistrza świata · beta: wymaga jeszcze testów i balansu', run: () => careerUi.slots() });
     const mode = (label: string, note: string, calendar: CalendarDef | undefined, key: string, more?: (back: () => void) => MenuItem[]): void => {
       if (!playable(calendar)) return;
       const saved = loadSeason(store, key);

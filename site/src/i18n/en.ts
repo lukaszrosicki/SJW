@@ -35,6 +35,7 @@ export const en = {
     },
     career: {
       h: 'Career',
+      beta: 'Career mode is in beta: it still needs testing and balancing.',
       p: [
         'You start as a junior on a small K30 hill. If all goes well, you end up in the World Cup and at the championships.',
         'On the way you buy skis, a suit, a helmet and boots, hire coaches and plan your training. Statistics remember how every season went.',
@@ -96,8 +97,8 @@ export const en = {
   pages: {
     about: [
       { h: 'What is Ski Jump World', p: ['A fan-made ski jumping game for the browser. It is a tribute to Ski Jump International 3 and builds on its ideas: the same flight model, a modern in-run, new graphics and more modes.'] },
-      { h: 'Game modes', ul: ['Career: from a junior on a K30 hill to the World Cup, with a shop, coaches and statistics.', 'Training: jump without pressure and learn the hill.', 'Competition vs CPU: two rounds, style and distance points.', 'Four Hills Tournament.', 'World Cup.', 'Hot-seat: one to four players on one computer.'] },
-      { h: 'Release plan', ul: ['1.0: career, championships, World Cup, Four Hills Tournament, competition and training, 38 hills, 17 sceneries.', 'Custom jumper packs: already in the game, with a ready one under “Add-ons”.'] },
+      { h: 'Game modes', ul: ['Career (beta, still needs testing and balancing): from a junior on a K30 hill to the World Cup, with a shop, coaches and statistics.', 'Training: jump without pressure and learn the hill.', 'Competition vs CPU: two rounds, style and distance points.', 'Four Hills Tournament.', 'World Cup.', 'Hot-seat: one to four players on one computer.'] },
+      { h: 'Release plan', ul: ['1.0: career (beta), championships, World Cup, Four Hills Tournament, competition and training, 38 hills, 17 sceneries.', 'Custom jumper packs: already in the game, with a ready one under “Add-ons”.'] },
       { h: 'Custom jumper packs', p: ['The game itself uses fictional names. An unofficial pack with real ones is on the “Add-ons” page, and your own loads from the menu “Ustawienia → Rywale z pliku…” (a JSON file). You make and share packs at your own responsibility.'] },
       { h: 'FAQ', p: ['**Is it free?** Yes, always, and open source.', '**Do I need an account?** No. Saves are local, in your browser.', '**Where are my saves?** In browser storage (localStorage/IndexedDB). Clearing site data removes them, so save a copy from time to time (Ustawienia → Kopia zapisów…).', '**Is it official?** No, it is a fan-made, non-commercial project, unrelated to any federation or athlete.', '**Will there be a desktop (exe) version?** Possibly later, from the same code.'] },
     ],
@@ -139,7 +140,7 @@ export const en = {
     pending: 'in preparation',
     intro: 'The changelog starts with the first public release.',
     entries: [
-      { version: '1.0', items: ['First public release.', 'Career from a junior on a K30 hill to the World Cup: championships, equipment shop, coaches, statistics.', 'World Cup, Four Hills Tournament, competition, training, hot-seat for 1–4 players.', 'Results of every competition in the season tables.', 'Add-ons from players, starting with an unofficial pack of real names.', 'Challenges: send friends a link and jump in the same conditions.', '38 hills and 17 sceneries; day, dusk and night, winter and summer.', 'Flight model from SJ3, modern in-run. Local saves with file export.'] },
+      { version: '1.0', items: ['First public release.', 'Career (beta) from a junior on a K30 hill to the World Cup: championships, equipment shop, coaches, statistics.', 'World Cup, Four Hills Tournament, competition, training, hot-seat for 1–4 players.', 'Results of every competition in the season tables.', 'Add-ons from players, starting with an unofficial pack of real names.', 'Challenges: send friends a link and jump in the same conditions.', '38 hills and 17 sceneries; day, dusk and night, winter and summer.', 'Flight model from SJ3, modern in-run. Local saves with file export.'] },
     ],
   },
   links: { repo: 'Repository (GitHub)', discord: 'Discord', issues: 'Report a bug (GitHub)', contact: 'Email contact', open: 'Open' },

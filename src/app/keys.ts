@@ -34,7 +34,7 @@ export interface KeysContext {
   devPack: DevPack;
 }
 
-export function installKeys({ intro, pause, session, hills, store, renderer, input, loop, play, duel, menus, screen, sound, devPack }: KeysContext): { runCommand(c: string): void; ask(items: PauseItem[], panel: PausePanel): void; resume(): void } {
+export function installKeys({ intro, pause, session, hills, store, renderer, input, loop, play, duel, menus, screen, sound, devPack }: KeysContext): { runCommand(c: string): void; ask(items: PauseItem[], panel: PausePanel): void; resume(): void; away(): void } {
   const { menu, results } = menus;
 
   /** the pause asks what next: go on, jump again, leave */
@@ -61,11 +61,19 @@ export function installKeys({ intro, pause, session, hills, store, renderer, inp
     input.clearAll();
     pause.show(list.map((i) => ({ ...i, run: () => (setPaused(false), i.run()) })), panel);
   };
+  /**
+   * The player looked elsewhere: a jump under way stops with the pause panel over it, so that the stop is seen. A menu or a
+   * results table stands still by itself (and a panel already up stays as it is).
+   */
+  const away = (): void => {
+    input.clearAll();
+    if (!loop.paused && !play.competition?.view) setPaused(true);
+  };
   menus.askToLeave = () => setPaused(true);
   $('menuKey').addEventListener('click', () => ($('menuKey').blur(), setPaused(true)));
-  window.addEventListener('blur', () => input.clearAll());
 
-  const full = installFullscreen(() => !loop.paused && setPaused(true));
+  // the browser's Esc left the whole screen: the same as looking elsewhere
+  const full = installFullscreen(away);
 
   const runCommand = (c: string): void => {
     if (!DEV_TOOLS && ['hillPrev', 'hillNext', 'snow'].includes(c)) return; // players choose the hill and the weather in the menu
@@ -194,5 +202,5 @@ export function installKeys({ intro, pause, session, hills, store, renderer, inp
 
   $('speaker').addEventListener('click', () => ($('speaker').blur(), sound.toggleMute()));
 
-  return { runCommand, ask, resume: () => setPaused(false) };
+  return { runCommand, ask, resume: () => setPaused(false), away };
 }

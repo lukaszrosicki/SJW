@@ -15,6 +15,10 @@
 - Strona: brak adresu kontaktowego i daty wydania (`site/src/site.config.ts`). Licencja nowych grafik i dźwięków do ustalenia (strona „Licencja”).
 
 ## Dziennik (najnowsze na górze)
+### 2026-12-24 · Zawieszanie po przełączeniu i „beta” kariery (gałąź `claude/fix-1-0-stability-795d08`)
+- Przyczyna: po utracie fokusu lub schowaniu karty pętla pauzowała bez panelu (`loop.ts`), pomagało tylko Esc i „Graj dalej”. Teraz trwający skok pokazuje panel „Przerwa”, a menu i tabele działają dalej; wyjątek w klatce nie zatrzymuje pętli.
+- Sprawdzone w headless Chrome na zbudowanej stronie (karta, klik poza ramką, pełny ekran; wszystkie tryby). Nie: Firefox, telefon, ręczny Alt+Tab.
+- Kariera oznaczona jako beta w menu, na jej ekranach i na stronie. Balans i zapisy bez zmian.
 ### 2026-12-22 · Porządek przed 1.0
 - Pasek deweloperski (skocznia, belka, wiatr, konkurs) zniknął z gry. W wydaniu nie ma też haków `window.sj*`, `sw.js` ani klawiszy zmiany skoczni, śniegu i skali.
 - Usunięte generatory low poly (`generatory_pasm/`), edytor stylów, style warstwowe i ich pliki: gra rysuje krajobraz z kodu (docs/25). Edytor skoczni został (tylko z kodu).

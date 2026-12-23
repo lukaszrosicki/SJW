@@ -38,6 +38,11 @@ export interface LoopHandlers {
   tick(): void;
   /** draw; alpha = fraction of a tick elapsed */
   render(alpha: number): void;
+  /**
+   * The player looks elsewhere (another window or tab, a click outside the game's frame). The loop does not pause by itself:
+   * whoever stops it has to show that it stands, or the game looks frozen (app/keys.ts).
+   */
+  away(): void;
 }
 
 export interface GameLoop {
@@ -47,7 +52,7 @@ export interface GameLoop {
   stop(): void;
 }
 
-/** rAF-driven loop. Pauses on window blur / hidden tab; `P` is wired by the caller via togglePause(). */
+/** rAF-driven loop. Window blur and a hidden tab are told to `away`; `P` is wired by the caller. */
 export function startLoop(h: LoopHandlers): GameLoop {
   const clock = new TickClock();
   let paused = false;
@@ -57,13 +62,14 @@ export function startLoop(h: LoopHandlers): GameLoop {
 
   const frame = (now: number): void => {
     if (stopped) return;
+    // asked for first: a tick or a picture that throws must not end the game for good
+    raf = requestAnimationFrame(frame);
     if (last !== null && !paused) {
       const n = clock.advance(now - last);
       for (let i = 0; i < n; i++) h.tick();
     }
     last = now;
     h.render(clock.alpha);
-    raf = requestAnimationFrame(frame);
   };
 
   const setPaused = (p: boolean): void => {
@@ -71,9 +77,9 @@ export function startLoop(h: LoopHandlers): GameLoop {
     last = null; // do not count the pause as elapsed time
     clock.reset();
   };
-  const onBlur = (): void => setPaused(true);
+  const onBlur = (): void => h.away();
   const onHidden = (): void => {
-    if (document.hidden) setPaused(true);
+    if (document.hidden) h.away();
   };
   window.addEventListener('blur', onBlur);
   document.addEventListener('visibilitychange', onHidden);

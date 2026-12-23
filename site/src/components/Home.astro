@@ -37,8 +37,9 @@ const sourceHref = CONFIG.repo || href(lang, 'license');
 
   <section class="chapter flip">
     <div class="words">
-      <h2>{h.career.h}</h2>
+      <h2>{h.career.h} <span class="beta">beta</span></h2>
       {h.career.p.map((p) => <p>{p}</p>)}
+      <p class="beta-note">{h.career.beta}</p>
     </div>
     <div class="pictures">
       <Shot name="kariera" alt={h.alt.kariera} />

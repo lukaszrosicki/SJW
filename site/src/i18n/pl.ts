@@ -35,6 +35,7 @@ export const pl = {
     },
     career: {
       h: 'Kariera',
+      beta: 'Kariera jest w wersji beta: wymaga jeszcze testów i balansu.',
       p: [
         'Zaczynasz jako junior na małej skoczni K30. Jeśli dobrze pójdzie, kończysz w Pucharze Świata i na mistrzostwach.',
         'Po drodze kupujesz narty, kombinezon, kask i buty, zatrudniasz trenerów i układasz plan treningu. Statystyki pamiętają, jak Ci szło w każdym sezonie.',
@@ -96,8 +97,8 @@ export const pl = {
   pages: {
     about: [
       { h: 'Czym jest Ski Jump World', p: ['Fanowska gra o skokach narciarskich w przeglądarce. Powstała jako hołd dla Ski Jump International 3 i rozwija jego pomysły: ten sam model lotu, współczesny najazd, nowa grafika i więcej trybów.'] },
-      { h: 'Tryby gry', ul: ['Kariera: od juniora na skoczni K30 do Pucharu Świata, ze sklepem, trenerami i statystykami.', 'Trening: skacz bez presji i ucz się skoczni.', 'Konkurs z komputerem: dwie serie, noty za styl i odległość.', 'Turniej Czterech Skoczni.', 'Puchar Świata.', 'Hot-seat: od 1 do 4 graczy na jednym komputerze.'] },
-      { h: 'Plan wydań', ul: ['1.0: kariera, mistrzostwa, Puchar Świata, Turniej Czterech Skoczni, konkurs i trening, 38 skoczni, 17 scenerii.', 'Własne paczki zawodników: już w grze, gotowa czeka w „Dodatkach”.'] },
+      { h: 'Tryby gry', ul: ['Kariera (beta, wymaga jeszcze testów i balansu): od juniora na skoczni K30 do Pucharu Świata, ze sklepem, trenerami i statystykami.', 'Trening: skacz bez presji i ucz się skoczni.', 'Konkurs z komputerem: dwie serie, noty za styl i odległość.', 'Turniej Czterech Skoczni.', 'Puchar Świata.', 'Hot-seat: od 1 do 4 graczy na jednym komputerze.'] },
+      { h: 'Plan wydań', ul: ['1.0: kariera (beta), mistrzostwa, Puchar Świata, Turniej Czterech Skoczni, konkurs i trening, 38 skoczni, 17 scenerii.', 'Własne paczki zawodników: już w grze, gotowa czeka w „Dodatkach”.'] },
       { h: 'Własne paczki zawodników', p: ['W samej grze nazwiska są zmyślone. Nieoficjalną paczkę z prawdziwymi znajdziesz na stronie „Dodatki”, a własną wczytasz w menu „Ustawienia → Rywale z pliku…” (plik JSON). Paczki robisz i udostępniasz na własną odpowiedzialność.'] },
       { h: 'FAQ', p: ['**Czy gra jest darmowa?** Tak, zawsze, i jest open source.', '**Czy potrzebuję konta?** Nie. Zapisy są lokalne, w przeglądarce.', '**Gdzie są moje zapisy?** W pamięci przeglądarki (localStorage/IndexedDB). Wyczyszczenie danych strony je usunie, dlatego warto zapisać kopię: „Ustawienia → Kopia zapisów…”.', '**Czy to oficjalna gra?** Nie, to projekt fanowski i niekomercyjny, niezwiązany z żadną federacją ani zawodnikami.', '**Czy będzie wersja na komputer (exe)?** Możliwe później, z tego samego kodu.'] },
     ],
@@ -139,7 +140,7 @@ export const pl = {
     pending: 'w przygotowaniu',
     intro: 'Historia zmian zaczyna się od pierwszej publicznej wersji.',
     entries: [
-      { version: '1.0', items: ['Pierwsze wydanie publiczne.', 'Kariera od juniora na skoczni K30 do Pucharu Świata: mistrzostwa, sklep ze sprzętem, trenerzy, statystyki.', 'Puchar Świata, Turniej Czterech Skoczni, konkurs, trening, hot-seat dla 1–4 graczy.', 'Wyniki każdego konkursu w tabelach sezonu.', 'Dodatki od graczy, na początek nieoficjalna paczka z prawdziwymi nazwiskami.', 'Wyzwania: wyślij znajomym link i skaczcie w tych samych warunkach.', '38 skoczni i 17 scenerii; dzień, zmierzch i noc, zima i lato.', 'Model lotu z SJ3, współczesny najazd. Zapisy lokalne z eksportem do pliku.'] },
+      { version: '1.0', items: ['Pierwsze wydanie publiczne.', 'Kariera (beta) od juniora na skoczni K30 do Pucharu Świata: mistrzostwa, sklep ze sprzętem, trenerzy, statystyki.', 'Puchar Świata, Turniej Czterech Skoczni, konkurs, trening, hot-seat dla 1–4 graczy.', 'Wyniki każdego konkursu w tabelach sezonu.', 'Dodatki od graczy, na początek nieoficjalna paczka z prawdziwymi nazwiskami.', 'Wyzwania: wyślij znajomym link i skaczcie w tych samych warunkach.', '38 skoczni i 17 scenerii; dzień, zmierzch i noc, zima i lato.', 'Model lotu z SJ3, współczesny najazd. Zapisy lokalne z eksportem do pliku.'] },
     ],
   },
   links: { repo: 'Repozytorium (GitHub)', discord: 'Discord', issues: 'Zgłoś błąd (GitHub)', contact: 'Kontakt e-mail', open: 'Otwórz' },

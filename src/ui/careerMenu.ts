@@ -149,7 +149,7 @@ function goal(c: CareerState): string {
 
 export function createCareerMenu(host: CareerHost): { slots(): void; hub(slot: number): void } {
   const { menu, store } = host;
-  const show = (page: CareerPage): void => menu.showPage(page);
+  const show = (page: CareerPage): void => menu.showPage({ ...page, beta: 'kariera wymaga jeszcze testów i balansu' });
 
   const slots = (): void => {
     const cards: CareerCard[] = careerSlots().map((slot) => {

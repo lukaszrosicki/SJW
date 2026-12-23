@@ -48,6 +48,8 @@ body.hud-pixel { --sj-font: 'HudPixel', ui-monospace, monospace; --sj-radius: 0p
 .sj-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, .05); }
 .sj-table tbody tr.player { background: var(--sj-accent); color: var(--sj-accent-ink); font-weight: 700; }
 
+/* a part of the game still being tested */
+.sj-beta { display: inline-block; vertical-align: middle; padding: 1px 7px; border: 1px solid var(--sj-accent); border-radius: var(--sj-radius); color: var(--sj-accent); font-size: 12px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: .1em; }
 .sj-label { color: var(--sj-muted); font-size: .85em; text-transform: uppercase; }
 .sj-accent { color: var(--sj-accent); }
 .sj-good { color: var(--sj-good); }

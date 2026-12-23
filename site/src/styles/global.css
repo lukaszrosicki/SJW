@@ -71,6 +71,8 @@ h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
 .chapter.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
 .chapter.flip .words { order: 2; }
 .words h2 { margin: 0 0 .7em; font-size: clamp(1.7rem, 3vw, 2.5rem); text-transform: uppercase; letter-spacing: .05em; }
+.beta { display: inline-block; vertical-align: middle; padding: 1px 10px; border: 2px solid var(--accent); border-radius: var(--radius); color: var(--accent); font-size: .45em; line-height: 1.4; letter-spacing: .1em; }
+.words p.beta-note { color: var(--muted); font-size: .95rem; }
 .words h2::after { content: ''; display: block; width: 72px; height: 4px; margin-top: .3em; background: var(--accent); }
 .words p { max-width: 34em; margin: 0 0 1em; color: var(--body); }
 .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
